@@ -1,0 +1,34 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local environment
+.env
+.env.local
+
+# Temp / scratch
+tmp/
+scratch/
+*.tmp
+
+# Python (if any course uses it locally)
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Node (if any course uses it)
+node_modules/
+
+# Sensitive — never commit personal grades or graded feedback
+**/grades/
+**/graded-feedback/
