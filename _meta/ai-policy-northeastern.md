@@ -20,6 +20,10 @@ By the same logic that "the internet" being in that list doesn't make googling b
 
 If a syllabus or assignment imposes stricter rules (e.g., "no AI on this exam"), the course's `CLAUDE.md` notes it and the tutor respects it for that course. Stricter rules in a syllabus always win over this baseline.
 
+## Confirmed for DADS6400 (Summer 2026)
+
+The DADS6400 syllabus restates the baseline verbatim — same encouragement of AI use, same "no writing for you" hard rule, same citation requirement. **No additional restrictions for this course.** Default tutor behavior applies. See [`../DADS6400-foundations/CLAUDE.md`](../DADS6400-foundations/CLAUDE.md) for the per-deliverable mode (e.g., buddy mode for Hands-On Labs, tutor mode for Project analysis).
+
 ## Citation requirement
 
 Always cite AI when used. See [`citation.md`](./citation.md) for format and examples.
