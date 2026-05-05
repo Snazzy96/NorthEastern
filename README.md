@@ -8,13 +8,12 @@ A repo where I dump course materials (syllabi, slides, assignments, notes, readi
 
 ## Tomorrow morning (first session — May 6, Module 1)
 
-1. **Sign up for free Northeastern Claude** (5 min): https://claude.northeastern.edu/login/ — gets you free Claude Pro with mobile access. See [`_meta/northeastern-claude-access.md`](./_meta/northeastern-claude-access.md).
-2. **Import deadlines into your phone calendar** (2 min): open `_meta/calendar.ics` on your phone or import into Google/Apple Calendar. Auto-converts ET → KST. All 33 deadlines + reminders.
-3. Double-click `NorthEastern.cmd` on the Desktop. It opens Claude Code in this folder.
-4. **Complete the Academic Integrity Attestation in Canvas first** — it gates the rest of the Module 1 content.
-5. Install Anaconda + set up Jupyter Notebook. Step-by-step guide: [`_meta/setup-anaconda.md`](./_meta/setup-anaconda.md).
-6. Start working through Module 1 on Coursera (Intro to Python videos) and Canvas (readings + Hands-On Lab + Quiz 1).
-7. **Module 1 deadlines: Sun May 10 by 11:59 p.m. ET** — Quiz 1, Hands-On Lab 1, Academic Integrity Attestation, Anaconda setup.
+1. **Import deadlines into your phone calendar** (2 min): open `_meta/calendar.ics` on your phone or import into Google/Apple Calendar. Auto-converts ET → KST. All 33 deadlines + reminders.
+2. Double-click `NorthEastern.cmd` on the Desktop. It opens Claude Code in this folder.
+3. **Complete the Academic Integrity Attestation in Canvas first** — it gates the rest of the Module 1 content.
+4. Install Anaconda + set up Jupyter Notebook. Step-by-step guide: [`_meta/setup-anaconda.md`](./_meta/setup-anaconda.md).
+5. Start working through Module 1 on Coursera (Intro to Python videos) and Canvas (readings + Hands-On Lab + Quiz 1).
+6. **Module 1 deadlines: Sun May 10 by 11:59 p.m. ET** — Quiz 1, Hands-On Lab 1, Academic Integrity Attestation, Anaconda setup.
 
 ## Day-to-day usage
 
@@ -44,7 +43,7 @@ A repo where I dump course materials (syllabi, slides, assignments, notes, readi
 - [`textbooks.md`](./_meta/textbooks.md) — Required textbooks + how to access them (O'Reilly, Snell Library)
 - [`setup-anaconda.md`](./_meta/setup-anaconda.md) — Step-by-step Anaconda + Jupyter install for Windows
 - [`calendar.ics`](./_meta/calendar.ics) — All 33 DADS6400 deadlines as a calendar file (import once)
-- [`northeastern-claude-access.md`](./_meta/northeastern-claude-access.md) — How to claim your free Claude Pro through NEU
+- [`northeastern-claude-access.md`](./_meta/northeastern-claude-access.md) — Skipped (Alex already has Claude Max 20x); kept for future reference
 - [`lab-workflow.md`](./_meta/lab-workflow.md) — Hands-On Lab Jupyter workflow + folder structure
 - [`submission-backup.md`](./_meta/submission-backup.md) — Always keep a local copy of submissions
 - [`quiz-prep.md`](./_meta/quiz-prep.md) — Quiz prep workflow (v0 — refines after Module 1)

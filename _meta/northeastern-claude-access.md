@@ -1,55 +1,34 @@
-# Free Claude Pro Through Northeastern
+# Free Claude Pro Through Northeastern — SKIPPED
 
-**Confirmed real.** Northeastern partners with Anthropic and gives every active student/faculty/staff a free Claude Enterprise account. This is on top of whatever you have via Claude Code locally. Do this once and you have Claude on your phone, browser, anywhere — for free.
+**Alex already has Claude Max 20x** (the $200/mo Anthropic plan). The free Northeastern Claude Enterprise account would be strictly redundant. **Skip it.**
 
-## What you get
+This doc is kept for reference only — in case it's ever useful (different work/personal account separation, etc.).
 
-- **Claude 4 Sonnet + Claude 4 Opus** (the latest models)
-- **Claude Projects** — walled-off workspaces where you upload course materials and Claude only answers from those
-- **Learning Mode** — Anthropic's Socratic tutor mode, exactly the same idea as our `tutor mode` here
-- **Web search** — enabled inside Claude (March 2025)
-- **Large context windows + high usage limits**
-- **Claude.ai mobile app** — iOS and Android, fully accessible
+## What it would have been
 
-This is otherwise $20/month (Claude Pro). For you, free as long as you're enrolled.
+Northeastern partners with Anthropic and gives every active student/faculty/staff a free Claude Enterprise account. Includes:
+- Claude 4 Sonnet + Opus
+- Claude Projects, Learning Mode, web search
+- Mobile app access
+- Otherwise $20/mo (Claude Pro)
 
-## How to sign up
+## How to sign up if you ever want to
 
-**Option 1 (preferred):**
-1. Go to https://claude.northeastern.edu/login/
-2. Click "First time? Start here!"
-3. Review usage guidelines + acknowledge
-4. Sign in with your Northeastern email via SSO
+- Portal: https://claude.northeastern.edu/login/
+- Or claude.ai with NEU email SSO: https://claude.ai/login?sso=true
+- IT support: https://service.northeastern.edu/tech
 
-**Option 2 (faster if you already have a Claude.ai account):**
-1. Go to https://claude.ai/login?sso=true
-2. Sign in with your Northeastern email
-3. Account auto-upgrades to the Education Edition (premium access)
+## Why it's redundant for Alex
 
-## How to use it for school
+Alex's existing Claude Max 20x already gives him:
+- All current Claude models (including Opus 4.7 / 1M context)
+- Higher usage limits than Enterprise for Education
+- Full mobile + web + desktop access
+- All Claude features (Projects, Learning Mode, etc.)
 
-The classic pattern: **Claude Project per course.**
-- Make a Project called "DADS6400"
-- Upload the syllabus, your lecture transcripts, your notes
-- Anything you ask in that Project is grounded in those materials only
-- It won't mix in unrelated stuff
-- Available on your phone — perfect for asking quick questions on the train, between meetings, etc.
+A second Enterprise account would split conversation history, force separate logins, and gain nothing. Not worth the friction.
 
-This is the **mobile sidekick** to the laptop-based Claude Code in this repo. They serve different purposes:
-- **Claude Code (laptop)** — when you're actively working through a lab, project, or notebook. Reads files in this repo. Writes files. Runs commands.
-- **Claude.ai Project (phone/web)** — quick questions, on-the-go review, conceptual stuff. No file access, but instant.
+## Restrictions if signed up later
 
-## Restrictions (read once)
-
-- Don't upload **Confidential Information**, **Personal Information**, or **Restricted Research Data** without going through the AI Review Committee. For school work, this almost never applies — you're uploading your own notes and public course materials. Just don't upload someone else's PII or proprietary data.
-- Comply with Northeastern's [Policy on AI Systems](https://policies.northeastern.edu/policy125/) (the faculty/staff one) and the same Academic Integrity rules we already track.
-
-## Things to know
-
-- **Doesn't replace Claude Code.** This setup (the repo, the file-reading tutor) is still better for working *in* the codebase / notebooks. The .ai version is the companion.
-- **Same conversation can't move between them.** Claude Code sessions are local; Claude.ai conversations are in the cloud Project. Treat them as two separate tools that share knowledge of your course materials.
-- **If support breaks**, contact NEU IT Service Desk: https://service.northeastern.edu/tech
-
-## TL;DR
-
-Sign up tonight. 5 minutes. Free Claude Pro. Mobile access. Worth it.
+- Don't upload **Confidential Information**, **Personal Information**, or **Restricted Research Data** without going through the AI Review Committee. (Same rule applies to any Claude account, not just NEU's.)
+- Comply with Northeastern's [Policy on AI Systems](https://policies.northeastern.edu/policy125/) (faculty/staff governance) and the Academic Integrity rules.
