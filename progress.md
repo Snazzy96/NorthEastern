@@ -17,11 +17,13 @@
 - **Sun Aug 9** — Final assignment (Expected Values & Variance)
 - **Sun Aug 16** — End of Course Survey
 
-## Live Sessions (start Week 2 — May 13)
-- Wed 7–8 p.m. ET — Classroom Connect (Prof. Azim)
-- Wed 8–9 p.m. ET — Faculty Office Hours (Prof. Azim)
-- Thu 6–7 p.m. ET — TA OH (Venkata)
-- Fri 8–9 p.m. ET — TA OH (Swetha)
+## Live Sessions (KST conversions — Alex is in Korea, async learner)
+| Session | KST | Status |
+|---|---|---|
+| Classroom Connect | Thu 8–9 a.m. | Skip (work) — catch the recording |
+| Faculty OH | Thu 9–10 a.m. | Skip (work) |
+| TA OH (Venkata) | Fri 7–8 a.m. | Skip (work) |
+| TA OH (Swetha) | **Sat 9–10 a.m.** | Optional — only viable live session |
 
 ## Done
 *(empty — first week hasn't started)*

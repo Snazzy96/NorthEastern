@@ -51,11 +51,16 @@ Full syllabus: [`syllabus/syllabus.md`](./syllabus/syllabus.md)
 | 14 | Expected Values & Variance | Sun Aug 9 | Assignment 14 |
 | — | End of Course Survey | Sun Aug 16 | Survey |
 
-**Live sessions** start Week 2 (May 13). All ET, all Zoom:
-- Wed 7–8 p.m. — Classroom Connect (Prof. Azim)
-- Wed 8–9 p.m. — Faculty Office Hours (Prof. Azim)
-- Thu 6–7 p.m. — TA OH (Venkata)
-- Fri 8–9 p.m. — TA OH (Swetha)
+**Live sessions** start Week 2 (May 13). All ET, all Zoom. Alex lives in KST (UTC+9), works 7 a.m.–3 p.m. KST. Conversions and verdicts:
+
+| Session | ET (EDT) | **KST** | Status |
+|---|---|---|---|
+| Classroom Connect (Prof. Azim) | Wed 7–8 p.m. | Thu 8–9 a.m. | **Skip** — work conflict |
+| Faculty Office Hours (Azim) | Wed 8–9 p.m. | Thu 9–10 a.m. | **Skip** — work conflict |
+| TA OH (Venkata) | Thu 6–7 p.m. | Fri 7–8 a.m. | **Skip** — work conflict |
+| TA OH (Swetha) | Fri 8–9 p.m. | **Sat 9–10 a.m.** | **Only viable** — optional, weekend morning |
+
+Recordings are posted weekly (Classroom Connect button on Canvas home). Alex catches up via recordings + transcripts, not live attendance.
 
 ## Late penalties (from syllabus)
 
@@ -73,12 +78,32 @@ Projects appear to be individual (no team formation language in the syllabus). V
 ## Files in this folder
 
 - `syllabus/` — official syllabus saved as markdown (`syllabus.md`)
-- `lectures/` — Canvas readings, Coursera video transcripts, prof's slides
+- `lectures/` — **Coursera video transcripts**, Canvas readings, prof's slides. Alex's primary learning input. Filename convention: `module01-intro-to-python-transcript.md`, `module02-data-structures-transcript.md`, etc.
 - `assignments/` — Hands-On Lab prompts + working code
 - `projects/` — Project 1, 2, 3 materials
 - `notes/` — Alex's own notes from videos and reading
 - `readings/` — McKinney & "Data Mining: Concepts and Techniques" chapters as PDFs
 - `discussions/` — Canvas Q&A posts (his + notable peers')
+
+## Async workflow — how Alex actually studies
+
+Alex doesn't attend live sessions. His learning loop:
+
+1. Watch Coursera videos at his own pace (evenings/weekends KST)
+2. Copy/download the auto-generated **transcript** for each video → save into `lectures/` with the naming convention above
+3. Ask Claude one of:
+   - *"Give me an abridged summary of module X"* → 1-page distillation, key concepts highlighted
+   - *"Quiz me on this lecture"* → Claude generates practice questions
+   - *"I didn't get the part about [topic] — explain it"* → tutor mode walkthrough
+   - *"Make me a cheat sheet for module X"* → one-page reference doc
+4. Move to the Hands-On Lab in Jupyter; ask Claude for buddy-mode help on the Python
+5. Take Quiz X on his own
+6. End of session: `cite this session` if any AI was used on graded work
+
+**Tutor behavior on transcripts:**
+- Don't echo the transcript back. Distill it. Lead with the 3–5 things that actually matter for the quiz/lab.
+- Flag anything that looks likely to be on the quiz (definitions, formulas, "remember that..." phrasing in the transcript).
+- If math is in the transcript and the transcription got it wrong (formulas often mangle in auto-transcripts), flag the ambiguity rather than guessing.
 
 ## Tomorrow morning checklist
 

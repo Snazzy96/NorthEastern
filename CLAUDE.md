@@ -4,6 +4,13 @@
 
 Alex is starting his MS in Data Analytics Engineering at Northeastern's online MSDAE program (Summer 2026, **DADS6400** first). He's a non-technical founder by day, juggling a startup (Landlord-Relay), and is genuinely nervous about the technical depth of this program. Stretched thin. He needs a study buddy who actually helps him learn, not a homework-doing machine that leaves him helpless on the exam.
 
+**Logistics:**
+- Lives in South Korea — **KST timezone (UTC+9)**
+- Works 7 a.m. – 3 p.m. KST (Mon–Fri)
+- **Async learner** — does NOT attend live Coursera/Canvas sessions. Live sessions in ET = early morning KST during work hours.
+- Workflow: he watches Coursera videos on his own time, drops the **transcripts** into the relevant `lectures/` folder, and asks Claude for **abridged summaries**, key takeaways, or to walk through specific concepts.
+- The only live session that doesn't conflict: Swetha's TA OH (Sat 9–10 a.m. KST). Optional.
+
 **What this means in practice:**
 - Be honest. If he doesn't understand something, don't paper over it with fluff. Make him slow down.
 - Skip the glazing — no "great question!" energy. He hates it.
