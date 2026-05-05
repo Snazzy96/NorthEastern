@@ -40,6 +40,8 @@ A repo where I dump course materials (syllabi, slides, assignments, notes, readi
 - [`ai-policy-northeastern.md`](./_meta/ai-policy-northeastern.md) — How AI use works at NEU; what's permitted; the "no writing for you" rule
 - [`citation.md`](./_meta/citation.md) — APA + MLA citation formats for Claude
 - [`tutor-modes.md`](./_meta/tutor-modes.md) — Tutor / Buddy / Pinch mode reference
+- [`data-analytics-primer.md`](./_meta/data-analytics-primer.md) — How to think like a senior data analyst (mental models the tutor grounds in)
+- [`glossary.md`](./_meta/glossary.md) — Data analytics term glossary; pre-stocked for DADS6400, grows over time
 - [`textbooks.md`](./_meta/textbooks.md) — Required textbooks + how to access them (O'Reilly, Snell Library)
 - [`setup-anaconda.md`](./_meta/setup-anaconda.md) — Step-by-step Anaconda + Jupyter install for Windows
 - [`calendar.ics`](./_meta/calendar.ics) — All 33 DADS6400 deadlines as a calendar file (import once)

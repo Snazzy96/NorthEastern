@@ -6,6 +6,7 @@
 **Instructor:** Qurat-ul-Ain Azim (onlineta@northeastern.edu)
 
 Full syllabus: [`syllabus/syllabus.md`](./syllabus/syllabus.md)
+Domain reference (read on session start): [`../_meta/data-analytics-primer.md`](../_meta/data-analytics-primer.md), [`../_meta/glossary.md`](../_meta/glossary.md)
 
 ## At a glance
 
