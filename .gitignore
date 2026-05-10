@@ -32,3 +32,6 @@ node_modules/
 # Sensitive — never commit personal grades or graded feedback
 **/grades/
 **/graded-feedback/
+
+# Local-only source materials (textbooks, papers, slides) — copyright reasons
+.source-materials/
