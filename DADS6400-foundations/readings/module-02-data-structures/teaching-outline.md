@@ -1,295 +1,235 @@
-# Module 2 — Full Teaching Outline (Ch 3 + Ch 4 of McKinney)
+# Module 2 — Teaching Outline (McKinney Ch 3 & 4)
 
-> Synthesis of every topic covered in *Python for Data Analysis* 2nd Edition, Chapters 3 and 4. Drawn from the chapter TOCs + general knowledge of these (universally taught) Python data structures and NumPy topics. To be used as the teaching map for Module 2 sessions — every bullet below should be covered before Alex calls Module 2 done.
-> Captured: 2026-05-11
+> Rebuilt 2026-05-11 from actual chapter structure of McKinney 3rd ed (local at `.source-materials/textbooks/mckinney-3rd-ed/python-builtin.html` and `numpy-basics.html`). Syllabus references 2nd ed Ch 3 & 4 — same content with minor reorganization in 3rd ed (noted where relevant).
+>
+> Every topic below should be covered before Alex calls Module 2 done.
 
 ---
 
 ## Chapter 3 — Built-in Data Structures, Functions, and Files
 
-### 3.1 — Data Structures and Sequences
+### Tuple
+- What a tuple is (ordered, immutable, parens or just commas separate items)
+- Creating tuples — `(1, 2, 3)` vs `1, 2, 3`
+- Accessing elements (indexing same as lists)
+- **Unpacking tuples** — `a, b = (1, 2)` and the extended form `a, b, *rest = (1, 2, 3, 4)`
+- Unpacking in for loops — `for x, y in pairs:`
+- **Tuple methods** — only `count` and `index` (because immutable)
+- When to use tuple vs list (group of values that belong together and shouldn't change)
 
-**Tuples**
-- Creating tuples — parens vs. just commas (`a, b, c` is a tuple)
-- Tuple immutability — what it really means
-- Accessing elements (indexing, same as lists)
-- Tuple unpacking — `a, b = (1, 2)` and `a, b, *rest = (1, 2, 3, 4, 5)`
-- Using unpacking in for loops — `for x, y in pairs:`
-- Tuple methods — `count`, `index` (only two, since immutable)
-- When to use a tuple vs a list
+### List
+- Creating — literals, from iterables, `list()`
+- **Adding and removing elements** — `append`, `insert`, `extend`, `pop`, `remove`, `del`
+- **Concatenating and combining lists** — `+` vs `extend` (in-place mutation difference)
+- **Sorting** — `sort()` (mutates in place) vs `sorted()` (returns new list) — immutability mental model from Module 1 applies in reverse
+- Sorting with `key` argument — `sorted(words, key=len)`
+- **Slicing** — `lst[start:stop:step]`, negative step for reverse, slice assignment
+- Slices are copies for lists (different from NumPy arrays — flag this for Ch 4)
+- Copying a list — `lst[:]`, `list(lst)`, `.copy()`
 
-**Lists (in depth)**
-- Creating lists (literals, from iterables, `list()`)
-- Adding elements — `append`, `insert`, `extend`
-- Removing elements — `pop`, `remove`, `del`
-- Concatenating — `+` operator vs `extend`
-- Checking membership — `in`, `not in`
-- Sorting — `sort()` (mutates) vs `sorted()` (returns new); the immutability gotcha applies here in reverse
-- Sorting with a `key` function — `sorted(words, key=len)`
-- Slicing in detail — `[start:stop:step]`, including negative step (reverse)
-- Copying a list — slice trick `lst[:]`, `list(lst)`, `.copy()`
-
-**Built-in Sequence Functions** (work on lists, tuples, strings, etc.)
-- `enumerate(seq)` — pairs index + value, used in `for i, val in enumerate(lst):`
-- `sorted(seq)` — returns new sorted list, doesn't mutate
-- `zip(seqA, seqB)` — pairs elements from multiple sequences
-- `reversed(seq)` — iterates backward
-- Why these return iterators in Python 3 (and what that means)
-
-**Dicts (Dictionaries)**
+### Dictionary
 - Creating — `{}` literal, `dict()`, `dict(zip(keys, values))`
-- Accessing values — `d[key]` (raises KeyError if missing) vs `d.get(key, default)` (safe)
-- Adding / updating — `d[key] = value`
+- Accessing values — `d[key]` (KeyError if missing) vs `d.get(key, default)` (safe)
+- Adding / updating — `d[key] = value`, `d.update(other_dict)`
 - Removing — `del d[key]`, `d.pop(key)`
 - Iterating — `for k in d:`, `d.keys()`, `d.values()`, `d.items()`
-- `setdefault` — get-or-insert pattern
-- `update` — merge dicts
-- Valid dict key types — hashability rule (strings, numbers, tuples ok; lists/dicts NOT ok)
-- Why this matters — common bug when trying to use a list as a key
+- **Default values** — `setdefault` pattern (get-or-insert), and `collections.defaultdict`
+- **Creating dictionaries from sequences** — `dict(zip(...))` pattern
+- **Valid dictionary key types** — keys must be hashable; strings/numbers/tuples ok, lists/dicts NOT
+- Common bug: trying to use a list as a key
 
-**Sets**
-- Creating — `{1, 2, 3}` literal, `set()`, `set([1, 2, 2, 3])` for dedup
-- Set operations — `|` union, `&` intersection, `-` difference, `^` symmetric difference
-- Method versions — `union()`, `intersection()`, etc.
+### Set
+- Creating — `{1, 2, 3}`, `set()`, `set([1, 2, 2, 3])` for dedup
+- Set operations — `|` union, `&` intersection, `-` difference, `^` symmetric difference (also `.union()`, `.intersection()`, etc.)
 - Adding/removing — `add`, `remove`, `discard`
-- When to use a set vs a list (uniqueness + fast membership lookup)
-- Frozenset (immutable set, usable as dict key)
+- When to use set vs list (uniqueness + fast membership)
+- `frozenset` — immutable set, usable as dict key
 
-**List, Set, and Dict Comprehensions** ← Important new concept
-- List comprehension — `[expr for item in iterable if condition]`
-- Set comprehension — `{expr for item in iterable}`
-- Dict comprehension — `{key_expr: val_expr for item in iterable}`
-- Nested list comprehensions — when readability breaks down
-- When to use a comprehension vs a regular for loop
-- Why this is Pythonic and shows up everywhere in DA code
+### Built-In Sequence Functions
+These work on any sequence (list, tuple, string, etc.) and you'll see them constantly:
+- **`enumerate`** — pairs index + value, used in `for i, val in enumerate(lst):`
+- **`sorted`** — returns new sorted list, doesn't mutate input
+- **`zip`** — pairs elements from multiple sequences; truncates to shortest
+- **`reversed`** — iterates backward
+- All return iterators in Python 3 (lazy) — wrap in `list()` if you want a real list
 
-### 3.2 — Functions
+### List, Set, and Dictionary Comprehensions ← Important
+- **List comprehension** — `[expr for item in iterable if condition]`
+- **Set comprehension** — `{expr for item in iterable}`
+- **Dict comprehension** — `{key_expr: val_expr for item in iterable}`
+- **Nested list comprehensions** — when they help and when they hurt readability
+- When to use a comprehension vs a regular for loop (rule of thumb: if you're building a list with `.append()` in a loop, that's a comprehension waiting to happen)
+- Why this is Pythonic and shows up in every pandas tutorial ever
 
-**Defining functions**
-- `def function_name(params):`
-- Return values — `return` keyword; default None if omitted
-- Multiple return values — actually returns a tuple
-- Parameters: positional, keyword, default values
-- The `*args` and `**kwargs` patterns (briefly — comes up later)
+### Functions (covered as sub-sections in Ch 3)
+- Defining a function — `def name(params): return value`
+- **Namespaces, Scope, and Local Functions** — variables defined in a function are local; `global` keyword if you really need to modify outer scope (and why you usually shouldn't)
+- **Returning Multiple Values** — actually returns a tuple, so `a, b = func()` is unpacking
+- Default argument values — `def greet(name="World"):`
+- **Functions Are Objects** — assign to variable, pass as argument, store in lists; foundation for `.apply()` patterns in pandas
+- **Anonymous (Lambda) Functions** — `lambda x: x * 2`; one-line throwaway functions, used with `sorted`, `map`, `filter`, `.apply()`
+- **Generators** — function uses `yield` instead of `return`; lazy iteration, memory-efficient for large datasets
+- **Generator expressions** — `(expr for x in iterable)` with parens instead of brackets
+- **`itertools` module** — `groupby`, `chain`, `combinations`, `permutations`; survey only, don't memorize
 
-**Namespaces and scope**
-- Local vs global scope — what variables a function can see
-- Why modifying a global from inside a function is a trap (unless `global` keyword used)
-
-**Functions are first-class objects**
-- Assigning a function to a variable
-- Passing functions as arguments
-- Returning functions from functions
-- Why this matters — used heavily in pandas (`.apply()`, `.map()`)
-
-**Lambda (anonymous) functions**
-- Syntax — `lambda x: x * 2`
-- When to use a lambda vs a `def`
-- Common use: `sorted(items, key=lambda x: x.length)`
-
-**Currying / partial application** — brief mention from `functools.partial`
-
-**Generators and generator expressions** ← Important
-- Generator function — `yield` instead of `return`
-- Lazy evaluation — generates values on demand, doesn't build a full list in memory
-- Generator expression — `(expr for x in iterable)` — parens instead of brackets
-- Why this matters — huge memory savings for large data sets
-
-**`itertools` module — quick survey**
-- `groupby`, `chain`, `combinations`, `permutations`
-- Don't need to memorize; know they exist
-
-**Errors and exception handling**
-- `try` / `except` / `finally`
-- Catching specific exception types (`ValueError`, `KeyError`, etc.)
-- Why blanket `except:` is bad
+### Errors and Exception Handling
+- `try` / `except` / `finally` pattern
+- Catching specific exception types (`ValueError`, `KeyError`, `TypeError`, etc.)
+- Why blanket `except:` is bad (swallows everything including your own bugs)
 - Raising your own exceptions — `raise ValueError("message")`
+- `else` clause on try/except (runs only if no exception)
+- **Exceptions in IPython** — `%xmode` to control how much traceback shows
 
-### 3.3 — Files and the Operating System
-
-**Opening files**
-- `open(path, mode)` — modes: `'r'` read, `'w'` write, `'a'` append, `'b'` binary
-- The `with open(...) as f:` context manager pattern (preferred — auto-closes)
-
-**Reading text files**
-- `f.read()` — whole file as string
-- `f.readlines()` — list of lines
-- `for line in f:` — line by line (memory efficient)
-
-**Writing text files**
-- `f.write(str)`
-- `f.writelines(list_of_strings)`
-
-**Bytes vs strings**
+### Files (Bytes and Unicode with Files)
+- Opening files — `open(path, mode)`; modes are `'r'` (read), `'w'` (write), `'a'` (append), `'b'` (binary)
+- **The `with` context manager** — `with open(path) as f:` auto-closes; always use this
+- Reading — `f.read()` (whole file), `f.readlines()` (list of lines), `for line in f:` (line-by-line, memory efficient)
+- Writing — `f.write(str)`, `f.writelines(list)`
 - Text mode vs binary mode
-- Encoding issues (utf-8, etc.) — relevant when you load real-world CSV data
+- Encoding (utf-8 etc.) — relevant when loading real-world CSVs with non-ASCII characters
 
 ---
 
 ## Chapter 4 — NumPy Basics: Arrays and Vectorized Computation
 
-### 4.1 — The NumPy ndarray (multidimensional array)
+### Why NumPy exists (frame this before any code)
+- Python lists are slow for numerical work — each element is a full Python object with overhead
+- NumPy arrays store homogeneous numbers tightly packed → way faster
+- **Vectorization** — operations apply to the whole array at once, no Python-level loops
+- This is the single most important conceptual leap in Module 2
 
-**Why NumPy exists**
-- Python lists are slow for numerical work — each element is a full Python object
-- NumPy arrays store homogeneous numbers tightly packed in memory → way faster
-- Vectorization — operations apply to the whole array at once, no Python-level loops
-- This is the single most important concept in Module 2. Lock it in.
-
-**Creating ndarrays**
+### Creating ndarrays
 - `np.array([1, 2, 3])` — from a list
-- `np.zeros(shape)` — array of zeros
-- `np.ones(shape)` — array of ones
+- `np.array([[1, 2], [3, 4]])` — 2D from nested list
+- `np.zeros(shape)`, `np.ones(shape)` — pre-filled arrays
 - `np.empty(shape)` — uninitialized memory (faster but garbage values)
-- `np.arange(start, stop, step)` — like Python's `range`, but returns ndarray
-- `np.linspace(start, stop, num)` — `num` evenly-spaced values between start and stop
-- `np.full(shape, value)` — array filled with a specific value
+- `np.arange(start, stop, step)` — like Python's `range` but returns ndarray
+- `np.linspace(start, stop, num)` — `num` evenly-spaced values
+- `np.full(shape, value)` — fill with specific value
 - `np.eye(n)` — identity matrix
+- Array attributes: `.shape` (tuple of dimensions), `.ndim` (number of dims), `.size` (total elements), `.dtype`
 
-**Array attributes**
-- `arr.shape` — tuple of dimensions, e.g. `(3, 4)` for 3 rows × 4 cols
-- `arr.dtype` — data type of elements (int64, float64, bool, etc.)
-- `arr.ndim` — number of dimensions
-- `arr.size` — total number of elements
-
-**Data types (dtypes)**
-- Common dtypes: `int8`, `int16`, `int32`, `int64`, `float32`, `float64`, `bool`, `object`
+### Data Types for ndarrays
+- Common dtypes: `int8/16/32/64`, `float32/64`, `bool`, `complex128`, `object`, `string_`
 - Why dtype matters — speed, memory, precision
 - Casting between dtypes — `arr.astype(np.float64)`
-- Implicit conversion — mixing int + float promotes to float
+- Type promotion when mixing — int + float promotes to float
 
-**Arithmetic with arrays**
-- Element-wise operations: `arr1 + arr2`, `arr1 * 2`, `arr1 ** 2`
-- All arithmetic works element-wise (this is vectorization)
-- Broadcasting basics — when arrays of different shapes can be combined (covered more in Ch 4 too)
+### Arithmetic with NumPy Arrays
+- Element-wise operations: `arr + arr`, `arr * 2`, `arr ** 2`
+- All standard arithmetic works element-wise (this IS vectorization)
+- Comparison operators return boolean arrays — `arr > 5` gives an array of True/False
+- **Broadcasting** basics — when arrays of different shapes can be combined (full rules later, but introduce the concept here)
 
-**Basic indexing and slicing**
-- 1D arrays: like Python lists (`arr[0]`, `arr[1:4]`, `arr[-1]`)
-- 2D arrays: `arr[0]` is a row, `arr[0, 1]` is a single element, `arr[:, 1]` is a column
-- Slices are VIEWS not copies — modifying the slice modifies the original (big difference from Python lists)
-- Use `.copy()` if you need a real copy
+### Basic Indexing and Slicing
+- 1D arrays: same as Python lists — `arr[0]`, `arr[1:4]`, `arr[-1]`
+- 2D arrays: `arr[0]` is a row, `arr[0, 1]` is single element, `arr[:, 1]` is a column
+- 3D+ arrays: extend the same pattern
+- **Critical gotcha:** slices are VIEWS, not copies — modifying a slice modifies the original. Different from Python lists.
+- Use `.copy()` when you need true separation
+- Slice assignment broadcasts a value — `arr[5:8] = 0` sets all of those to 0
 
-**Boolean indexing** ← Important
-- `arr[arr > 5]` — returns elements where the condition is true
-- Combine conditions: `arr[(arr > 5) & (arr < 10)]` — must use `&`/`|`, NOT `and`/`or`
-- This is how you filter data in pandas too
+### Boolean Indexing ← Important for DA work
+- `arr[arr > 5]` returns elements where the condition is True
+- Combine conditions: `arr[(arr > 5) & (arr < 10)]`
+- **Must use `&` and `|`, NOT `and` and `or`** (Python's `and`/`or` short-circuit, which doesn't work for arrays)
+- Returns a copy (unlike basic slicing)
+- This is how filtering works in pandas too
 
-**Fancy indexing**
-- Indexing with a list/array of indices — `arr[[0, 3, 5]]`
-- Returns a copy (unlike slicing, which returns a view)
+### Fancy Indexing
+- Indexing with a list/array of integer indices — `arr[[0, 3, 5]]`
+- Returns a copy (unlike basic slicing)
+- For 2D: `arr[[0, 2], [1, 3]]` gives elements at (0,1) and (2,3) — NOT the submatrix; use `arr[[0, 2]][:, [1, 3]]` for submatrix
 
-**Transposing and swapping axes**
-- `arr.T` — transpose
+### Transposing Arrays and Swapping Axes
+- `arr.T` — transpose (rows ↔ columns)
 - `arr.swapaxes(0, 1)` — swap any two axes
+- `arr.transpose(...)` — for higher-dim
 
-### 4.2 — Universal Functions (ufuncs)
+### Expressing Conditional Logic as Array Operations
+- **`np.where(condition, value_if_true, value_if_false)`** — vectorized if/else
+- Much faster than a Python loop with if/else
+- Common pattern in DA — used constantly to create new columns based on a condition
 
-**Unary ufuncs** (one input)
-- `np.sqrt`, `np.abs`, `np.exp`, `np.log`, `np.sin`, `np.cos`, etc.
-- All work element-wise — no Python loop required
-
-**Binary ufuncs** (two inputs)
-- `np.add`, `np.subtract`, `np.multiply`, `np.divide`
-- `np.maximum`, `np.minimum` — element-wise pairwise comparison
-- `np.power`
-
-**Why ufuncs matter**
-- They're the building blocks of fast numerical Python
-- Always faster than writing a Python loop
-- Same pattern carries into pandas
-
-### 4.3 — Array-Oriented Programming
-
-**Conditional logic as array operations: `np.where`**
-- `np.where(condition, value_if_true, value_if_false)` — vectorized if/else
-- Way faster than a Python loop with if/else
-- This pattern shows up constantly in DA work
-
-**Mathematical and statistical methods**
-- `arr.sum()`, `arr.mean()`, `arr.std()`, `arr.var()`
+### Mathematical and Statistical Methods
+- `arr.sum()`, `arr.mean()`, `arr.std()`, `arr.var()`, `arr.median()`
 - `arr.min()`, `arr.max()`
-- `arr.argmin()`, `arr.argmax()` — index of min/max
-- `arr.cumsum()`, `arr.cumprod()` — cumulative sum / product
-- All can be applied along an axis — `arr.sum(axis=0)` sums down columns
+- `arr.argmin()`, `arr.argmax()` — index of min / max
+- `arr.cumsum()`, `arr.cumprod()` — running totals / products
+- Apply along an axis: `arr.sum(axis=0)` (down columns), `arr.sum(axis=1)` (across rows)
 
-**Boolean array methods**
-- `arr.any()` — true if any element is true
-- `arr.all()` — true if all elements are true
+### Methods for Boolean Arrays
+- `arr.any()` — True if any element is True
+- `arr.all()` — True if all elements are True
+- `arr.sum()` on a boolean array counts how many Trues (since True == 1)
 
-**Sorting**
-- `arr.sort()` — mutates (in-place)
+### Sorting
+- `arr.sort()` — mutates in place
 - `np.sort(arr)` — returns sorted copy
-- Sort along an axis for 2D
+- Sort along axis for 2D
+- `argsort` — returns indices that would sort the array
 
-**Unique and set logic**
+### Unique and Other Set Logic
 - `np.unique(arr)` — sorted unique values
-- `np.in1d(arr, vals)` — boolean mask of which elements are in `vals`
+- `np.in1d(arr, values)` — boolean mask of which elements are in values
 - `np.intersect1d`, `np.union1d`, `np.setdiff1d` — set operations on arrays
 
-### 4.4 — File Input and Output with Arrays
-- `np.save(path, arr)` — save one array to .npy file
-- `np.load(path)` — load it back
-- `np.savez(path, a=arr1, b=arr2)` — save multiple arrays
-- For text data: `np.loadtxt`, `np.savetxt` (rare — pandas is usually better)
+### Simulating Many Random Walks at Once (closing example)
+- Putting it all together: cumsum + random + boolean masks to simulate
+- Worth walking through as a practical exercise — demonstrates why vectorization is fast vs Python loops
 
-### 4.5 — Linear Algebra
-- Matrix multiplication: `np.dot(a, b)` or the `@` operator (Python 3.5+)
-- `numpy.linalg` module:
-  - `inv(matrix)` — matrix inverse
-  - `qr(matrix)` — QR decomposition
-  - `svd(matrix)` — singular value decomposition
-  - `eig(matrix)` — eigenvalues + eigenvectors
-  - `solve(A, b)` — solve linear system Ax = b
-  - `det(matrix)` — determinant
-- Don't need to master the math; know these functions exist
-
-### 4.6 — Pseudorandom Number Generation
-- `np.random.rand(n)` — uniform [0, 1)
-- `np.random.randn(n)` — standard normal (mean 0, std 1)
-- `np.random.randint(low, high, size)` — random integers
-- `np.random.normal(loc, scale, size)` — normal with custom mean/std
-- `np.random.seed(42)` — set seed for reproducibility (CRITICAL for ML/DA)
-- Why deterministic randomness matters in data analysis
-
-### 4.7 — Example: Random Walks
-- Putting it all together — using cumsum + random + boolean masks to simulate
-- Worth working through as an example exercise
+### Topics that 3rd ed moved to "Advanced NumPy" appendix but 2nd ed has in Ch 4
+*(Flag these — Alex's syllabus uses 2nd ed, so these might still show up in the Hands-On Lab or Quiz)*
+- **Universal functions (ufuncs)** — `np.sqrt`, `np.abs`, `np.exp`, `np.log`, `np.sin`, etc.; all element-wise, all fast
+- **File I/O with arrays** — `np.save`, `np.load`, `np.savez`
+- **Linear algebra** — `np.dot`, `@` operator, `np.linalg.inv`, `.det`, `.solve`, `.eig`
+- **Pseudorandom number generation** — `np.random.rand/randn/randint/normal`; **`np.random.seed(42)`** for reproducibility (critical concept for ML/DA work)
 
 ---
 
 ## What I'll prioritize when teaching
 
 **Highest priority (definitely on quiz / Hands-On Lab):**
-1. List methods (append, extend, insert, remove, pop, sort vs sorted)
-2. Dict basics (creation, lookup, common methods, .get with default)
-3. Set basics (uniqueness, basic set operations)
-4. List comprehensions — Pythonic shortcut
-5. NumPy array creation and basic operations
-6. NumPy indexing (basic + boolean) — different from Python lists
-7. Vectorized operations vs Python loops (performance + cleanliness)
-8. `np.where` for vectorized if/else
+1. Dict creation, lookup, common methods, `.get` with default
+2. Set basics (uniqueness, basic set operations)
+3. List methods (append, extend, insert, remove, pop, sort vs sorted)
+4. **List comprehensions** — most Pythonic shortcut, will absolutely show up
+5. NumPy array creation and basic attributes (shape, dtype)
+6. **NumPy boolean indexing** — the filtering pattern
+7. **Vectorized operations vs Python loops** (performance + cleanliness)
+8. **`np.where`** for vectorized if/else
 
-**Medium priority (important but less likely on quiz):**
-- Tuple unpacking
-- Functions basics (def, return, default args)
-- Lambda functions (briefly)
-- File I/O (open/read/write with context manager)
-- NumPy ufuncs
+**Medium priority (cover well but less likely on quiz):**
+- Tuple unpacking, `*rest` unpacking
+- `enumerate`, `zip`, `sorted` — built-in sequence functions
+- Functions: `def`, return, default args, returning multiple values
+- Lambda functions
+- File I/O with `with open()` context manager
+- NumPy ufuncs (element-wise math functions)
+- NumPy fancy indexing
+- `np.random.seed()` for reproducibility
 
-**Lower priority (cover lightly, file away for later):**
+**Lower priority (mention briefly, file away for later):**
 - Generators and generator expressions
-- Linear algebra
-- Random number generation (mention seed though)
-- File I/O for arrays
-- itertools
+- `itertools` module
+- Linear algebra functions
+- NumPy file I/O (`np.save`/`np.load`)
+- `frozenset`
 
-## Carryover from Module 1 Topics to Revisit (mix into quizzes per cumulative preference)
-- `range(N)` exclusivity
-- `5 = x` syntax error pattern
-- String immutability
-- `=` vs `==`
-- Slice exclusivity
-- Aliasing trap (`b = a` shares the reference)
-- `break` vs `continue`
-- Floor division `//`
-- Escape characters
+## Carryover from Module 1 — Topics to Revisit (mix into quizzes per cumulative preference)
+- **`range(N)` exclusivity** — produces 0 through N-1 (he got this wrong on Canvas Quiz 1)
+- **`5 = x` syntax error pattern** — left side of `=` must be a name (also missed on Quiz 1)
+- **String immutability** — `.upper()` returns new, doesn't mutate
+- **`=` vs `==`** — assignment vs equality
+- **Slice exclusivity** — `s[0:3]` returns indices 0, 1, 2
+- **Aliasing trap** — `b = a` on a mutable thing shares the reference; modifying one modifies the other (extra relevant for Module 2 since NumPy slices are also views!)
+- **`break` vs `continue`** — break exits; continue skips one iteration
+- **Floor division `//`** — int result; `/` always returns float in Python 3
+- **Escape characters** — `\\`, `\'`, `\"`, `\n`
+
+## How I'll handle teaching sessions for Module 2
+1. Start each session by reading the relevant subsection from `.source-materials/textbooks/mckinney-3rd-ed/python-builtin.html` or `numpy-basics.html`
+2. Synthesize plain-English version (per Alex's stated preference — no jargon dumps)
+3. Concept → question → his answer → my feedback (the format that worked in Module 1)
+4. Mix in ~30% review questions on Module 1 Topics to Revisit
+5. After each major section, check if anything from the Hands-On Lab content might apply, and surface it early
