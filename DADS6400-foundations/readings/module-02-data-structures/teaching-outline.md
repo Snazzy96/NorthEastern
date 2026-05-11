@@ -72,6 +72,11 @@ These work on any sequence (list, tuple, string, etc.) and you'll see them const
 - **Generator expressions** — `(expr for x in iterable)` with parens instead of brackets
 - **`itertools` module** — `groupby`, `chain`, `combinations`, `permutations`; survey only, don't memorize
 
+### Topics that 2nd ed has in Ch 3 but 3rd ed dropped
+*(Syllabus references 2nd ed, so cover these in case lab/quiz uses them)*
+- **`bisect` module** — `bisect.insort(lst, value)` for maintaining a sorted list; `bisect.bisect(lst, value)` for binary search position. Useful when you need an always-sorted collection.
+- **Currying / partial argument application** — `functools.partial(func, arg1)` returns a new function with `arg1` pre-applied. Lets you build specialized versions of generic functions. Mentioned in the 2nd ed Functions section.
+
 ### Errors and Exception Handling
 - `try` / `except` / `finally` pattern
 - Catching specific exception types (`ValueError`, `KeyError`, `TypeError`, etc.)
