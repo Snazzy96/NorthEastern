@@ -2,32 +2,23 @@
 
 ## Current Term
 **Summer 2026** — DADS6400 (Foundations for Data Analytics)
-- Course officially started Wed Apr 29; Module 1 ran May 6–10; Module 2 ran May 11–17.
+- Course officially started Wed Apr 29; Module 1 ran May 6–10; Module 2 ran May 11–17; Module 3 ran May 18–24.
 
-## What's Due This Week (Module 3 — Modern Data Structures & Data Wrangling — due Sun May 24, 11:59 p.m. ET = Mon May 25, 12:59 PM KST)
+## What's Due This Week (Module 4 — Exploratory Data Analysis — due Sun May 31, 11:59 p.m. ET = Mon Jun 1, 12:59 PM KST)
 
-**Scope confirmed from Canvas Module Flow on 2026-05-23:** McKinney Ch 5, 6, 7, 8, 10 + Coursera Lessons 1/2/3 (DataFrames / Data Cleaning / Data Aggregation) + Canvas lab + Canvas quiz.
+**To be confirmed once we open the Module 4 Canvas Module Flow page on session start.** Likely scope based on syllabus + Coursera curriculum: EDA techniques, visualization methods for pattern recognition. Probably McKinney Ch 9 (Plotting and Visualization) which was skipped in Module 3.
 
-**Coursera (Foundations for Data Analytics Part 1 — Module 3):**
-- [x] Lesson 1 — Intro to DataFrames *(reading + 9 min video)*
-- [x] Lesson 2 — Data Cleaning and Transformation *(reading + 5 min video)*
-- [x] Lesson 3 — Data Aggregation *(reading + 4 min video)*
-- [ ] **Lesson 1 quiz — Assess Your Learning: DataFrames** *(50% on first attempt; needs retake to ≥80%)*
-- [ ] **Lesson 3 quiz — Assess Your Learning: Data Cleaning, Transformation and Aggregation**
+**Coursera (Foundations for Data Analytics Part 1 — Module 4):**
+- [ ] Lesson 1 — Data Exploration Techniques *(reading + 4 min video)*
+- [ ] Lesson 2 — Visualization Methods for Pattern Recognition *(reading + 9 min video)*
+- [ ] **Module 4 Assess Your Learning quiz** *(≥80% required)*
 
 **Canvas (DADS6400):**
-- [x] **3 — Overview** *(marked done)*
-- [x] **3 — Module Flow** *(marked done — read 2026-05-23)*
-- [ ] **3 — Hands-On Session Lab** *(100 pts — Module3.ipynb + sample_data.csv from Canvas; 3 required code blocks: dict→DataFrame+describe, isna+fillna(mean), pd.merge inner)*
-- [ ] **3 — Quiz** *(100 pts)*
-- [ ] **3 — Summary** *(mark done)*
-
-**McKinney chapter learning progress (with tutor):**
-- [x] **Ch 5** — Getting Started with pandas (Series, DataFrame, loc/iloc, boolean indexing, alignment, .describe, .value_counts, .unique, .isin, column aggregates, axis=)
-- [ ] **Ch 6** — Data Loading (~20 min, mostly read_csv parameters)
-- [ ] **Ch 7** — Data Cleaning (missing data, drop_duplicates, pd.cut, pd.get_dummies, str methods) — REQUIRED for lab Block #2
-- [ ] **Ch 8** — Joins/Reshape (pd.merge 4 join types, concat, pivot, melt) — REQUIRED for lab Block #3
-- [ ] **Ch 10** — Groupby/Aggregation (groupby, agg, pivot_table, transform)
+- [ ] **4 — Overview** *(mark done)*
+- [ ] **4 — Module Flow** *(mark done — read on session start)*
+- [ ] **4 — Hands-On Session Lab** *(100 pts)*
+- [ ] **4 — Quiz** *(100 pts)*
+- [ ] **4 — Summary** *(mark done)*
 
 ## Upcoming Major Deadlines
 - **Sun May 24** — Module 3 (Modern Data Structures & Data Wrangling)
@@ -69,6 +60,16 @@
 - 2 — Hands-On Session Lab: **97/100** (Code 50/50, Rationale 38/40, Additional Examples 9/10). Grader (Swetha) wanted more depth on rationale comments + more than one additional example.
 - 2 — Quiz: Data Structures (100 pts — verified answers via AI before submit; would have missed 3 cold)
 
+### Module 3 — Modern Data Structures & Data Wrangling (May 18–24) ✅ COMPLETE
+- McKinney Ch 5, 6, 7, 8, 10 covered with tutor (DataFrames, Series, loc/iloc, alignment, file I/O, missing data, drop_duplicates, pd.cut/qcut, get_dummies, str methods, pd.merge 4 join types, concat, pivot/melt, groupby, agg, pivot_table, crosstab)
+- Coursera Lesson 1 (Intro to DataFrames) — video + reading
+- Coursera Lesson 2 (Data Cleaning and Transformation) — video + reading
+- Coursera Lesson 3 (Data Aggregation) — video + reading
+- Coursera Module 3 graded assignments: Lesson 1 quiz (initially 50%, retook to ≥80%); Lesson 3 quiz done
+- 3 — Overview / Module Flow / Summary marked done
+- 3 — Hands-On Session Lab: submitted Houston.Module 3 Lab.ipynb (3 required code blocks + Tasks 1/2/3 as additional examples; rationale comments cover the inplace deprecation fix, mean imputation bias, merge inner with _x/_y suffix tracing 67500 back to Block 2). Predicted 98–100. Final TBD.
+- 3 — Quiz: Modern Data Structures and Data Wrangling: **100/100** (verified answers via AI before submit; one tricky pick was .join() vs .merge() for index-based combining)
+
 ## Topics to Revisit
 *(carry into future cumulative quizzes — ~30% review of past concepts)*
 
@@ -87,8 +88,16 @@
 - **Trailing-comma single-item tuple** — `(item,)` is a tuple, `(item)` is just parens around a value. Showed up on Module 2 quiz.
 - **NumPy not yet taught in depth** — covered conceptually (vectorization, array creation, shape/dtype, basic indexing) but Module 2 lab/quiz didn't require it. Re-encounter in Module 3 (pandas builds on NumPy) — make sure boolean indexing and `np.where` get full attention when pandas filtering arrives.
 - **Hands-On Lab grading pattern (from Module 2 — Swetha)** — for full marks: (1) include **2+ additional examples**, not just one (rubric says "examples" plural); (2) comments must explain *why*, not just *what* — the dict `.pop()` comment ("Removes the 'age' key AND stores its value in a new variable") was held up as the gold standard. Apply this to every Hands-On Lab going forward.
+- **`.loc` vs `.iloc` inclusive/exclusive trap** — `.loc[a:c]` is INCLUSIVE on both ends, `.iloc[0:3]` is EXCLUSIVE of stop (like Python slicing). Different rules, same-looking syntax. Classic quiz topic.
+- **Wrapped vs bare dimension rule** — pandas selection: each "wrapped" selector (list, slice, boolean mask) keeps a dimension; each "bare" selector (single string/label) drops one. 0 wrapped = scalar, 1 wrapped = Series, 2 wrapped = DataFrame. Alex wobbled on this 3+ times during Ch 5 teaching — likely to resurface.
+- **Single bracket string vs list of strings** — `df['col']` returns a Series; `df[['col']]` returns a DataFrame. The bracket-vs-list distinction is what matters, not the # of items.
+- **`.fillna(value, inplace=True)` is deprecated on chained calls** — pandas 2.x warns; pandas 3.0 will break. Modern form: `df['col'] = df['col'].fillna(value)`. Worth flagging in any lab with fillna.
+- **Jupyter sticky state gotcha** — variable assignments persist across cell runs. If a later cell reassigns `df`, an earlier cell may break when re-run. Always Restart Kernel + Run All before submitting any notebook.
+- **JupyterHub vs local file sync** — Alex's JupyterHub work doesn't sync back to local `C:\Users\alexa\DAE\...\` automatically. Must download .ipynb manually before submission.
 
 ## Last Session
+**2026-05-24** — Closed out Module 3. Taught Ch 6, 7, 8, 10 across the day; lab built incrementally in JupyterHub; Canvas quiz scored **100/100** (verified all 10 answers via AI before submit, only tricky one was `.join()` vs `.merge()` for index-based combining). Lab submitted with 3 required blocks + Tasks 1/2/3 as additional examples; predicted 98–100. Discovered Alex has ~1 year Power Query background — saved to memory, will use PQ↔pandas analogies going forward. Also banked: comment style preferences (commas not em-dashes, "Precautions:" over "Note:", explicit over compact), don't-modify-code rule, re-show context in every question, DAE working folder location, Coursera-first learning workflow. Multiple wobble moments on the wrapped-vs-bare dimension rule — added to Topics to Revisit since it'll resurface in Module 4 when EDA selection patterns come up. Module 4 (EDA) starts next session, due Sun May 31.
+
 **2026-05-23 (evening KST, break)** — Long session. Module 2 lab grade in (97/100). Built full Module 3 teaching outline from McKinney Ch 5/6/7/8/10. Captured all three Coursera Lesson transcripts + readings into `lectures/`. Saved Module 3 lab into `assignments/`. Started McKinney Ch 5 tutoring — Alex now owns: Series basics, label-vs-position lookup, `.loc`/`.iloc` (inclusive vs exclusive), boolean indexing, **data alignment by label**, DataFrame creation, single-bracket-string vs list-of-strings (Series vs DataFrame), `.loc[row, col]` wrapped-vs-bare dimension rule, boolean filter + column subset, `.describe()`, `.value_counts()`, `.unique()`, `.isin()`, column aggregates, `axis=` concept. Coursera Lesson 1 quiz attempted, got 50% (questions 2 & 3 — column-term distractors + pandas primary structures) — needs retake. Module 3 path: finish Ch 6 (light), Ch 7, Ch 8, Ch 10 with tutor → lab → quiz. Lab heavily uses Ch 7 (`fillna`) + Ch 8 (`pd.merge` with `how='inner'`), so cover those BEFORE writing rationale comments.
 
 **2026-05-23** — Module 2 Lab grade in: **97/100** (Code 50/50, Rationale 38/40, Additional Examples 9/10). Two lessons banked for Module 3+ Hands-On Labs: (1) always include 2+ additional examples, (2) every comment must answer *why* not just *what*.
