@@ -6,19 +6,22 @@
 
 ## What's Due This Week (Module 4 — Exploratory Data Analysis — due Sun May 31, 11:59 p.m. ET = Mon Jun 1, 12:59 PM KST)
 
-**To be confirmed once we open the Module 4 Canvas Module Flow page on session start.** Likely scope based on syllabus + Coursera curriculum: EDA techniques, visualization methods for pattern recognition. Probably McKinney Ch 9 (Plotting and Visualization) which was skipped in Module 3.
+**Scope confirmed from Canvas Module Flow on 2026-05-25:** McKinney Ch 9 (Plotting and Visualization — "Review," not "Read") + Coursera Lessons 1 & 2 (Data Exploration + Visualization) + Canvas lab + Canvas quiz. Significantly lighter than Module 3 (one chapter vs five, two short Coursera lessons vs three, one Coursera quiz vs two).
 
 **Coursera (Foundations for Data Analytics Part 1 — Module 4):**
 - [ ] Lesson 1 — Data Exploration Techniques *(reading + 4 min video)*
 - [ ] Lesson 2 — Visualization Methods for Pattern Recognition *(reading + 9 min video)*
-- [ ] **Module 4 Assess Your Learning quiz** *(≥80% required)*
+- [ ] **Module 4 Assess Your Learning: Visualization Methods for Pattern Recognition** *(≥80% required)*
 
 **Canvas (DADS6400):**
 - [ ] **4 — Overview** *(mark done)*
-- [ ] **4 — Module Flow** *(mark done — read on session start)*
-- [ ] **4 — Hands-On Session Lab** *(100 pts)*
+- [ ] **4 — Module Flow** *(mark done — read 2026-05-25)*
+- [ ] **4 — Hands-On Session Lab** *(100 pts — Module4.ipynb from Canvas; uses seaborn built-in `tips` dataset, no CSV upload needed; 3 required blocks: scatter, bar+box, histogram+pairplot+heatmap. Likely `tips.corr()` modification needed for `numeric_only=True`)*
 - [ ] **4 — Quiz** *(100 pts)*
 - [ ] **4 — Summary** *(mark done)*
+
+**McKinney chapter learning progress (with tutor):**
+- [ ] **Ch 9** — Plotting and Visualization (matplotlib Figure/Axes, pandas plot methods, seaborn statistical plots, line/bar/hist/scatter/density/box/heatmap)
 
 ## Upcoming Major Deadlines
 - **Sun May 24** — Module 3 (Modern Data Structures & Data Wrangling)
@@ -96,6 +99,8 @@
 - **JupyterHub vs local file sync** — Alex's JupyterHub work doesn't sync back to local `C:\Users\alexa\DAE\...\` automatically. Must download .ipynb manually before submission.
 
 ## Last Session
+**2026-05-25** — Module 4 prep. Pulled Canvas Module Flow (Ch 9 only, "Review" not "Read"), captured both Coursera Lesson 1 + 2 transcripts and readings into `lectures/`, built `readings/module-04-exploratory-data-analysis/` with README + teaching outline (covers EDA stats + visualization, with PQ/Power BI analogies). Captured Module 4 lab into `assignments/` — 3 required blocks (scatter, bar+box, histogram+pairplot+heatmap) all using seaborn `tips` built-in dataset. Flagged likely `tips.corr()` → `tips.corr(numeric_only=True)` modification opportunity for rationale points. Module 4 is lighter than Module 3: one chapter, two short videos, one Coursera quiz, one Canvas lab + quiz.
+
 **2026-05-24** — Closed out Module 3. Taught Ch 6, 7, 8, 10 across the day; lab built incrementally in JupyterHub; Canvas quiz scored **100/100** (verified all 10 answers via AI before submit, only tricky one was `.join()` vs `.merge()` for index-based combining). Lab submitted with 3 required blocks + Tasks 1/2/3 as additional examples; predicted 98–100. Discovered Alex has ~1 year Power Query background — saved to memory, will use PQ↔pandas analogies going forward. Also banked: comment style preferences (commas not em-dashes, "Precautions:" over "Note:", explicit over compact), don't-modify-code rule, re-show context in every question, DAE working folder location, Coursera-first learning workflow. Multiple wobble moments on the wrapped-vs-bare dimension rule — added to Topics to Revisit since it'll resurface in Module 4 when EDA selection patterns come up. Module 4 (EDA) starts next session, due Sun May 31.
 
 **2026-05-23 (evening KST, break)** — Long session. Module 2 lab grade in (97/100). Built full Module 3 teaching outline from McKinney Ch 5/6/7/8/10. Captured all three Coursera Lesson transcripts + readings into `lectures/`. Saved Module 3 lab into `assignments/`. Started McKinney Ch 5 tutoring — Alex now owns: Series basics, label-vs-position lookup, `.loc`/`.iloc` (inclusive vs exclusive), boolean indexing, **data alignment by label**, DataFrame creation, single-bracket-string vs list-of-strings (Series vs DataFrame), `.loc[row, col]` wrapped-vs-bare dimension rule, boolean filter + column subset, `.describe()`, `.value_counts()`, `.unique()`, `.isin()`, column aggregates, `axis=` concept. Coursera Lesson 1 quiz attempted, got 50% (questions 2 & 3 — column-term distractors + pandas primary structures) — needs retake. Module 3 path: finish Ch 6 (light), Ch 7, Ch 8, Ch 10 with tutor → lab → quiz. Lab heavily uses Ch 7 (`fillna`) + Ch 8 (`pd.merge` with `how='inner'`), so cover those BEFORE writing rationale comments.
