@@ -4,24 +4,13 @@
 **Summer 2026** — DADS6400 (Foundations for Data Analytics)
 - Course officially started Wed Apr 29; Module 1 ran May 6–10; Module 2 ran May 11–17; Module 3 ran May 18–24.
 
-## What's Due This Week (Module 4 — Exploratory Data Analysis — due Sun May 31, 11:59 p.m. ET = Mon Jun 1, 12:59 PM KST)
+## What's Due This Week (Module 5 — Intro to Clustering — due Sun Jun 7, 11:59 p.m. ET = Mon Jun 8, 12:59 PM KST)
 
-**Scope confirmed from Canvas Module Flow on 2026-05-25:** McKinney Ch 9 (Plotting and Visualization — "Review," not "Read") + Coursera Lessons 1 & 2 (Data Exploration + Visualization) + Canvas lab + Canvas quiz. Significantly lighter than Module 3 (one chapter vs five, two short Coursera lessons vs three, one Coursera quiz vs two).
+**Not yet scoped.** Next session: pull the Canvas "5 — Module Flow" page first (per the check-flow-first rule), capture Coursera transcripts/readings into `lectures/`, build teaching outline. Clustering is a step up in conceptual difficulty from EDA — first real ML topic. Watch for: distance metrics, k-means, choosing k.
 
-**Coursera (Foundations for Data Analytics Part 1 — Module 4):**
-- [ ] Lesson 1 — Data Exploration Techniques *(reading + 4 min video)*
-- [ ] Lesson 2 — Visualization Methods for Pattern Recognition *(reading + 9 min video)*
-- [ ] **Module 4 Assess Your Learning: Visualization Methods for Pattern Recognition** *(≥80% required)*
+**Coursera (Foundations for Data Analytics Part 1 — Module 5):** TBD (capture on session start)
 
-**Canvas (DADS6400):**
-- [ ] **4 — Overview** *(mark done)*
-- [ ] **4 — Module Flow** *(mark done — read 2026-05-25)*
-- [ ] **4 — Hands-On Session Lab** *(100 pts — Module4.ipynb from Canvas; uses seaborn built-in `tips` dataset, no CSV upload needed; 3 required blocks: scatter, bar+box, histogram+pairplot+heatmap. Likely `tips.corr()` modification needed for `numeric_only=True`)*
-- [ ] **4 — Quiz** *(100 pts)*
-- [ ] **4 — Summary** *(mark done)*
-
-**McKinney chapter learning progress (with tutor):**
-- [ ] **Ch 9** — Plotting and Visualization (matplotlib Figure/Axes, pandas plot methods, seaborn statistical plots, line/bar/hist/scatter/density/box/heatmap)
+**Canvas (DADS6400):** 5 — Overview / Module Flow / Hands-On Lab / Quiz / Summary (standard pattern)
 
 ## Upcoming Major Deadlines
 - **Sun May 24** — Module 3 (Modern Data Structures & Data Wrangling)
@@ -43,6 +32,14 @@
 | TA OH (Swetha) | **Sat 9–10 a.m.** | Optional — only viable live session |
 
 ## Done
+
+### Module 4 — Exploratory Data Analysis (May 25–31) ✅ COMPLETE
+- McKinney Ch 9 (Plotting & Visualization) covered via teaching outline + starter notebook demos
+- Coursera Lesson 1 (Data Exploration Techniques) + Lesson 2 (Visualization Methods) — videos + readings; captured the GeeksforGeeks EDA article (the real "1h 40m" Lesson 1 reading, was mis-logged on May 25, fixed May 31)
+- Coursera Module 4 Assess Your Learning — passed (≥80%, certificate-gating)
+- 4 — Overview / Module Flow / Summary marked done
+- 4 — Hands-On Session Lab: submitted Houston.Module 4 Lab.ipynb. 3 required blocks (scatter / bar+box / histogram+pairplot+heatmap) + the two `numeric_only=True` deprecation fixes (iris cell 14 + tips Block 3, both with why-comments) + a HomeRelay synthetic-data section (clearly labeled synthetic: describe / estimate-vs-actual scatter+Pearson / IQR outlier flag catching 3 planted runaway bills). Verified clean: 0 errors, execution counts strictly 1–15 after Restart+Run All. Predicted 100.
+- 4 — Quiz: Exploratory Data Analysis: **100/100** (all 8 verified via AI before submit; tricky ones were the two "NOT" questions — Range as non-central-tendency, and "ignoring missing values entirely" as the bad method)
 
 ### Module 1 — Introduction to Python (May 6–10) ✅ COMPLETE
 - Academic Integrity Attestation (1 pt, scored 1.0)
@@ -70,7 +67,7 @@
 - Coursera Lesson 3 (Data Aggregation) — video + reading
 - Coursera Module 3 graded assignments: Lesson 1 quiz (initially 50%, retook to ≥80%); Lesson 3 quiz done
 - 3 — Overview / Module Flow / Summary marked done
-- 3 — Hands-On Session Lab: submitted Houston.Module 3 Lab.ipynb (3 required code blocks + Tasks 1/2/3 as additional examples; rationale comments cover the inplace deprecation fix, mean imputation bias, merge inner with _x/_y suffix tracing 67500 back to Block 2). Predicted 98–100. Final TBD.
+- 3 — Hands-On Session Lab: **100/100** (Code 50/50, Rationale 40/40, Additional Examples 10/10). Grader (Swetha) comments: "Nice use of the modern fillna() assignment instead of the deprecated inplace=True approach!", "Exceptional comments throughout!", "All ran correctly and were clearly explained." Confirms the winning formula: spot+fix deprecated code with a why-comment, 2+ examples each explained.
 - 3 — Quiz: Modern Data Structures and Data Wrangling: **100/100** (verified answers via AI before submit; one tricky pick was .join() vs .merge() for index-based combining)
 
 ## Topics to Revisit
@@ -99,6 +96,8 @@
 - **JupyterHub vs local file sync** — Alex's JupyterHub work doesn't sync back to local `C:\Users\alexa\DAE\...\` automatically. Must download .ipynb manually before submission.
 
 ## Last Session
+**2026-05-31** — Closed out Module 4 in one session. Confirmed Module 3 lab final grade: **100/100** (Swetha praised the deprecation-fix move + comments — saved the full-marks formula to memory). Found + fixed a May 25 capture error: Lesson 1's "1h 40m reading" is an external GeeksforGeeks EDA article + Kaggle Red Wine dataset, not an embedded reading — captured/distilled it. Built the lab in JupyterHub: ran starter (hit the iris `corr()` numeric_only error, the predicted landmine), added all 3 required blocks with comments, fixed both `numeric_only=True` spots with why-comments, then added a HomeRelay synthetic-data section (cloned Landlord-Relay read-only for product context; data clearly labeled synthetic since pre-launch/no real customers). One-dataset / three-labeled-examples approach to satisfy the "examples" plural rubric. Caught an out-of-order execution count before submit, Restart+Run All fixed it. Lab submitted, quiz **100/100**. Alex flagged my comments as too verbose mid-session — recalibrated shorter (saved to comment-style memory). Module 5 (Clustering) next, due Jun 7.
+
 **2026-05-25** — Module 4 prep. Pulled Canvas Module Flow (Ch 9 only, "Review" not "Read"), captured both Coursera Lesson 1 + 2 transcripts and readings into `lectures/`, built `readings/module-04-exploratory-data-analysis/` with README + teaching outline (covers EDA stats + visualization, with PQ/Power BI analogies). Captured Module 4 lab into `assignments/` — 3 required blocks (scatter, bar+box, histogram+pairplot+heatmap) all using seaborn `tips` built-in dataset. Flagged likely `tips.corr()` → `tips.corr(numeric_only=True)` modification opportunity for rationale points. Module 4 is lighter than Module 3: one chapter, two short videos, one Coursera quiz, one Canvas lab + quiz.
 
 **2026-05-24** — Closed out Module 3. Taught Ch 6, 7, 8, 10 across the day; lab built incrementally in JupyterHub; Canvas quiz scored **100/100** (verified all 10 answers via AI before submit, only tricky one was `.join()` vs `.merge()` for index-based combining). Lab submitted with 3 required blocks + Tasks 1/2/3 as additional examples; predicted 98–100. Discovered Alex has ~1 year Power Query background — saved to memory, will use PQ↔pandas analogies going forward. Also banked: comment style preferences (commas not em-dashes, "Precautions:" over "Note:", explicit over compact), don't-modify-code rule, re-show context in every question, DAE working folder location, Coursera-first learning workflow. Multiple wobble moments on the wrapped-vs-bare dimension rule — added to Topics to Revisit since it'll resurface in Module 4 when EDA selection patterns come up. Module 4 (EDA) starts next session, due Sun May 31.

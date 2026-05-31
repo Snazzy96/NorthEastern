@@ -14,9 +14,11 @@ In this lesson we begin by exploring **Central Tendencies**, which includes unde
 
 ### Lesson Resources
 
-- **"Exploratory Data Analysis" reading** — embedded Coursera reading (text-only, no separate URL).
-- **Dataset** — provided by Coursera, used for examples in the videos.
-- **`Pandas_Cheat_Sheet.pdf`**, **`Pandas_Python_Cheat_Sheet.pdf`**, **`Numpy_Python_Cheat_Sheet.pdf`** — Coursera-hosted PDFs (gated download).
+> **Correction (2026-05-31):** the May 25 capture wrongly logged these as an embedded text-only reading "with no separate URL." They are actually two EXTERNAL links on the Coursera supplement page:
+
+- **"Exploratory Data Analysis" reading** → GeeksforGeeks article: https://www.geeksforgeeks.org/data-analysis/exploratory-data-analysis-in-python/ — this is the real "1h 40m" reading body. **Fully distilled into `module04-geeksforgeeks-eda-reading.md`.**
+- **"Dataset"** → Kaggle *Red Wine Quality* (Cortez et al. 2009): https://www.kaggle.com/datasets/uciml/red-wine-quality-cortez-et-al-2009 — 1,599 red-wine samples, 11 physicochemical features + a `quality` score 0–10. (Note: the GeeksforGeeks article itself codes against a *different* file, `WineQT.csv`, 1,143 rows — see the distill for the distinction.)
+- The `Pandas`/`Numpy` cheat-sheet PDFs referenced in the May 25 capture were NOT on this page — that was part of the same mistaken capture. Ignore unless they resurface elsewhere.
 
 ---
 
@@ -36,6 +38,6 @@ As you are watching the video, think about how these visualizations can guide yo
 
 ## Coursera-only quirks to remember
 
-- Lesson 1 lists 1h 40m of "reading" — like Module 3 Lesson 1, this is misleading; the actual on-page text is short. The duration is for the linked McKinney chapter + cheat sheets.
+- Lesson 1 lists 1h 40m of "reading" — the on-page Coursera text is just the short framing paragraph (captured above). The "1h 40m" is the linked **GeeksforGeeks EDA article**, which is the substantive reading. Captured separately in `module04-geeksforgeeks-eda-reading.md`.
 - Lesson 2 lists only 2m of reading — basically just the framing paragraph. The video (9 min) is where the actual content is.
 - ONE Coursera graded assignment in Module 4 (vs. TWO in Module 3): "Module 4 Assess Your Learning: Visualization Methods for Pattern Recognition" — needs ≥80% for the Coursera Part 1 certificate.
