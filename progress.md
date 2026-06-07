@@ -6,11 +6,22 @@
 
 ## What's Due This Week (Module 5 — Intro to Clustering — due Sun Jun 7, 11:59 p.m. ET = Mon Jun 8, 12:59 PM KST)
 
-**Not yet scoped.** Next session: pull the Canvas "5 — Module Flow" page first (per the check-flow-first rule), capture Coursera transcripts/readings into `lectures/`, build teaching outline. Clustering is a step up in conceptual difficulty from EDA — first real ML topic. Watch for: distance metrics, k-means, choosing k.
+**Scope captured live 2026-06-07 (Canvas Module Flow + all 4 Coursera lessons via Chrome MCP).** ⚠️ HEAVIER than Module 4 — first real ML topic. 4 Coursera lessons, 4 textbook reading chunks across 3 new books, TWO graded Coursera assessments, Canvas lab + quiz. Lab due-date grace to Jun 10.
 
-**Coursera (Foundations for Data Analytics Part 1 — Module 5):** TBD (capture on session start)
+**Coursera (Module 5) — all 4 video transcripts captured in `lectures/`:**
+- [ ] Lesson 1 — Clustering Techniques (3m video) — what clustering is, 3 algorithm families
+- [ ] Lesson 2 — Pattern Recognition (2m video) — k-means on Iris, unsupervised
+- [ ] Lesson 3 — Clustering Fundamentals (6m video) — proximity measures, SMC/Jaccard, Euclidean/Manhattan/Minkowski
+- [ ] Lesson 4 — Cluster Validity (10m video) — internal (SSE/Dunn/silhouette) vs external (precision/recall/Rand/FMI) validation
+- [ ] **Assess Your Learning: Clustering Techniques** (≥80%)
+- [ ] **Assess Your Learning: Cluster Validity** (≥80%) — SECOND graded assessment, don't miss it
 
-**Canvas (DADS6400):** 5 — Overview / Module Flow / Hands-On Lab / Quiz / Summary (standard pattern)
+**Textbook chapters (via O'Reilly Learning, NEU email, "Institution not listed"):** Han Ch 10 + Ch 2.4, Aggarwal Ch 3 + Ch 6.9, Xiong&Li Ch 23. Not in repo; transcripts cover testable concepts.
+
+**Canvas (DADS6400):**
+- [ ] **5 — Overview** / **5 — Module Flow** / **5 — Summary** (mark done)
+- [ ] **5 — Hands-On Session Lab** (100 pts — `Module5.ipynb`; 3 blocks: Similarity Matrix / Jaccard Coefficient / Contingency Matrix. ⚠️ Canvas gave only headers, not code — need notebook downloaded)
+- [ ] **5 — Quiz: Introduction to Clustering Techniques** (100 pts)
 
 ## Upcoming Major Deadlines
 - **Sun May 24** — Module 3 (Modern Data Structures & Data Wrangling)
