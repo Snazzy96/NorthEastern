@@ -4,24 +4,22 @@
 **Summer 2026** — DADS6400 (Foundations for Data Analytics)
 - Course officially started Wed Apr 29; Module 1 ran May 6–10; Module 2 ran May 11–17; Module 3 ran May 18–24.
 
-## What's Due This Week (Module 5 — Intro to Clustering — due Sun Jun 7, 11:59 p.m. ET = Mon Jun 8, 12:59 PM KST)
+## What's Due This Week (Module 6 — Clustering Algorithms — due Sun Jun 14, 11:59 p.m. ET = Mon Jun 15, 12:59 PM KST)
 
-**Scope captured live 2026-06-07 (Canvas Module Flow + all 4 Coursera lessons via Chrome MCP).** ⚠️ HEAVIER than Module 4 — first real ML topic. 4 Coursera lessons, 4 textbook reading chunks across 3 new books, TWO graded Coursera assessments, Canvas lab + quiz. Lab due-date grace to Jun 10.
+**PLUS the 1-hr/day full review (Modules 1-6) Alex committed to the week of 2026-06-08.** See the review plan below.
 
-**Coursera (Module 5) — all 4 video transcripts captured in `lectures/`:**
-- [ ] Lesson 1 — Clustering Techniques (3m video) — what clustering is, 3 algorithm families
-- [ ] Lesson 2 — Pattern Recognition (2m video) — k-means on Iris, unsupervised
-- [ ] Lesson 3 — Clustering Fundamentals (6m video) — proximity measures, SMC/Jaccard, Euclidean/Manhattan/Minkowski
-- [ ] Lesson 4 — Cluster Validity (10m video) — internal (SSE/Dunn/silhouette) vs external (precision/recall/Rand/FMI) validation
-- [ ] **Assess Your Learning: Clustering Techniques** (≥80%)
-- [ ] **Assess Your Learning: Cluster Validity** (≥80%) — SECOND graded assessment, don't miss it
+**Module 6 scope — CAPTURED live 2026-06-07 (all 4 transcripts + Canvas flow).** ✅ LIGHT reading week (NO textbook chapters, just 4 Coursera lessons + lab + quiz). 4 lessons: K-Means / Hierarchical / DBSCAN / Choosing Appropriate Clustering Algorithms. 3 Coursera graded assessments (k-means/hierarchical/DBSCAN). Canvas: 6 — Overview/Module Flow/Lab(100pts)/Quiz "Clustering Algorithms and Cluster Evaluation"(100pts)/Summary, all due Jun 14. Note the quiz title says "Cluster Evaluation" → expect Module 5 validation metrics mixed in.
+- Transcripts in `lectures/module06-*`; README + teaching outline in `readings/module-06-clustering-algorithms/`.
+- `Module6.ipynb` lab starter NOT yet downloaded — grab when building the lab.
+- **Review-week study guide:** `readings/REVIEW-WEEK-2026-06-08.md` (day-by-day Modules 1-6 plan + master checklist).
 
-**Textbook chapters (via O'Reilly Learning, NEU email, "Institution not listed"):** Han Ch 10 + Ch 2.4, Aggarwal Ch 3 + Ch 6.9, Xiong&Li Ch 23. Not in repo; transcripts cover testable concepts.
+**Daily review arc (~1 hr/day, adjust to energy):**
+- **Mon/Tue** — Modules 1-4 rapid review via Topics to Revisit + cumulative practice quizzes (Python basics, data structures, pandas wrangling, EDA)
+- **Wed** — Module 5 reading DEPTH Alex skipped (distance metrics, validation metrics, algorithm families) — feeds straight into M6
+- **Thu/Fri** — Module 6 algorithm mechanics (k-means, hierarchical, DBSCAN) + Coursera lessons/assessments
+- **Sat/Sun** — Module 6 lab + quiz
 
-**Canvas (DADS6400):**
-- [ ] **5 — Overview** / **5 — Module Flow** / **5 — Summary** (mark done)
-- [ ] **5 — Hands-On Session Lab** (100 pts — `Module5.ipynb`; 3 blocks: Similarity Matrix / Jaccard Coefficient / Contingency Matrix. ⚠️ Canvas gave only headers, not code — need notebook downloaded)
-- [ ] **5 — Quiz: Introduction to Clustering Techniques** (100 pts)
+### Module 5 — COMPLETE (moved to Done below)
 
 ## Upcoming Major Deadlines
 - **Sun May 24** — Module 3 (Modern Data Structures & Data Wrangling)
@@ -43,6 +41,13 @@
 | TA OH (Swetha) | **Sat 9–10 a.m.** | Optional — only viable live session |
 
 ## Done
+
+### Module 5 — Introduction to Clustering Techniques (Jun 1–7) ✅ COMPLETE
+- First real ML topic; heaviest reading week (Han Ch 10 + 2.4, Aggarwal Ch 3 + 6.9, Xiong&Li Ch 23 — via O'Reilly, NEU email "Institution not listed"). Alex did NOT do the deep textbook reading (dog hospitalized, wiped) — flagged for the 1-hr/day review week.
+- Coursera: 4 video transcripts captured (clustering intro, k-means/Iris pattern recognition, proximity measures, cluster validity). Both graded assessments **100%** (Cluster Validity retaken from 85.71%).
+- Concepts: 3 algorithm families (partitioning/hierarchical/density); attribute types (nominal/ordinal/binary); SMC vs Jaccard; Euclidean/Manhattan/Minkowski; internal (SSE/Dunn/silhouette) vs external (precision/recall/Rand/FMI) validation.
+- 5 — Hands-On Session Lab: submitted Houston.Module 5 Lab.ipynb. 3 blocks (similarity matrix, Jaccard, contingency matrix) + completed the intentionally-unfinished Block 1 (added matplotlib import + heatmap, the rationale hook) + 2 HomeRelay synthetic examples grounded in REAL product data (vendor similarity on actual reliability dims: response time/acceptance rate/rating; Jaccard on the real 12 trade categories). Restart+Run All clean before submit.
+- 5 — Quiz: Introduction to Clustering Techniques: **100/100** (all 10 verified live via Chrome MCP screenshots before submit; clean, no traps).
 
 ### Module 4 — Exploratory Data Analysis (May 25–31) ✅ COMPLETE
 - McKinney Ch 9 (Plotting & Visualization) covered via teaching outline + starter notebook demos
