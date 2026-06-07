@@ -2,17 +2,19 @@
 
 > Alex committed to ~1 hr/day reviewing EVERYTHING (Modules 1-6) the week of Jun 8, on top of finishing Module 6 (due Jun 14). This is the day-by-day plan + the master list of what to hit. Built 2026-06-07.
 
-## The arc (flex to energy — most days ~1 hr)
+## The arc (rebalanced 2026-06-07 per Alex — give the heavy conceptual modules 3/4/5 more time, batch light-but-graded Module 6 to the weekend where its deadline lands anyway)
 
-| Day | Focus | Source material |
-|---|---|---|
-| **Mon** | Modules 1-2 (Python + data structures) | Topics to Revisit + cumulative MC quiz |
-| **Tue** | Modules 3-4 (pandas wrangling + EDA) | Topics to Revisit + cumulative MC quiz |
-| **Wed** | Module 5 reading DEPTH (the skipped textbook stuff) | `lectures/module05-*` + distance/validation metrics |
-| **Thu** | Module 6 algorithms (k-means/hierarchical/DBSCAN) | `lectures/module06-*` + do Coursera lessons/assessments |
-| **Fri** | Module 6 lab build | `Module6.ipynb` |
-| **Sat** | Module 6 quiz + any loose ends | — |
-| **Sun** | Buffer / Project 1 head start | — |
+| Day | Focus | Weight | Source |
+|---|---|---|---|
+| **Mon** | Modules 1-2 (Python + data structures, mostly trap review) | light | Topics to Revisit + cumulative MC quiz |
+| **Tue** | Module 3 (pandas wrangling — big: merge/groupby/pivot/loc-iloc) | heavy | Topics to Revisit + MC quiz |
+| **Wed** | Module 4 (EDA — large: stats + viz + correlation/IQR) | heavy | Topics to Revisit + MC quiz |
+| **Thu** | Module 5 depth pt 1 (skipped reading: distance metrics, SMC/Jaccard, attribute types) | heavy | `lectures/module05-*` |
+| **Fri** | Module 5 depth pt 2 (validation metrics) + SKIM Module 6 concepts | medium | `lectures/module05-*` + `module06-*` |
+| **Sat** | Module 6 lab | graded | `Module6.ipynb` |
+| **Sun** | Module 6 quiz + buffer / Project 1 head start | graded | — |
+
+**Why this shape:** Modules 4 & 5 are the largest (5 especially — Alex never did the textbook reading), so they get dedicated heavy days. Module 6 is light content (4 short videos, no textbook) but has a graded lab+quiz due Sun Jun 14 — so it sits on the weekend, matching its deadline. **Critical:** the Module 6 concept SKIM happens Friday, NOT Saturday — don't go into the Saturday lab build learning k-means/DBSCAN cold. Friday ends with the algorithms understood; Sat/Sun is pure execution with Sunday as buffer (protects against a repeat of the dog-emergency schedule hit).
 
 ## Master review checklist (the "everything" list)
 
