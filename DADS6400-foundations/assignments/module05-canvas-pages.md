@@ -23,13 +23,55 @@
 - Upload into Jupyter, open it, run all the existing code blocks
 - Follow along, experiment, run all provided cells
 
-**Step 2** — Add the three code blocks below with print statements + rationale comments. Run each after writing it.
+**Step 2** — Add the three code blocks below with print statements + rationale comments. Run each after writing it. (Full code captured 2026-06-07 after expanding the Canvas dropdowns.)
 
-- **Code Block #1 — Similarity Matrix**
-- **Code Block #2 — Jaccard Coefficient**
-- **Code Block #3 — Contingency Matrix**
+### Code Block #1 — Similarity Matrix
+> Construct a similarity matrix for a set of data points. Calculate pairwise similarities on a sample dataset. Display the matrix visually.
 
-> ⚠️ **IMPORTANT difference from Module 4:** the Canvas page does NOT paste the actual code for these three blocks (Module 4 gave the full code; this one only gives the headers). The actual starter code + any scaffolding for these blocks must be inside `Module5.ipynb`. **We need that notebook downloaded before we can build the lab.** Drop it in Downloads and I'll read it.
+```python
+import numpy as np
+import seaborn as sns
+from sklearn.metrics import pairwise_distances
+# Sample data points
+data = np.array([[1, 2], [5, 4], [3, 6], [4, 7]])
+# Calculate pairwise distances
+distances = pairwise_distances(data, metric='euclidean')
+# Convert distances to similarity
+similarity = 1 / (1 + distances)
+# Plot the similarity matrix
+```
+
+⚠️ **Block #1 is INCOMPLETE as given** — it ends on the comment `# Plot the similarity matrix` with no plot line. The student must finish it. Need to add a heatmap, e.g. `sns.heatmap(similarity, annot=True)` + a title + `plt.show()`. Also: it imports `seaborn` but NOT `matplotlib.pyplot`, so plotting with a title/show needs `import matplotlib.pyplot as plt`. **This is the built-in modification/rationale opportunity for this lab** (analogous to the numeric_only fix in M4) — complete the block AND explain why (distance→similarity via 1/(1+d): closer points = smaller distance = similarity nearer 1).
+
+### Code Block #2 — Jaccard Coefficient
+> Measures similarity between two sets = intersection / union. Define two sample sets and compute it.
+
+```python
+from sklearn.metrics import jaccard_score
+# Sample binary data
+set1 = [1, 1, 0, 0, 1]
+set2 = [0, 1, 1, 1, 1]
+# Calculate Jaccard Coefficient
+jaccard = jaccard_score(set1, set2)
+print(f"Jaccard Coefficient: {jaccard}")
+```
+Runs clean on binary data. (Manual check: positions where BOTH = 1 → index 1 and 4 = 2 shared; union of present = indices 0,1,2,3,4 = 5; Jaccard = 2/5 = 0.4.) Ties straight to Lesson 3.
+
+### Code Block #3 — Contingency Matrix
+> Shows the relationship between two sets of cluster labels. Compute and display it.
+
+```python
+from sklearn.metrics import confusion_matrix
+import seaborn as sns
+# Sample cluster labels (for demonstration purposes)
+true_labels = [0, 0, 1, 1, 2, 2]
+predicted_labels = [0, 1, 1, 2, 2, 0]
+# Calculate the Contingency Matrix
+matrix = confusion_matrix(true_labels, predicted_labels)
+# Plot the matrix
+sns.heatmap(matrix, annot=True, fmt='g')
+```
+Note: titled "Contingency Matrix" but uses `confusion_matrix`. The clustering-proper tool is `sklearn.metrics.cluster.contingency_matrix` (confusion_matrix assumes the labels mean the same thing in both sets, which isn't true for clustering — cluster "0" in predicted needn't equal class "0" in truth). **Good additional-example angle:** show `contingency_matrix` alongside and explain the difference. Also imports `seaborn` but not `plt` (same gap as Block #1).
 
 ---
 
