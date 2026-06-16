@@ -55,15 +55,3 @@ A repo where I dump course materials (syllabi, slides, assignments, notes, readi
 
 Templates for spinning up a new course folder when the time comes.
 
-## AI policy — confirmed for DADS6400
-
-From the syllabus:
-> *"AI is an important part of the innovation landscape. We encourage you to use such tools when appropriate, but in no case, can you allow an AI Chatbot or related tool to do your writing for you, whether it is for an individual assignment or a group project. If you use AI tools of any kind, cite them appropriately."*
-
-**Operating rules:**
-1. AI use is permitted and encouraged
-2. Cite AI any time you use it
-3. AI cannot do your writing for you (Claude won't draft your final submission prose; it'll help you outline, draft yourself, and critique)
-4. Plagiarism rules apply to AI output the same as any source
-
-Full reference: [`_meta/ai-policy-northeastern.md`](./_meta/ai-policy-northeastern.md)
