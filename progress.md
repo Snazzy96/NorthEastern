@@ -16,7 +16,10 @@
 - **Project 1: Clustering for Global Insight (100 pts, 20% of course grade) — the real lift, and it's CLUSTERING not time series.** Economist Democracy Index dataset (5 score cols, 4 regime types). Task 1 selection+scaling / Task 2 K-Means+elbow / Task 3 hierarchical+dendrogram (2 linkages) / Task 4 density plots. Two reflection traps for rationale pts: "do we need to scale?" (all 5 cols already 0–10 → reason about it) + "did we need elbow?" (we already know K=4 → sanity check).
 - ⚠️ Naming bug: Canvas Overview + Module Flow mislabel the project "Clustering Algorithms and Cluster Evaluation" (copy-paste from Mod 6). Real title = "Clustering for Global Insight." Trust the assignment page.
 - Files: transcripts `lectures/module07-*`; readings `lectures/module07-coursera-readings.md`; full Canvas capture `assignments/module07-canvas-pages.md`; README + teaching outline `readings/module-07-introduction-to-time-series-analysis/`.
-- **STILL NEEDED (downloads, need Alex's go-ahead):** `Module7.ipynb`, `Project1.ipynb`, Democracy Index CSV, "Congratulations" Coursera reading.
+- **FILES RECEIVED 2026-06-21** (Alex dropped them in the new comms folder `OneDrive\Desktop\Northeastern`): `Module7.ipynb`, `Project 1.ipynb`, `democracy_index.csv` — all copied to the DAE working folder, ready to open in Jupyter. Still pending: "Congratulations" Coursera reading (cert gate).
+- **Dataset = 2021 Democracy Index, 167 countries.** 5 feature cols (all 0–10 scale → scaling is a *reasoning* question, not automatic), `democracy_index` composite (used for Task 6 density plots), `category` = ground-truth regime (Flawed 55/Authoritarian 53/Hybrid 39/Full 20). Project 1.ipynb has 6 task cells (not 4); mapping + 3 rationale traps documented in `projects/project-01-clustering-global-insight/README.md`.
+- **Lab starter already CONTAINS both code blocks** (CB1 ACF + CB2 multiplicative decomp) — so the lab work = run them, fix the 2 deprecations with why-comments, add 3 examples.
+- **NEW: comms/handoff folder** `C:\Users\alexa\OneDrive\Desktop\Northeastern` — Alex drops downloads here for Claude; route to DAE folder / repo. (memory: reference_comms_handoff_folder)
 
 ### Module 6 — COMPLETE (lab built+ready, quiz 100/100, 3 Coursera assessments done) — see Done below
 
