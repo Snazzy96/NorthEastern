@@ -58,6 +58,11 @@
 
 ## Done
 
+### Module 6 — Clustering Algorithms (Jun 8–14) ✅ COMPLETE
+- 4 Coursera lessons (K-Means/Hierarchical/DBSCAN/Choosing) + 3 graded assessments done (K-Means 100%, Hierarchical + DBSCAN verified pre-submit). DBSCAN Q5 trap: gene/clear/low-noise → Hierarchical, not K-Means.
+- **6 — Hands-On Lab: 99/100** — Houston.Module 6 Lab.ipynb. Docked **−1 on Additional Examples (9/10) for having only 2 examples** (Swetha's bar is 3 — see corrected lab-grading note in Topics to Revisit). Code + Rationale full. 2 fresh HomeRelay examples (landlord K-Means segmentation + ticket-type dendrogram, deliberately off vendors). Fixed the `KMeans` no-`n_init` FutureWarning with a Modification comment.
+- **6 — Quiz: Clustering Algorithms and Cluster Evaluation: 100/100** (all 10 verified pre-submit; traps: Q2 OPTICS→DBSCAN, Q5 GMM→K-Means, Q9 "answer not listed" bait→DBSCAN).
+
 ### Module 5 — Introduction to Clustering Techniques (Jun 1–7) ✅ COMPLETE
 - First real ML topic; heaviest reading week (Han Ch 10 + 2.4, Aggarwal Ch 3 + 6.9, Xiong&Li Ch 23 — via O'Reilly, NEU email "Institution not listed"). Alex did NOT do the deep textbook reading (dog hospitalized, wiped) — flagged for the 1-hr/day review week.
 - Coursera: 4 video transcripts captured (clustering intro, k-means/Iris pattern recognition, proximity measures, cluster validity). Both graded assessments **100%** (Cluster Validity retaken from 85.71%).
@@ -119,7 +124,7 @@
 - **Dict keys must be hashable = immutable** — only str/int/float/tuple-of-hashables can be keys. Lists/sets/dicts are mutable → NOT hashable → can't be keys. Missed on Module 2 Canvas Quiz.
 - **Trailing-comma single-item tuple** — `(item,)` is a tuple, `(item)` is just parens around a value. Showed up on Module 2 quiz.
 - **NumPy not yet taught in depth** — covered conceptually (vectorization, array creation, shape/dtype, basic indexing) but Module 2 lab/quiz didn't require it. Re-encounter in Module 3 (pandas builds on NumPy) — make sure boolean indexing and `np.where` get full attention when pandas filtering arrives.
-- **Hands-On Lab grading pattern (from Module 2 — Swetha)** — for full marks: (1) include **2+ additional examples**, not just one (rubric says "examples" plural); (2) comments must explain *why*, not just *what* — the dict `.pop()` comment ("Removes the 'age' key AND stores its value in a new variable") was held up as the gold standard. Apply this to every Hands-On Lab going forward.
+- **Hands-On Lab grading pattern (Swetha) — CORRECTED 2026-06-21: full Examples marks need THREE examples, not "2+".** Empirical: Mod 2 (1)=9/10, Mod 3 (3)=10/10, Mod 4 (3)=10/10, Mod 5 (2)=9/10, Mod 6 (2)=9/10. She bands 1–2 as "some relevant examples" (9) and 3+ as "Exceeds" (10). The rubric's plural wording ("additional examples") misleads — 2 is NOT enough. Also: (2) comments must explain *why*, not just *what* — the dict `.pop()` comment ("Removes the 'age' key AND stores its value in a new variable") was the gold standard. **Module 7 lab + Project: do 3 examples.**
 - **`.loc` vs `.iloc` inclusive/exclusive trap** — `.loc[a:c]` is INCLUSIVE on both ends, `.iloc[0:3]` is EXCLUSIVE of stop (like Python slicing). Different rules, same-looking syntax. Classic quiz topic.
 - **Wrapped vs bare dimension rule** — pandas selection: each "wrapped" selector (list, slice, boolean mask) keeps a dimension; each "bare" selector (single string/label) drops one. 0 wrapped = scalar, 1 wrapped = Series, 2 wrapped = DataFrame. Alex wobbled on this 3+ times during Ch 5 teaching — likely to resurface.
 - **Single bracket string vs list of strings** — `df['col']` returns a Series; `df[['col']]` returns a DataFrame. The bracket-vs-list distinction is what matters, not the # of items.
