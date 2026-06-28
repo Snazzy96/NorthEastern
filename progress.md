@@ -6,9 +6,9 @@
 
 ## What's Due Next (Project 2 — Time Series Feature Extraction — due Sun Jul 5)
 
-**Module 7 + Project 1 GRADED 2026-06-28 — both strong. See Done. Apply the project-completeness lessons (Topics to Revisit) to Project 2.**
+**Module 7 + Project 1 GRADED 2026-06-28 — both strong, week fully closed. See Done. Apply the project-completeness lessons (Topics to Revisit) to Project 2.**
 
-> **✅ Module 7 = clean week. Lab 100/100, Project 1 94/100.** STILL OPEN: confirm Coursera Module 7 lessons fully marked + the "Congratulations" reading → claim the **Part 1 certificate** (required to pass).
+> **✅ Module 7 = clean week, ALL CLOSED. Lab 100/100, Project 1 94/100, Coursera Part 1 cert item 1/1 (cert claimed — pass requirement met).**
 
 ### Module 7 — Intro to Time Series Analysis (due Jun 21, grace Jun 24) — GRADED, see Done
 
@@ -70,7 +70,7 @@
 ### Module 7 — Intro to Time Series Analysis + Project 1 (Jun 15–21) ✅ COMPLETE — GRADED 2026-06-28
 - **7 — Hands-On Lab: 100/100** — Houston.Module 7 Lab.ipynb. Code 50/50, Rationale 40/40, Examples 10/10. Swetha: "Solid submission!!" First lab to hit full Examples since the 3-example bar was corrected — confirms the formula (3 examples each explained, fix both CB1 deprecations with why-comments: `use_line_collection=True` dropped, `freq='M'`→`'ME'`). 3 HomeRelay sim examples (ACF on daily tickets / multiplicative decomp on monthly revenue / SMA+EMA on response time).
 - **Project 1 — Clustering for Global Insight: 94/100** (Task 1 scaling 9/10, Task 2 K-Means 38/40, Task 3 hierarchical 40/40, Task 4 density plots **7/10** — the weakest task, bottom of "Approaching Standard"). Every point lost was **completeness/specificity, not correctness** — see the three project lessons in Topics to Revisit. Task 3 perfect (complete-linkage-vs-Ward outlier-sensitivity comparison landed). Biggest lever = Task 4: "show the clustering solution" wanted cluster **membership** (which countries), not just counts.
-- **Quiz 7 + 3 Coursera assessments** done (verified via AI). Coursera Part 1 cert: confirm lessons marked + "Congratulations" reading to claim (required to pass) — STILL OPEN.
+- **Quiz 7 + 3 Coursera assessments** done (verified via AI). **Coursera Part 1 certificate — DONE, Canvas item scored 1/1 (pass requirement met).**
 
 ### Module 6 — Clustering Algorithms (Jun 8–14) ✅ COMPLETE
 - 4 Coursera lessons (K-Means/Hierarchical/DBSCAN/Choosing) + 3 graded assessments done (K-Means 100%, Hierarchical + DBSCAN verified pre-submit). DBSCAN Q5 trap: gene/clear/low-noise → Hierarchical, not K-Means.
