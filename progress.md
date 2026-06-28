@@ -4,11 +4,22 @@
 **Summer 2026** — DADS6400 (Foundations for Data Analytics)
 - Course officially started Wed Apr 29; Module 1 ran May 6–10; Module 2 ran May 11–17; Module 3 ran May 18–24.
 
-## What's Due Next (Project 2 — Time Series Feature Extraction — due Sun Jul 5)
+## What's Due NOW (Module 8 — Time Series Analysis II — due Sun Jun 28, grace/available to Jul 1)
 
-**Module 7 + Project 1 GRADED 2026-06-28 — both strong, week fully closed. See Done. Apply the project-completeness lessons (Topics to Revisit) to Project 2.**
+**⚠️ LIVE DELIVERABLE — nothing submitted yet (confirmed on Canvas Assignments page 2026-06-28). This was MISSING from the tracker — it jumped M7→Project 2 and skipped Module 8.**
 
-> **✅ Module 7 = clean week, ALL CLOSED. Lab 100/100, Project 1 94/100, Coursera Part 1 cert item 1/1 (cert claimed — pass requirement met).**
+- **8 — Quiz: Time Series Analysis II (70 pts)** — due Jun 28, available to Jul 1. NO submission.
+- **8 — Hands-On Session Lab (100 pts)** — due Jun 28, available to Jul 1. NO submission.
+- Lighter than M7: **quiz + lab only, NO project this week.** Continuation of Module 7 time-series content (Part II).
+- NOT yet captured: Module 8 Coursera lessons / Canvas Module Flow / lab starter. NEXT STEP = pull the "8 — Module Flow" page first (per feedback_check_canvas_flow_first), then transcripts + lab.
+
+### Then Jul 5 (Module 9 week) = another TRIPLE
+- **9 — Project 2: Time Series Feature Extraction for Human Activity Classification (100 pts)** — time-series themed but lands in the text-analysis week. Apply the project-completeness lessons below.
+- **9 — Quiz: Introduction to Text Analysis (100 pts)** + **9 — Hands-On Session Lab (100 pts)** — course PIVOTS to text analysis here.
+
+### Module 7 + Project 1 — GRADED 2026-06-28, week fully closed (see Done)
+
+> **✅ Lab 100/100, Project 1 94/100, Coursera Part 1 cert 1/1 (pass requirement met).**
 
 ### Module 7 — Intro to Time Series Analysis (due Jun 21, grace Jun 24) — GRADED, see Done
 
@@ -46,16 +57,21 @@
 
 ### Module 5 — COMPLETE (moved to Done below)
 
-## Upcoming Major Deadlines
-- **Sun May 24** — Module 3 (Modern Data Structures & Data Wrangling)
-- **Sun May 31** — Module 4 (Exploratory Data Analysis)
-- **Sun Jun 7** — Module 5 (Clustering Intro)
-- **Sun Jun 14** — Module 6 (Clustering Algorithms)
-- **Sun Jun 21** — Module 7 + Project 1 (Clustering for Global Insight) + Coursera Part 1 certificate
-- **Sun Jul 5** — Project 2 (Time Series Feature Extraction)
-- **Sun Jul 26** — Project 3 (Keyword Co-Occurrence Networks) + Coursera Part 2 certificate
-- **Sun Aug 9** — Final assignment (Expected Values & Variance)
+## Upcoming Major Deadlines (corrected from Canvas Assignments page 2026-06-28)
+- **Sun May 24** — Module 3 (Modern Data Structures & Data Wrangling) ✅
+- **Sun May 31** — Module 4 (Exploratory Data Analysis) ✅
+- **Sun Jun 7** — Module 5 (Clustering Intro) ✅
+- **Sun Jun 14** — Module 6 (Clustering Algorithms) ✅
+- **Sun Jun 21** — Module 7 + Project 1 (Clustering for Global Insight) + Coursera Part 1 certificate ✅
+- **Sun Jun 28** (grace Jul 1) — **Module 8: Time Series Analysis II** — Quiz (70) + Lab (100) ← **NOW**
+- **Sun Jul 5** (grace Jul 8) — **Module 9: Intro to Text Analysis** — Project 2 (Time Series Feature Extraction, 100) + Quiz (100) + Lab (100)
+- **Sun Jul 12** — Module 10: N-Grams & BiGrams — Quiz (90) + Lab (100)
+- **Sun Jul 19** — Module 11: Network Analysis / Keyword Co-Occurrence — Quiz (100) + Lab (100)
+- **Sun Jul 26** — Module 12: Probability — Assignment 1 Continuous Probability (100) + Project 3 Keyword Co-Occurrence Networks (100) + Coursera Part 2 cert
+- **Sun Aug 2** — Module 13: Assignment 2 Joint & Marginal Distributions (100)
+- **Sun Aug 9** — Module 14: Assignment 3 Expected Values & Variance (100)
 - **Sun Aug 16** — End of Course Survey
+- **Course content arc:** Modules 1–4 Python/pandas/EDA → 5–7 clustering → **8 time series** → 9–11 text analysis (text/n-grams/networks) → 12–14 probability.
 
 ## Live Sessions (KST conversions — Alex is in Korea, async learner)
 | Session | KST | Status |
