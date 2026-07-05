@@ -29,6 +29,7 @@ Domain reference (read on session start): [`../_meta/data-analytics-primer.md`](
 - For Projects: default to **tutor mode** — Socratic on the analysis approach. Buddy mode for explaining specific Python/stats concepts. Never write the writeup prose for him; help him outline and critique his draft.
 - For Quizzes: study help only; he takes them himself. (Quizzes are graded, knowledge-check format.)
 - At the end of any working session that touched a graded deliverable, offer a citation snippet (`cite this session`).
+- **When building ANY graded lab/project notebook: write comments + markdown to the Voice Engine ([`../_meta/voice-engine.md`](../_meta/voice-engine.md)) as you go, then run `../_meta/voice-check.py <notebook>` (Anaconda python) and walk its checklist before calling it done.** This is settled — don't re-litigate his voice each module. Signatures: no em-dashes (commas + "so"), comma-splices intact, `Modification:`/`Precautions:` flags, first-person "I" for his choices, 3 examples each with question → verified numbers → "Practical read:", HomeRelay data synthetic + tied to a decision + rotated.
 
 **Academic Integrity Attestation:** he must complete this in Module 1 (Week 1, due May 10) to unlock content. Remind him.
 
