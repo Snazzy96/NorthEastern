@@ -6,6 +6,19 @@ All example quotes below are **real lines from his submitted, graded notebooks**
 
 ---
 
+## Rule 0 — We deny AI slop. Non-negotiable.
+
+Slop is any writing that sounds like a language model performing enthusiasm instead of a person explaining a thing: inflated vocabulary, decorative structure, hollow transitions, marketing gloss. It is the single fastest way for a submission to read as machine-generated. **If a sentence would survive being read aloud to a skeptical engineer, it stays. If it sounds like a brochure or a blog intro, it's slop — cut it.**
+
+Three tests, applied to every sentence I write in his notebooks:
+1. **Does every word carry weight?** Delete adjectives and adverbs that don't change the meaning ("powerful", "invaluable", "seamless", "vibrant").
+2. **Is the structure honest or decorative?** Kill parallel triads and "not only X but also Y" that exist for rhythm, not content.
+3. **Would Alex say this to a colleague?** If it's a phrase no working person says out loud ("in today's digital age", "plays a pivotal role", "a testament to"), it's out.
+
+The banned-word list lives in §7 and is enforced by `_meta/voice-check.py` (a hit = a failing check, not a suggestion). The list is a floor, not a ceiling — new slop that isn't on the list is still slop.
+
+---
+
 ## 1. The voice in one breath
 
 Talking to a smart colleague who isn't in the weeds with you. He explains *why*, grounds it in the actual output, and isn't afraid of a comma-splice. First person. Contractions. No academic hedging, no marketing gloss, no em-dashes. When a technique is his own project (HomeRelay), he says what business decision it serves.
@@ -79,8 +92,12 @@ Every extra example follows the same three-beat shape. Match it.
 - ❌ em-dashes / en-dashes, curly quotes, ellipsis character
 - ❌ semicolons
 - ❌ `Note:` as a flag (he uses `Precautions:`)
-- ❌ AI-slop vocab: delve, dive into, leverage, seamless, robust, furthermore, moreover, pivotal, crucial, vital, realm, intricate, nuanced, harness, underscore, tapestry, holistic, plethora, myriad, testament, elevate, empower, unlock, landscape, meticulous, paramount
-- ❌ decorative parallel triads that don't carry real content
+- ❌ **AI-slop vocab** (enforced by `voice-check.py`):
+  - _words:_ delve, leverage, seamless, furthermore, moreover, pivotal, crucial, vital, realm, intricate, nuanced, harness, underscore, tapestry, holistic, plethora, myriad, testament, elevate, empower, unlock, landscape, meticulous, paramount, cornerstone, synergy, spearhead, embark, unleash, revolutionize, showcase, bustling, vibrant, foster, facilitate, utilize, streamline, invaluable, profound, boast, epitome, quintessential, multifaceted, unparalleled, ubiquitous
+  - _phrases:_ "dive into", "in the realm", "worth noting", "important to note", "in today's", "digital age", "when it comes to", "at its core", "in conclusion", "in the world of", "a testament to", "treasure trove", "game changer / game-changer", "cutting-edge", "state-of-the-art", "ever-evolving", "fast-paced", "navigate the", "needless to say", "that being said", "deep dive", "unlock the", "harness the"
+  - _NOT flagged (real stats/DAE meaning — use freely when accurate):_ significant, robust, comprehensive, critical, optimal/optimize, efficient, complexity. Don't let slop-avoidance scrub legitimate technical terms.
+- ❌ decorative parallel triads and "not only X but also Y" that exist for rhythm, not content
+- ❌ hollow transitions ("Furthermore," "Moreover," "That said,") — just make the point
 - ❌ academic hedging ("it could be argued", "one might consider")
 - ❌ writing out contractions to sound formal
 - ❌ over-engineering beyond the module's lessons (reads as AI / teacher's-pet — see [`feedback_match_course_level`])

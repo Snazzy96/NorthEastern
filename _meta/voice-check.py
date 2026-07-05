@@ -38,12 +38,24 @@ TELLS = {
     "ellipsis char (…)": "…",
 }
 
+# Curated slop list. Deliberately EXCLUDES words with real statistical/DAE meaning
+# (significant, robust, comprehensive, critical, optimal, efficient, complexity) so
+# legitimate technical writing never trips the check. Keep in sync with voice-engine.md §7.
 SLOP = [
-    "delve", "dive into", "leverage", "seamless", "robust", "in the realm",
-    "worth noting", "furthermore", "moreover", "unlock", "empower", "landscape",
-    "testament", "navigate the", "elevate", "harness", "intricate", "nuanced",
-    "underscore", "pivotal", "crucial", "vital", "realm", "holistic", "tapestry",
-    "meticulous", "paramount", "plethora", "myriad",
+    # words
+    "delve", "leverage", "seamless", "furthermore", "moreover", "pivotal", "crucial",
+    "vital", "realm", "intricate", "nuanced", "harness", "underscore", "tapestry",
+    "holistic", "plethora", "myriad", "testament", "elevate", "empower", "unlock",
+    "landscape", "meticulous", "paramount", "cornerstone", "synergy", "spearhead",
+    "embark", "unleash", "revolutionize", "showcase", "bustling", "vibrant", "foster",
+    "facilitate", "utilize", "streamline", "invaluable", "profound", "boast", "epitome",
+    "quintessential", "multifaceted", "unparalleled", "ubiquitous",
+    # phrases
+    "dive into", "in the realm", "worth noting", "important to note", "in today's",
+    "digital age", "when it comes to", "at its core", "in conclusion", "in the world of",
+    "a testament to", "treasure trove", "game changer", "game-changer", "cutting-edge",
+    "state-of-the-art", "ever-evolving", "fast-paced", "navigate the", "needless to say",
+    "that being said", "deep dive", "unlock the", "harness the",
 ]
 
 
