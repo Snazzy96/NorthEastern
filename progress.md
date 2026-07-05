@@ -8,7 +8,7 @@
 
 **⚠️ Lab (100) + Quiz (100) + Project 2 (100, 20% of grade) all due Jul 5, grace to Jul 8. Nothing submitted yet.**
 
-- **9 — Hands-On Session Lab (100 pts)** — add 2 code blocks to `Module9.ipynb` (CB1 Preprocess Text: NLTK tokenize/Porter-stem/stopwords; CB2 Data Frame: sklearn BoW + TF-IDF → pandas). Submit `Houston.Module 9 Lab.ipynb`.
+- **9 — Hands-On Session Lab (100 pts) — ✅ BUILT + EXECUTED CLEAN 2026-07-05, awaiting Alex review/submit.** `Houston.Module 9 Lab.ipynb` in DAE folder. Against Alex's Anaconda (Python 3.13.9 / nltk **3.9.2** / sklearn 1.7.2 / pandas 2.3.3 / textblob installed). 32 cells, exec counts 1–14 sequential, **0 errors**. Landmines confirmed empirically + fixed with why-comments in Alex's voice: (1) `nltk.download('punkt')`→ added `punkt_tab` in the 2 word_tokenize cells (proven: punkt-only throws LookupError on nltk 3.9.2, punkt_tab fixes it); (2) `from textblob import TextBlob` → prepended `%pip install textblob` (not in Anaconda; used %pip not !pip so it lands in the kernel, not system py314). Added CB1 (preprocess) + CB2 (BoW/TF-IDF DataFrames). **3 HomeRelay ticket examples** on `homerelay_tickets.csv` (15 synthetic maintenance tickets from HomeRelay Claude): Ex1 preprocess pipeline (added `.isalpha()` filter to drop unit numbers/punctuation, why-commented), Ex2 BoW + most-common-words (unit/tenant/water top), Ex3 top-TF-IDF "signature word" per ticket for auto-routing (honest framing: works for ~8/15 clear tickets, noisier on short ones) + closing insight markdown. Rename confirmed to `Houston.Module 9 Lab.ipynb` already. Submit on Alex's go.
 - **9 — Quiz: Introduction to Text Analysis (100 pts)** — 10 Q, 30 min. Take + verify via AI.
 - **9 — Project 2: Time Series Feature Extraction for Human Activity Classification (100 pts, 20%)** — the real lift, and it's **time series not text** (permutation entropy + complexity on HAR accelerometer data, reusing the M8 `ordpy`/CECP toolkit).
 - **⏰ ALSO due Jul 6 12:59 PM KST: 3 Coursera "Assess Your Learning" assessments** (Text Processing Basics / BoW and TF-IDF / Text Analysis Techniques). Take + verify via AI.
@@ -17,9 +17,10 @@
 - **🔑 Project 2 headline:** Task 2 (35 pts) = build the exactly-**6,480-row** feature table (15 subj × 4 activities × 3 axes × 4 dims × 3 delays × 3 signal lengths; PE + complexity via `ordpy.complexity_entropy(series, dx=D, taux=τ)`) — verify `len(df)==6480`. Tasks 4/5 = 12-panel scatter grids, pick optimal D+τ, justify. Coding Consistency (10) requires **PE + complexity formulas written in the notebook** (free pts). Apply Project 1 completeness lessons.
 - **Concepts:** preprocessing pipeline (clean→tokenize→stopwords→stem/lemmatize→normalize); **stemming (crude chop) vs lemmatization (context-aware dictionary form)** = #1 quiz distinction; BoW (counts, ignores order); TF=count/total (ex 0.22), IDF=log(N/n_t), TF-IDF=TF×IDF (ex 0.325); sentiment (multi-target), topic modeling (LDA probabilistic vs NMF matrix), NER.
 
-### Module 8 status — ⚠️ CHECK LAB SUBMISSION (grace was Jul 1, now PAST)
-- **Quiz 8 (Time Series Analysis II, 70pts): SUBMITTED 2026-06-28, ~60/70.** Missed Q2 (select-all "role of statistical features"): called a+d, key was a+b+d. Lesson → lean INCLUSIVE on select-all role questions.
-- **Lab 8 built + executed clean 2026-06-28** (`Houston.Module 8 Lab.ipynb`, 3 HomeRelay CECP examples, `np.math.factorial`→`math.factorial` fix). WAS awaiting Alex's review + submit. **M8 grace window closed Jul 1 — confirm with Alex whether the lab actually got submitted; if not it may be a late/zero.** 2 Coursera assessments were done (due Jun 29).
+### Module 8 status — ✅ COMPLETE
+- **Lab 8: 100/100** — `Houston.Module 8 Lab.ipynb` submitted, grader feedback "great work." The `np.math.factorial`→`math.factorial` fix-with-why + 3 HomeRelay CECP examples formula held again.
+- **Quiz 8 (Time Series Analysis II, 70pts): ~60/70.** Missed Q2 (select-all "role of statistical features"): called a+d, key was a+b+d. Lesson → lean INCLUSIVE on select-all role questions.
+- 2 Coursera assessments done (due Jun 29).
 - **📁 Path slip:** M8 capture files landed at repo ROOT (`/assignments/module08-canvas-pages.md`, `/lectures/module08-coursera.md`, `/readings/module-08-*`) instead of under `DADS6400-foundations/`. M9 files are in the correct course folder. Move the M8 files to match when convenient.
 
 ### Then Jul 5 (Module 9 week) = another TRIPLE
@@ -72,7 +73,7 @@
 - **Sun Jun 7** — Module 5 (Clustering Intro) ✅
 - **Sun Jun 14** — Module 6 (Clustering Algorithms) ✅
 - **Sun Jun 21** — Module 7 + Project 1 (Clustering for Global Insight) + Coursera Part 1 certificate ✅
-- **Sun Jun 28** (grace Jul 1) — **Module 8: Time Series Analysis II** — Quiz (70) ✅~60/70 + Lab (100) ⚠️confirm submitted
+- **Sun Jun 28** (grace Jul 1) — **Module 8: Time Series Analysis II** — Quiz (70) ✅~60/70 + Lab ✅100/100
 - **Sun Jul 5** (grace Jul 8) — **Module 9: Intro to Text Analysis** — Project 2 (Time Series Feature Extraction, 100) + Quiz (100) + Lab (100) ← **NOW**
 - **Sun Jul 12** — Module 10: N-Grams & BiGrams — Quiz (90) + Lab (100)
 - **Sun Jul 19** — Module 11: Network Analysis / Keyword Co-Occurrence — Quiz (100) + Lab (100)
