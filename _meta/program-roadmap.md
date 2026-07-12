@@ -81,9 +81,29 @@ Baby due ~**March–April 2027**.
 
 ---
 
-## Recommended sequence — ALEX'S CALL 2026-06-28: NO PAUSES, finish fast (~Dec 2027)
+## ✅ AUDIT-CONFIRMED REQUIREMENTS (uAchieve degree audit run 2026-07-12, catalog term Summer 2026)
 
-**Decision locked:** no pauses, **2 courses/term until the finale, then 1 course.** 7 courses left = 2+2+2+1 over 4 terms. Alex chose speed over the baby-window protection ("just wanna get it over with, I'll dredge through") — he's heard the tradeoff and owns the risk. The sequence below is *ordered to make that survivable*, not to second-guess it.
+Alex's binding audit (EN-DAAE-O-MS) settles the requirement structure — this supersedes all earlier reads AND the advisor email of Jul 2026 (whose "core courses including... OR 6205" line was wrong):
+
+- **Core (DAAE-O-C):** 6400 ✅(IP) + 6600, 6700, 7275, **7615**. C-or-better in each. **OR 6205 is NOT core.**
+- **Electives (DAAE-O-AR):** "Complete 12 semester hours from: **IE 6750, 7300, 7500, OR 6205**" — a CLOSED list of four. **DADS 5250 GenAI is NOT in the audit's elective list** (course is new; catalog doesn't list it either, but the program office offers it to MSDAE students with a CRN — likely audit lag or petitionable).
+- 32 hrs total, 3.0 GPA. Graduation date on file: May-2027 (placeholder).
+
+**⚠️ MAKE-OR-BREAK QUESTION for Alyssa (asked? ☐): does DADS 5250 count toward the 12 elective hours (audit update or substitution petition)?** If NO, the 3rd elective is forced to 7300 or OR 6205 — a second math/exam monster with nowhere good to live.
+
+## Recommended sequence — REVISED 2026-07-12: 3 courses Fall (Alex's call, maxes 2026 reimbursement), finish ~Aug 2027
+
+**Alex's call 2026-07-12:** 3 courses in Fall 2026 → 3+2+2 over 3 terms, done **August 2027** (a semester earlier than the Jun-28 plan). Rationale: max company tuition reimbursement in calendar 2026 + Fall is the safest life window for 18 months. Verify: 12-credit overload approval (full-time = 8cr) + reimbursement plan's calendar-year/billing-date rules.
+
+| Term | Life | Courses | Why |
+|---|---|---|---|
+| **Fall 2026 🟢** | safe | **6700 (CRN 19249) + 6600 (CRN 19247) + 7275 (CRN 21901)** | All core under every reading — zero requirement risk. SQL monster in the calm window + easiest course + known-quantity project course (builds on fresh M5–7 clustering). Prep SQL this summer. Classes start Sep 9. |
+| **Spring 2027 🔴** | birth (~Mar–Apr) | **7500 + 6750** | Both project-based, **no exams** → everything reschedulable around delivery. Cost of the 3-course fall: the 6750 grind moves into the birth term (still no exams). |
+| **Summer 2027 🔴** | newborn 1–4mo | **7615 + [GenAI 5250 *if it counts*]** | Exam course in the *predictable* stretch + lightest elective. **If 5250 does NOT count: 7615 + 7300 (≈45+ unaided hrs/wk with a newborn — brutal) OR slide one course to Fall 2027 and finish Dec 2027.** |
+
+Monsters stay one-per-term: 6700 (F26) → 6750 (Sp27) → 7615 (Su27).
+
+### Superseded sequence (2026-06-28, 2+2+2+1, finish ~Dec 2027 — kept for the fallback branch)
 
 | Term | Life | Courses | Why |
 |---|---|---|---|
@@ -117,9 +137,12 @@ Baby due ~**March–April 2027**.
 2. ~~Newborn window pause vs light course~~ → **no pause; full load (7615 + GenAI).** ✅ (Alex's risk, accepted.)
 3. ~~Pace: ~late 2028 vs gentler~~ → **2/term then 1 finale, finish ~Dec 2027.** ✅
 
-### Still must verify (these can still break the plan)
-- **Does GenAI (5250 / 7374) count as an elective?** If NOT, the 3rd elective defaults to 7300 (9/10, heavy math) — brutal in newborn summer. High-impact unknown.
-- **Offering calendar** — are 6700/6600 (F26), 7275/7500 (Sp27), 7615/GenAI (Su27), 6750 (F27) actually offered those terms? Online program doesn't run everything every term, esp. summer.
-- **Proctoring reality** for 6700 & 7615 (Canvas syllabus / Fall 2026 cohort WhatsApp).
-- **Coursework option confirmed** (skip the 7945 capstone).
-- **6400 final grade ≥ C** before Fall registration (7275 prereq — a formality).
+### Still must verify (updated 2026-07-12)
+- ✅ ~~Core/elective structure~~ — **CONFIRMED via degree audit 2026-07-12** (see audit section above).
+- ✅ ~~Fall 2026 offerings~~ — **CONFIRMED via registration email**: 6600 (19247), 6700 (19249), 7275 (21901), 7615 (21910), 6750 (16782), OR 6205 (17117), 5250 (21899) all offered. Registration OPEN, classes start Sep 9.
+- ☐ **DADS 5250 counts toward the 12 elective hours?** ← THE make-or-break question (audit says no today; likely lag/petition). Email Alyssa.
+- ☐ **12-credit overload approval** for Fall (full-time = 8cr).
+- ☐ **Reimbursement plan mechanics** — calendar-year cap? billed-date vs grade-posted-date? (the whole rationale for 3-in-fall).
+- ☐ **Proctoring reality** for 6700 & 7615 (Canvas syllabus / Fall 2026 cohort WhatsApp).
+- ☐ **Coursework option confirmed** (skip the 7945 capstone — note IE 7945 IS offered in fall, so the option exists; confirm it's not required).
+- ☐ **6400 final grade ≥ C** posts before Fall registration closes (7275 prereq — a formality at his grades).
