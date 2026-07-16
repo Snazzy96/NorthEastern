@@ -2,6 +2,10 @@
 
 Raw course list Alex pulled 2026-07-16 (the program's Academic Plan Tracker that Alyssa said supersedes the uAchieve audit for Online MSDAE). This is the source for the cohort-based core/elective resolution in `program-roadmap.md`.
 
+**Source confirmed 2026-07-16 (opened in Chrome, view-only, accessible with Alex's personal Google account):** "Online MSDAE Academic Plan Template" — https://docs.google.com/spreadsheets/d/1KR8WnzxPMJoNlizCOH_2ym2FrhfmhaOvn-NG7iSLRGI — linked from the Jul 11 registration email ("download a copy of our Online MSDAE Academic Plan Tracker"). Tab 1 = this course list; Tab 2 = blank per-semester planner template (File → Make a copy / Download → xlsx to use it).
+
+**Second written confirmation that OR 6205 is core for current students:** the Jul 11 registration email itself says "you must receive a C or better in all core courses including: DADS 6400, DADS 6600, DADS 6700, DADS 7275 and OR 6205."
+
 **Key structural reads:**
 - Requirements are **cohort-based** — OR 6205 core for starters *Summer 2026 or prior* (= Alex), IE 7615 core only for *Fall 2026 or after*.
 - Electives: "select three in total" — pool includes DADS 5250, IE 7374/DADS 7650, IE 7500/DADS 7500, IE 6750, IE 7945 (+ 7615 for Alex's cohort). IE 7300 absent.
