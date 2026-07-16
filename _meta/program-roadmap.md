@@ -32,13 +32,13 @@ Hours/week and difficulty from a detailed r/NEU student review of this exact pro
 | Course | Req? | Diff | Hrs/wk | Exam-gated? | AI-deflatable? | Notes |
 |---|---|---|---|---|---|---|
 | 6400 Foundations | Core | 6/10 | ~7 | No | 🟢 | ✅ Done — cruised it |
-| **6600** Computation & Viz | Core | **3/10** | **~4** | No | 🟢🟢 | Easiest course; lab/project driven (R) |
+| **6600** Computation & Viz | Core | **3/10** | **~4** | **No — ZERO exams (syllabus 2026-07-16)** | 🟢🟢 | Labs 60% + EDA 25% + quizzes 10% — our lab formula ×10 |
 | **7275** Data Mining/ML | Core | 5/10 | ~10 | No | 🟢 | Project = majority of grade; builds on M5–7 |
 | 7500 Applied NLP | Elective | ~5–6/10 | ~15 | No | 🟢 | Lightest elective — TAKE |
 | 5250 GenAI in Practice | Elective | ? | ? | No | 🟢🟢 | Prompt eng/RAG/agents = our literal day job — TAKE |
 | 7374/7650 Deep Gen Models | Elective | ? | ? | No (lab sequence) | 🟢 | Transformers/GANs/diffusion, structured labs — TAKE |
-| **OR 6205** Ops Research | **Core (cohort rule)** | 10/10 | ~35 | **Yes** | ❌ | **UNAVOIDABLE for Summer-2026 starters — the one remaining monster. Fall/Spring only.** |
-| **6700** Data Management | Core | **11/10** | **~35** | **Yes** (final + timed quizzes) | 🟡 (HW/project yes, exam no) | "Hardest by a mile." SQL. Prep SQL early. |
+| **OR 6205** Ops Research | **Core (cohort rule)** | 10/10 | ~35 | **Yes — exams 75%!** (5% wk5 + **45% wk9** + 25% final) | ❌ | **UNAVOIDABLE — the one monster. Fall/Spring only. Group HW. Hillier&Lieberman 11e free via NEU lib. Prep: linear algebra + simplex, summer 2027.** |
+| **6700** Data Management | Core | **11/10** | **~35** | **Yes — but exams only 35%** (MT 15% wk8 + final 20% wk14) | 🟡→🟢 (65% is HW/quiz/project) | "Hardest by a mile." SQL. Prep SQL early. Coursera cert gate like 6400. |
 | ~~7615~~ Neural Nets | ~~Core~~ Elective | ~8/10* | ~20–25* | Yes (essay midterm+final) | 🟡 | **DROPPED — elective for Alex's cohort, better options exist** |
 | ~~7300~~ Stat Learning | — | 9/10 | ~25 | light quizzes | 🟢 (needs math) | **Not even in the Plan Tracker elective list — moot** |
 | ~~6750~~ Data Warehousing | Elective | 10/10 | ~40 | No (project/tooling) | 🟢 | **DROPPED — 3 better electives exist. Fall-only, prereq 6700.** |
@@ -52,9 +52,8 @@ _Source: r/NEU "Looking for tips as an incoming Fall 2025 student (MS DAE)" + NE
 
 1. **AI deflates the project/HW/tooling courses hard.** The courses that broke unaided students on *grind and tooling* (6750 especially — its pain was fighting software, not concepts) are exactly where our setup shines. Their real-world hours drop a lot for us.
 
-2. **Exams are very likely NOT hard-proctored in the online program.** Evidence: the program is project-based by design; the detailed student reviewer described intense exams but *never mentioned a proctor, lockdown browser, or the arrange-a-proctor process*; and your own Foundations experience has no lockdown/webcam (the final is an *assignment*). The 2019 COE "arrange-a-human-proctor" policy is for the old on-campus/streaming sections, not this Coursera degree.
-   - **Caveat:** no source *positively* confirms "open-book/unproctored," and 6700's "no time to look things up" implies time pressure. **Confirm per-course** (6700, 7615) via the current Canvas syllabus or cohort before betting on it.
-   - **If confirmed:** "exam-gated" basically dissolves and AI deflates *everything* — the only real constraint left is **time**.
+2. **Exams are very likely NOT hard-proctored in the online program — now with syllabus evidence (2026-07-16):** the 6600/6700/6205 syllabi list Course Tools = Canvas + Zoom only, and privacy statements cover H5P/Canvas/Panopto — **no proctoring vendor (Respondus/Examity/Honorlock) anywhere.** A remote-proctored exam would require the tool to appear there. Plus: project-based program design, no proctor mention in student reviews, and 6400's final is an assignment.
+   - **Residual check:** ask the Fall 2026 cohort WhatsApp what 6700's midterm actually looked like (timed Canvas quiz vs anything else). See `_meta/syllabi-intel-2026-07-16.md` for the full read.
 
 ---
 
@@ -181,7 +180,7 @@ Monsters stay one-per-term: 6700 (F26) → 6750 (Sp27) → 7615 (Su27).
 - ~~12-credit overload approval for Fall~~ — **DEAD (8cr cap, Alyssa 2026-07-15).** Reimbursement mechanics now moot for 2026; still worth knowing the calendar-year cap for 2027 planning.
 - ☐ **REGISTER: 6700 (19249) + 6600 (19247)** — no remaining blocker.
 - ☐ **Written confirmation** that the Plan Tracker list binds Summer-2026 starters (6205 core / 7615 elective / 5250-7500-7650 eligible) + the free question: **can he opt into Fall-2026 catalog requirements instead?** (would swap 6205→7615 as core).
-- ☐ **Pull syllabi from the SharePoint site** (NU creds): 6700, 6600, 7275 — and **OR 6205** (exam format/proctoring = the last big unknown in the plan).
-- ☐ **Proctoring reality** for 6700 & 6205 (syllabus / Fall 2026 cohort WhatsApp).
+- ✅ ~~Pull syllabi from SharePoint~~ — **READ 2026-07-16** (6700/6600/6205; no syllabus exists yet for 7275/7500/5250/7650). Full findings: `_meta/syllabi-intel-2026-07-16.md`. Headlines: 6600 ZERO exams (labs 60%); 6700 exams only 35%; 6205 exams 75% (45% midterm wk9!). PDFs not yet downloaded to archive.
+- ◐ **Proctoring** — syllabi list NO proctoring vendor (Canvas+Zoom only) = strong no-proctor evidence. Residual: ask Fall 2026 cohort what 6700's midterm looked like.
 - ☐ **Spring 2027 offerings confirm** when registration opens: 7275 + 7500 (tracker says 7500 runs Sp27).
 - ☐ **6400 final grade ≥ C** posts before Fall registration closes (7275 prereq — a formality at his grades).
