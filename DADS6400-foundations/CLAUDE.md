@@ -53,6 +53,8 @@ Domain reference (read on session start): [`../_meta/data-analytics-primer.md`](
 | 14 | Expected Values & Variance | Sun Aug 9 | Assignment 14 |
 | — | End of Course Survey | Sun Aug 16 | Survey |
 
+> **⚠️ Course shape changes at Module 12.** Modules 1–11 are Python (Jupyter labs + 2 projects). Modules 12–14 are the PROBABILITY arc: **Assignments 1/2/3 are HAND-WRITTEN, scanned problem sets** (4 probability problems each, download PDF → solve on paper → scan → upload; Canvas: *"All answers must be hand-written"*), NOT notebooks. The **only** notebook left is **Project 3** (M12, 20%, KCN co-occurrence toolkit). Worked solutions for the hand-written sets live in `assignments/module12-14-solutions/` (built + sympy-verified 2026-07-19). Help = solve/verify the math for Alex to hand-copy + understand; there is no `.ipynb` to build for these three.
+
 **Live sessions** start Week 2 (May 13). All ET, all Zoom. Alex lives in KST (UTC+9), works 7 a.m.–3 p.m. KST. Conversions and verdicts:
 
 | Session | ET (EDT) | **KST** | Status |
