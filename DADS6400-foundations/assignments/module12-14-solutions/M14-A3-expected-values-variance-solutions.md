@@ -1,4 +1,4 @@
-# Module 14 — Assignment 3: Expected Values & Variance — Worked Solutions
+# Module 14: Assignment 3: Expected Values & Variance (Worked Solutions)
 
 **Due Aug 9 · 100 pts · HAND-WRITTEN + scanned.** Transcribe onto paper, understanding as you
 copy. All final numbers verified with sympy.
@@ -9,7 +9,7 @@ Var = E[X²] − (E[X])², and a linear transform obeys E[aX+b] = aE[X]+b, Var(a
 
 ---
 
-## Problem 1 (20 pts) — Tire-quality ratings, find μX and μY
+## Problem 1 (20 pts): Tire-quality ratings, find μX and μY
 
 | f(x,y) | y=1 | y=2 | y=3 | **row sum = P(X=x)** |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ $$\mu_Y = 1(0.23) + 2(0.50) + 3(0.27) = 0.23 + 1.00 + 0.81 = \boxed{2.04}$$
 
 ---
 
-## Problem 2 (20 pts) — E[g(X,Y)] and the means
+## Problem 2 (20 pts): E[g(X,Y)] and the means
 
 | f(x,y) | y=2 | y=4 | **P(X=x)** |
 |---|---|---|---|
@@ -36,7 +36,7 @@ $$\mu_Y = 1(0.23) + 2(0.50) + 3(0.27) = 0.23 + 1.00 + 0.81 = \boxed{2.04}$$
 | **x=5** | 0.10 | 0.15 | 0.25 |
 | **P(Y=y)** | 0.40 | 0.60 | 1.00 ✓ |
 
-**(a) E[g(X,Y)] where g = XY²** — multiply x·y²·f for every cell and add:
+**(a) E[g(X,Y)] where g = XY²**, multiply x·y²·f for every cell and add:
 
 | cell | x·y²·f |
 |---|---|
@@ -56,7 +56,7 @@ $$\mu_Y = 2(0.40)+4(0.60) = 0.80+2.40 = \boxed{3.20}$$
 
 ---
 
-## Problem 3 (20 pts) — Expected proportion responding
+## Problem 3 (20 pts): Expected proportion responding
 
 Density: **f(x) = 2(x + 2)/5** for 0 < x < 1. "The proportion who can be expected to respond"
 = **E[X]** (a continuous expected value).
@@ -68,11 +68,11 @@ $$E[X] = \int_0^1 x\cdot\frac{2(x+2)}{5}\,dx = \frac25\int_0^1 (x^2+2x)\,dx = \f
 
 ---
 
-## Problem 4 (40 pts) — Mean and variance of Y = 3X − 2
+## Problem 4 (40 pts): Mean and variance of Y = 3X − 2
 
-X has **f(x) = (1/4)e^(−x/4)** for x > 0 — an **exponential** distribution with mean β = 4.
+X has **f(x) = (1/4)e^(−x/4)** for x > 0, an **exponential** distribution with mean β = 4.
 
-**Method:** find E[X] and Var(X), then use the linear-transform rules — you do **not** integrate
+**Method:** find E[X] and Var(X), then use the linear-transform rules, you do **not** integrate
 the transformed variable directly.
 
 E[X] by integration (integration by parts, or recognize the exponential mean = β):
@@ -88,7 +88,7 @@ Now apply the transform Y = 3X − 2:
 $$E[Y] = 3\,E[X] - 2 = 3(4) - 2 = \boxed{10}$$
 $$\operatorname{Var}(Y) = 3^2\operatorname{Var}(X) = 9(16) = \boxed{144}$$
 
-(The "−2" shifts the mean but does **not** affect variance — spread is unchanged by a shift.
+(The "−2" shifts the mean but does **not** affect variance, spread is unchanged by a shift.
 Only the ×3 scales the spread, and it scales the *variance* by 3² = 9.)
 
 ---

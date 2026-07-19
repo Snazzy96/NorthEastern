@@ -1,4 +1,4 @@
-# Module 13 — Assignment 2: Joint & Marginal Distributions — Worked Solutions
+# Module 13: Assignment 2: Joint & Marginal Distributions (Worked Solutions)
 
 **Due Aug 2 · 100 pts · HAND-WRITTEN + scanned.** Transcribe onto paper, understanding as you
 copy. All final numbers verified with sympy.
@@ -10,7 +10,7 @@ variable by summing/integrating it out.
 
 ---
 
-## Problem 1 (20 pts) — Discrete joint, f(x, y) = (x + y)/30
+## Problem 1 (20 pts): Discrete joint, f(x, y) = (x + y)/30
 
 x = 0,1,2,3 and y = 0,1,2. Here's the full table (each entry is the numerator over 30):
 
@@ -37,25 +37,25 @@ x = 0,1,2,3 and y = 0,1,2. Here's the full table (each entry is the numerator ov
 
 ---
 
-## Problem 2 (20 pts) — Continuous joint, f(x, y) = (2/3)(x + 2y) on the unit square
+## Problem 2 (20 pts): Continuous joint, f(x, y) = (2/3)(x + 2y) on the unit square
 
 **Method:** A marginal density integrates the *other* variable out over its full range.
 
-**(a) marginal of X** — integrate y from 0 to 1:
+**(a) marginal of X**, integrate y from 0 to 1:
 
 $$g(x) = \int_0^1 \tfrac23(x+2y)\,dy = \tfrac23\big[xy + y^2\big]_0^1 = \tfrac23(x+1), \quad 0\le x\le 1$$
 
-**(b) marginal of Y** — integrate x from 0 to 1:
+**(b) marginal of Y**, integrate x from 0 to 1:
 
 $$h(y) = \int_0^1 \tfrac23(x+2y)\,dx = \tfrac23\Big[\tfrac{x^2}{2} + 2xy\Big]_0^1 = \tfrac23\big(\tfrac12 + 2y\big) = \tfrac{1+4y}{3}, \quad 0\le y\le 1$$
 
-**(c) drive-through busy < half the time** — P(X < ½). Use the marginal g(x) from (a):
+**(c) drive-through busy < half the time**, P(X < ½). Use the marginal g(x) from (a):
 
 $$P(X<\tfrac12) = \int_0^{1/2}\tfrac23(x+1)\,dx = \tfrac23\Big[\tfrac{x^2}{2}+x\Big]_0^{1/2} = \tfrac23\big(\tfrac18+\tfrac12\big) = \tfrac23\cdot\tfrac58 = \boxed{\tfrac{5}{12} \approx 0.4167}$$
 
 ---
 
-## Problem 3 (20 pts) — Tire pressure, f(x, y) = k(x² + y²) on 30 ≤ x, y ≤ 50
+## Problem 3 (20 pts): Tire pressure, f(x, y) = k(x² + y²) on 30 ≤ x, y ≤ 50
 
 **Method:** (a) k makes the total integral = 1. (b)/(c) integrate f over the sub-rectangle.
 Handy pieces (reuse them): ∫₃₀⁵⁰ x² dx = (50³−30³)/3 = 98000/3, and over any 10-wide slice,
@@ -78,11 +78,11 @@ Times k: (3/3,920,000)(980,000/3) = 980,000/3,920,000 = **1/4 = 0.25.**
 $$\int_{30}^{40}\!\int_{30}^{40}(x^2+y^2)\,dy\,dx = 20\!\int_{30}^{40}\! x^2dx = 20\cdot\tfrac{37000}{3} = \tfrac{740{,}000}{3}$$
 
 Times k: 740,000/3,920,000 = **37/196 ≈ 0.1888.**
-(Sanity: less than ¼, which makes sense — the density is smallest in the low-pressure corner.)
+(Sanity: less than ¼, which makes sense, the density is smallest in the low-pressure corner.)
 
 ---
 
-## Problem 4 (20+ pts of the 40) — Unbalanced coin, P(H) = 0.4
+## Problem 4 (20+ pts of the 40): Unbalanced coin, P(H) = 0.4
 
 Toss twice. **Z** = heads on the *first* toss (0 or 1). **W** = *total* heads (0, 1, or 2).
 Write out the four equally-detailed outcomes with p = P(H) = 2/5, q = P(T) = 3/5:
@@ -98,9 +98,9 @@ Write out the four equally-detailed outcomes with p = P(H) = 2/5, q = P(T) = 3/5
 
 | | Z=0 | Z=1 |
 |---|---|---|
-| **W=0** | 0.36 | — |
+| **W=0** | 0.36 | 0 |
 | **W=1** | 0.24 | 0.24 |
-| **W=2** | — | 0.16 |
+| **W=2** | 0 | 0.16 |
 
 **(b) marginal of W** (sum each W-row): W=0 → 0.36, W=1 → 0.48, W=2 → 0.16
 

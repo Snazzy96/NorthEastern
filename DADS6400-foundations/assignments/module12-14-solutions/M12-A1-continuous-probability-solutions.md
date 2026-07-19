@@ -1,8 +1,8 @@
-# Module 12 — Assignment 1: Continuous Probability — Worked Solutions
+# Module 12: Assignment 1: Continuous Probability (Worked Solutions)
 
 **Due Jul 26 · 100 pts · HAND-WRITTEN + scanned.** These are worked solutions for you to
 transcribe onto paper in your own hand, understanding each step as you copy it. Every final
-number here was verified independently with sympy — the math is correct.
+number here was verified independently with sympy, the math is correct.
 
 **How to use:** read the *Method* line first (that's the "why"), then copy the steps. The
 grader rubric is literally "understanding of concepts + accuracy of calculations," so showing
@@ -10,7 +10,7 @@ the setup (the integral / the jump / the cumulative sum) matters as much as the 
 
 ---
 
-## Problem 1 (20 pts) — Battery lifetime
+## Problem 1 (20 pts): Battery lifetime
 
 Density: **f(x) = 24,000,000 / (x + 200)⁴** for x > 0.
 
@@ -29,7 +29,7 @@ $$P(X \ge a) = \left[\frac{-8{,}000{,}000}{(x+200)^3}\right]_a^{\infty} = 0 - \l
 
 $$P(X \ge 100) = \frac{8{,}000{,}000}{(300)^3} = \frac{8{,}000{,}000}{27{,}000{,}000} = \boxed{\tfrac{8}{27} \approx 0.2963}$$
 
-**(b) between 30 and 50 hours** — subtract two tails:
+**(b) between 30 and 50 hours**, subtract two tails:
 
 $$P(30 < X < 50) = P(X\ge30) - P(X\ge50) = \frac{8{,}000{,}000}{(230)^3} - \frac{8{,}000{,}000}{(250)^3}$$
 
@@ -37,11 +37,11 @@ $$= \frac{8{,}000{,}000}{12{,}167{,}000} - \frac{8{,}000{,}000}{15{,}625{,}000} 
 
 ---
 
-## Problem 2 (20 pts) — Bond maturity (step CDF)
+## Problem 2 (20 pts): Bond maturity (step CDF)
 
 $$F(t) = \begin{cases} 0 & t<1 \\ \tfrac14 & 1\le t<3 \\ \tfrac12 & 3\le t<5 \\ \tfrac34 & 5\le t<7 \\ 1 & t\ge 7 \end{cases}$$
 
-**Method:** A CDF that jumps in steps means T is **discrete** — it only lands on the values
+**Method:** A CDF that jumps in steps means T is **discrete**, it only lands on the values
 where the steps happen: **t = 1, 3, 5, 7**, each with probability = the size of that jump = ¼.
 Once you see that, every part is just adding up ¼'s. (Rule: P(T = v) = F(v) − F(just below v).)
 
@@ -52,7 +52,7 @@ Once you see that, every part is just adding up ¼'s. (Rule: P(T = v) = F(v) −
 
 **(c)** P(1.4 < T < 6) = values strictly between 1.4 and 6 are **3 and 5** → ¼ + ¼ = **½ = 0.5**
 
-**(d)** Conditional — P(T ≤ 5 | T ≥ 2) = P(2 ≤ T ≤ 5) / P(T ≥ 2).
+**(d)** Conditional, P(T ≤ 5 | T ≥ 2) = P(2 ≤ T ≤ 5) / P(T ≥ 2).
   - Numerator = mass at {3, 5} = ½
   - Denominator = mass at {3, 5, 7} = ¾  (everything except t = 1)
 
@@ -60,7 +60,7 @@ $$P(T\le5 \mid T\ge2) = \frac{1/2}{3/4} = \boxed{\tfrac{2}{3} \approx 0.6667}$$
 
 ---
 
-## Problem 3 (20 pts) — Fabric imperfections (build a CDF)
+## Problem 3 (20 pts): Fabric imperfections (build a CDF)
 
 | x | 0 | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|
@@ -75,11 +75,11 @@ $$F(x) = \begin{cases} 0 & x<0 \\ 0.41 & 0\le x<1 \\ 0.78 & 1\le x<2 \\ 0.94 & 2
 
 ---
 
-## Problem 4 (40 pts) — Profit proportion
+## Problem 4 (40 pts): Profit proportion
 
 Density: **f(y) = k·y⁴(1 − y)³** for 0 < y ≤ 1.
 
-**Method:** (a) A valid density integrates to 1 over its range — so integrate, set equal to 1,
+**Method:** (a) A valid density integrates to 1 over its range, so integrate, set equal to 1,
 solve for k. For parts (b)/(c) the clean by-hand move is to **expand the polynomial and integrate
 term by term** (don't fight the Beta integral). Expand once and reuse:
 
@@ -97,11 +97,11 @@ $$G(y) = 280\left(\tfrac{y^5}{5} - \tfrac{y^6}{2} + \tfrac{3y^7}{7} - \tfrac{y^8
 
 and the probability of any interval [c, d] is just G(d) − G(c).
 
-**(b) at most 50% make a profit** — P(Y ≤ 0.5) = G(0.5) − G(0) = G(0.5):
+**(b) at most 50% make a profit**, P(Y ≤ 0.5) = G(0.5) − G(0) = G(0.5):
 
 $$56(\tfrac{1}{32}) - 140(\tfrac{1}{64}) + 120(\tfrac{1}{128}) - 35(\tfrac{1}{256}) = 1.75 - 2.1875 + 0.9375 - 0.13672 = \boxed{\tfrac{93}{256} \approx 0.3633}$$
 
-**(c) at least 80% make a profit** — P(Y ≥ 0.8) = G(1) − G(0.8).
+**(c) at least 80% make a profit**, P(Y ≥ 0.8) = G(1) − G(0.8).
   - G(1) = 56 − 140 + 120 − 35 = 1  (sanity check: the whole area is 1 ✓)
   - G(0.8) = 56(0.32768) − 140(0.262144) + 120(0.2097152) − 35(0.16777216) = 0.94374
 
