@@ -1,6 +1,6 @@
 # Syllabi Intel — NU Online Syllabi SharePoint (read 2026-07-16)
 
-Source: https://northeastern.sharepoint.com/sites/NUOnlineSyllabi → MSDAE library (6 PDFs, all modified Feb 3, uploaded by Whitney Newman). Read in-browser via Chrome MCP. **Not yet downloaded** — grab PDFs for the archive when Alex gives the go.
+Source: https://northeastern.sharepoint.com/sites/NUOnlineSyllabi → MSDAE library (6 PDFs, all modified Feb 3, uploaded by Whitney Newman). Read in-browser via Chrome MCP. **PDFs ARCHIVED 2026-07-20** → `_meta/syllabi/` (6600, 6700, OR6205 — the three relevant to Alex's plan; 6400 is the current course, 6750/7945 dropped so skipped). Re-checked the library 2026-07-20: still the same 6 PDFs, **no syllabus yet for 7275 / 7500 / 5250 / 7650** (Alex's Spring/Summer 2027 courses) — check again when those terms' registration opens.
 
 **Library contents:** DADS6400, DADS6600, DADS6700, IE6750, IE7945, OR6205 (FA25). **No syllabus posted for 7275, 7615, 7500, 5250, or 7650.**
 
