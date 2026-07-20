@@ -178,7 +178,7 @@ Monsters stay one-per-term: 6700 (F26) → 6750 (Sp27) → 7615 (Su27).
 - ✅ ~~DADS 5250 counts as elective?~~ — **YES, per Plan Tracker list 2026-07-16.**
 - ✅ ~~Coursework option / 7945 optional~~ — **CONFIRMED by Alyssa 2026-07-15.**
 - ~~12-credit overload approval for Fall~~ — **DEAD (8cr cap, Alyssa 2026-07-15).** Reimbursement mechanics now moot for 2026; still worth knowing the calendar-year cap for 2027 planning.
-- ☐ **REGISTER: 6700 (19249) + 6600 (19247)** — no remaining blocker.
+- ✅ **REGISTERED: 6700 (19249) + 6600 (19247) — DONE 2026-07-20.** Both show status "Registered" in Banner (term 202710 = Fall 2026), 8 credits total. Fall 2026 enrollment complete.
 - ☐ **Written confirmation** that the Plan Tracker list binds Summer-2026 starters (6205 core / 7615 elective / 5250-7500-7650 eligible) + the free question: **can he opt into Fall-2026 catalog requirements instead?** (would swap 6205→7615 as core).
 - ✅ ~~Pull syllabi from SharePoint~~ — **READ 2026-07-16** (6700/6600/6205; no syllabus exists yet for 7275/7500/5250/7650). Full findings: `_meta/syllabi-intel-2026-07-16.md`. Headlines: 6600 ZERO exams (labs 60%); 6700 exams only 35%; 6205 exams 75% (45% midterm wk9!). PDFs not yet downloaded to archive.
 - ◐ **Proctoring** — syllabi list NO proctoring vendor (Canvas+Zoom only) = strong no-proctor evidence. Residual: ask Fall 2026 cohort what 6700's midterm looked like.
