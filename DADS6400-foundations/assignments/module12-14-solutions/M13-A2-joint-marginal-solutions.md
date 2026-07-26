@@ -82,7 +82,7 @@ Times k: 740,000/3,920,000 = **37/196 ≈ 0.1888.**
 
 ---
 
-## Problem 4 (20+ pts of the 40): Unbalanced coin, P(H) = 0.4
+## Problem 4 (40 pts): Unbalanced coin, P(H) = 0.4
 
 Toss twice. **Z** = heads on the *first* toss (0 or 1). **W** = *total* heads (0, 1, or 2).
 Write out the four equally-detailed outcomes with p = P(H) = 2/5, q = P(T) = 3/5:

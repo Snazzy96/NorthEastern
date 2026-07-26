@@ -70,23 +70,41 @@ $$E[X] = \int_0^1 x\cdot\frac{2(x+2)}{5}\,dx = \frac25\int_0^1 (x^2+2x)\,dx = \f
 
 ## Problem 4 (40 pts): Mean and variance of Y = 3X − 2
 
-X has **f(x) = (1/4)e^(−x/4)** for x > 0, an **exponential** distribution with mean β = 4.
+Y is the **length of time, in minutes**, for an airplane to get takeoff clearance, where
+Y = 3X − 2 and X has **f(x) = (1/4)e^(−x/4)** for x > 0.
 
-**Method:** find E[X] and Var(X), then use the linear-transform rules, you do **not** integrate
-the transformed variable directly.
+**Method:** find E[X] and Var(X) from the density first, then apply the linear-transform rules.
+You do **not** integrate the transformed variable directly.
 
-E[X] by integration (integration by parts, or recognize the exponential mean = β):
+**Step 1: E[X], by parts.** Let u = x and dv = (1/4)e^(−x/4) dx, so du = dx and v = −e^(−x/4).
 
-$$E[X] = \int_0^\infty x\cdot\tfrac14 e^{-x/4}\,dx = 4$$
+$$E[X] = \int_0^\infty x\cdot\tfrac14 e^{-x/4}\,dx = \Big[-x\,e^{-x/4}\Big]_0^\infty + \int_0^\infty e^{-x/4}\,dx$$
 
-E[X²] for an exponential is 2β² (or integrate by parts twice):
+The boundary term is 0 at both ends: at x = 0 the x factor kills it, and as x → ∞ the exponential
+decays faster than x grows. So what's left is
 
-$$E[X^2] = \int_0^\infty x^2\cdot\tfrac14 e^{-x/4}\,dx = 2(4)^2 = 32 \quad\Rightarrow\quad \operatorname{Var}(X) = 32 - 4^2 = 16$$
+$$= \Big[-4e^{-x/4}\Big]_0^\infty = 0 - (-4) = \boxed{4}$$
 
-Now apply the transform Y = 3X − 2:
+**Step 2: E[X²], by parts again.** Now u = x² and dv = (1/4)e^(−x/4) dx, so du = 2x dx and
+v = −e^(−x/4).
 
-$$E[Y] = 3\,E[X] - 2 = 3(4) - 2 = \boxed{10}$$
-$$\operatorname{Var}(Y) = 3^2\operatorname{Var}(X) = 9(16) = \boxed{144}$$
+$$E[X^2] = \int_0^\infty x^2\cdot\tfrac14 e^{-x/4}\,dx = \Big[-x^2 e^{-x/4}\Big]_0^\infty + \int_0^\infty 2x\,e^{-x/4}\,dx$$
+
+The boundary term is 0 for the same reason. The integral that's left is the Step 1 integral
+without the 1/4 out front, so it's 4 times as big:
+
+$$\int_0^\infty x\,e^{-x/4}\,dx = 4\int_0^\infty x\cdot\tfrac14 e^{-x/4}\,dx = 4(4) = 16$$
+
+$$E[X^2] = 2(16) = \boxed{32}$$
+
+**Step 3: Var(X).**
+
+$$\operatorname{Var}(X) = E[X^2] - (E[X])^2 = 32 - 4^2 = \boxed{16}$$
+
+**Step 4: transform to Y.** Apply E[aX + b] = aE[X] + b and Var(aX + b) = a²·Var(X):
+
+$$E[Y] = 3\,E[X] - 2 = 3(4) - 2 = \boxed{10 \text{ minutes}}$$
+$$\operatorname{Var}(Y) = 3^2\operatorname{Var}(X) = 9(16) = \boxed{144 \text{ minutes}^2}$$
 
 (The "−2" shifts the mean but does **not** affect variance, spread is unchanged by a shift.
 Only the ×3 scales the spread, and it scales the *variance* by 3² = 9.)
@@ -97,4 +115,4 @@ Only the ×3 scales the spread, and it scales the *variance* by 3² = 9.)
 - **P1:** μX = 2.16, μY = 2.04
 - **P2:** (a) E[XY²] = 33.60  (b) μX = 3.00, μY = 3.20
 - **P3:** E[X] = 8/15 ≈ 0.5333
-- **P4:** E[Y] = 10, Var(Y) = 144
+- **P4:** E[Y] = 10 minutes, Var(Y) = 144 minutes²
