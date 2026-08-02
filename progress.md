@@ -4,15 +4,20 @@
 **Summer 2026** — DADS6400 (Foundations for Data Analytics)
 - Course officially started Wed Apr 29; Module 1 ran May 6–10; Module 2 ran May 11–17; Module 3 ran May 18–24.
 
-## Module 12–14 — Probability arc (Project 3 + 3 hand-written assignments) — ⚙️ ALL PREPPED AHEAD 2026-07-19
+## Module 12–14 — Probability arc — M12 ✅ GRADED (A1 98, P3 100) · M13 ✅ SUBMITTED 2026-08-02 · M14 = last deliverable (Aug 9)
 
 > **⚠️ COURSE SHAPE CHANGES AT M12.** Modules 1–11 were Python labs/projects. Modules 12–14 are the PROBABILITY stretch. There are **NO Python labs**. Deliverables:
 > - **M12 Project 3 (100, 20%, due Jul 26)** = the ONLY notebook. KCN co-occurrence toolkit (M11 reuse) on a scientific-keywords dataset.
 > - **M12 Assignment 1 / M13 Assignment 2 / M14 Assignment 3** = **HAND-WRITTEN, scanned** probability problem sets (4 problems each, download PDF → solve on paper → scan → upload). Canvas verbatim: *"All answers must be hand-written. Submit the scanned assignment."* No notebook, no code.
 
-- **Project 3 (M12, due Jul 26) — ✅ BUILT + EXECUTED CLEAN + VOICE-CHECK CLEAN 2026-07-19.** `Houston.Project 3.ipynb` in DAE folder. 7 tasks, exec 1–7, 0 errors, Task 7 scatter figure embedded. Landmine fixed w/ Precautions: starter reads `'Keyword_data.csv'` but real file is `Module12.keywords_data.csv` (also drops empty rows). Real numbers: 66 rows → 49 keyworded articles → **248 unique keywords → 248-node / 2141-edge** weighted graph; hub = **"organizational behavior" (degree 166, strength 265)**, top pair org-behavior↔org-effectiveness (11), degree~strength corr 0.99. Degree+strength FORMULAS included (Coding Consistency pts). Reads `Module12.keywords_data.csv` — keep CSV beside notebook. **Awaiting Alex review/submit.**
+- **Project 3 (M12, due Jul 26) — ✅ BUILT + EXECUTED CLEAN + VOICE-CHECK CLEAN 2026-07-19.** `Houston.Project 3.ipynb` in DAE folder. 7 tasks, exec 1–7, 0 errors, Task 7 scatter figure embedded. Landmine fixed w/ Precautions: starter reads `'Keyword_data.csv'` but real file is `Module12.keywords_data.csv` (also drops empty rows). Real numbers: 66 rows → 49 keyworded articles → **248 unique keywords → 248-node / 2141-edge** weighted graph; hub = **"organizational behavior" (degree 166, strength 265)**, top pair org-behavior↔org-effectiveness (11), degree~strength corr 0.99. Degree+strength FORMULAS included (Coding Consistency pts). Reads `Module12.keywords_data.csv` — keep CSV beside notebook. **Submitted Jul 26 → GRADED 100/100.**
 - **3 hand-written assignments — ✅ WORKED SOLUTIONS WRITTEN + SYMPY-VERIFIED 2026-07-19.** All 12 problems solved w/ step-by-step math + method notes, every answer independently verified against sympy. Files in `DADS6400-foundations/assignments/module12-14-solutions/` (M12-A1, M13-A2, M14-A3 `.md`). Source question PDFs archived in `assignments/module12-14-source-pdfs/`. **Alex hand-copies these onto paper, understanding as he goes, then scans.** Key answers: M12A1 (8/27, 0.1455, 0.25/0.5/0.5/⅔, CDF steps, k=280/93-256/0.0563); M13A2 (1/5,1/6,3/5,4/15 | marginals ⅔(x+1) & (1+4y)/3, 5/12 | k=3/3.92M, 0.25, 37/196 | coin joint+0.64); M14A3 (μX=2.16,μY=2.04 | E[XY²]=33.6,μX=3,μY=3.2 | 8/15 | E[Y]=10,Var=144).
-- **Timing:** Project 3 + M12A1 due **Jul 26**; M13A2 due **Aug 2**; M14A3 due **Aug 9**. Coursera Part 2 cert also gates on M12 (verify lessons).
+- **M12 GRADED (posted Jul 31, checked Aug 2):** A1 **98/100** — P1 20/20 ("Great Work!"), P2 20/20, P3 **18/20** (Swetha: running additions 0.78/0.94/0.99 not shown — show EVERY accumulation step on paper), P4 40/40. Project 3 **100/100** (second straight perfect project). Running course grade **~98.5%**; only the Assignments group (10% weight: A2+A3) still open — A locked barring disaster.
+- **M13 A2 ✅ SUBMITTED 2026-08-02.** Handwritten in Samsung Notes over a NEW typed-template format (`module12-14-solutions/M13-A2-type-vs-write.html`: typed question layer + pen answer zones, no cover/points/page numbers, name-only header, box labels only "(a)"/"Note"). All answers verified against sympy key pre-submit; every running addition shown (the A1 P3 lesson). One error caught+fixed pre-submit (5/3 → 5/30 table cell). Trimmed 5-page submission `Houston.Assignment 2.pdf` (gitignored, as is his raw `finished.pdf` export).
+- **M14 A3 due Aug 9 = FINAL deliverable** (syllabus: NO late submissions final week). Solutions done+verified; build the same write-on template when Alex asks.
+- **⚠️ Coursera Part 2 cert shows BLANK in Canvas gradebook** (Part 1 row says "Complete", Part 2 row empty, was due Jul 26). Verify the cert actually issued — it's a pass requirement.
+- **Fall 2026 change:** IE 7615 approved to replace OR 6205 (Alyssa Wright, Success Manager, email 2026-08-02). Alex to register himself; archive the IE 7615 syllabus when he drops it.
+- **Timing was:** Project 3 + M12A1 due Jul 26 ✅; M13A2 due Aug 2 ✅; M14A3 due Aug 9.
 - **⏳ NOT captured:** M12 Overview/Module Flow/Summary pages + Coursera Part 2 lessons (only Project 3 + assignment prompts pulled). Grab before Jul 26 if needed for the cert.
 
 ## Module 10 — N-grams, Bigrams, Word Correlations — ✅ COMPLETE, GRADED 2026-07-19: **PERFECT WEEK — Lab 100/100, Quiz 90/90**
@@ -104,9 +109,9 @@
 - **Sun Jul 5** (grace Jul 8) — **Module 9: Intro to Text Analysis** — Project 2 (Time Series Feature Extraction, 100) + Quiz (100) + Lab (100) ← **NOW**
 - **Sun Jul 12** — Module 10: N-Grams & BiGrams — Quiz (90) + Lab (100)
 - **Sun Jul 19** — Module 11: Network Analysis / Keyword Co-Occurrence — Quiz (100) + Lab (100)
-- **Sun Jul 26** — Module 12: Probability — Assignment 1 Continuous Probability (100) + Project 3 Keyword Co-Occurrence Networks (100) + Coursera Part 2 cert
-- **Sun Aug 2** — Module 13: Assignment 2 Joint & Marginal Distributions (100)
-- **Sun Aug 9** — Module 14: Assignment 3 Expected Values & Variance (100)
+- **Sun Jul 26** — Module 12: Assignment 1 (✅ 98) + Project 3 (✅ 100) + Coursera Part 2 cert (⚠️ blank in gradebook — verify)
+- **Sun Aug 2** — Module 13: Assignment 2 Joint & Marginal Distributions ✅ SUBMITTED
+- **Sun Aug 9** — Module 14: Assignment 3 Expected Values & Variance (100) ← **LAST ONE, no late window**
 - **Sun Aug 16** — End of Course Survey
 - **Course content arc:** Modules 1–4 Python/pandas/EDA → 5–7 clustering → **8 time series** → 9–11 text analysis (text/n-grams/networks) → 12–14 probability.
 

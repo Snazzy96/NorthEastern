@@ -1,0 +1,296 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>DADS6400 A2 Type vs Write</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"
+        integrity="sha384-KKWa9jJ1MZvssLeOoXG6FiOAZfAgmzsIIfw8BXwI9+kYm0lPCbC6yTQPBC00F1/L"
+        crossorigin="anonymous"></script>
+<style>
+  @page { margin: 14mm 15mm; }
+  body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; line-height: 1.45;
+         color: #111; max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 16pt; border-bottom: 2px solid #333; padding-bottom: 4px; margin-top: 0; }
+  h2 { font-size: 13pt; margin-top: 1.2em; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 1.2em 0; }
+  strong { color: #000; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  /* cover */
+  .cover h1 { border: none; font-size: 21pt; text-align: center; margin-top: 18mm; }
+  .cover .sub { text-align: center; color: #444; font-size: 12pt; margin-bottom: 10mm; }
+  .verdict { border-collapse: collapse; margin: 0.8em 0; font-size: 10.5pt; width: 100%; }
+  .verdict th, .verdict td { border: 1px solid #999; padding: 6px 10px; text-align: left; }
+  .verdict th { background: #f0f0f0; }
+
+  /* write-on sheets */
+  .sheethead { display: flex; justify-content: space-between; font-size: 10pt; color: #333;
+               border-bottom: 1.5px solid #333; padding-bottom: 3px; margin-bottom: 8px; }
+  .statement { margin: 6px 0 10px 0; }
+  .statement p { margin: 0.35em 0; }
+  .parts { margin: 0.3em 0 0.6em 1.2em; padding: 0; }
+  .parts li { margin: 0.15em 0; }
+  .zone { border: 1.5px dashed #b5b5b5; border-radius: 6px; margin: 8px 0; padding: 4px 8px; }
+  .zone .zl { font-size: 8.5pt; color: #999; font-style: italic; }
+  .grid { border-collapse: collapse; margin: 6px auto; }
+  .grid th, .grid td { border: 1.2px solid #555; text-align: center; font-size: 10.5pt; }
+  .grid th { background: #f2f2f2; padding: 3px 8px; }
+  .grid td { width: 25mm; height: 11mm; }
+  .grid th.stub { width: 18mm; }
+
+  /* reference */
+  .badge { display: inline-block; font-family: Arial, sans-serif; font-size: 8.5pt; font-weight: bold;
+           padding: 1px 7px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+  .b-pen { background: #111; color: #fff; }
+  .b-typed { background: #e8e8e8; color: #333; border: 1px solid #bbb; }
+  .ref table { border-collapse: collapse; margin: 0.6em 0; font-size: 10.5pt; }
+  .ref th, .ref td { border: 1px solid #999; padding: 3px 9px; text-align: center; }
+  .ref th { background: #f0f0f0; }
+  blockquote { border-left: 3px solid #888; margin: 0.7em 0; padding: 2px 12px; color: #333;
+               background: #f7f7f7; }
+  mjx-container { overflow-x: auto; overflow-y: hidden; }
+</style></head><body>
+
+<!-- ============================ PAGE 1: SHEET P1 ============================ -->
+<div class="page">
+  <div class="sheethead"><span>Alexander Houston</span></div>
+  <h2 style="margin-top:0">Problem 1</h2>
+  <div class="statement">
+    <p>If the joint probability distribution of $X$ and $Y$ is given by</p>
+    <p>$$f(x,y) = \frac{x+y}{30}, \quad \text{for } x = 0,1,2,3;\; y = 0,1,2,$$</p>
+    <p>find</p>
+    <ol class="parts" type="a">
+      <li>$P(X \le 2,\; Y = 1)$;</li>
+      <li>$P(X \ge 2,\; Y < 1)$;</li>
+      <li>$P(X > Y)$;</li>
+      <li>$P(X + Y = 4)$.</li>
+    </ol>
+  </div>
+
+  <table class="grid">
+    <tr><th class="stub"></th><th>y = 0</th><th>y = 1</th><th>y = 2</th></tr>
+    <tr><th>x = 0</th><td></td><td></td><td></td></tr>
+    <tr><th>x = 1</th><td></td><td></td><td></td></tr>
+    <tr><th>x = 2</th><td></td><td></td><td></td></tr>
+    <tr><th>x = 3</th><td></td><td></td><td></td></tr>
+  </table>
+  <div class="zone" style="min-height:10mm"><span class="zl">Note</span></div>
+  <div class="zone" style="min-height:16mm"><span class="zl">(a)</span></div>
+  <div class="zone" style="min-height:16mm"><span class="zl">(b)</span></div>
+  <div class="zone" style="min-height:26mm"><span class="zl">(c)</span></div>
+  <div class="zone" style="min-height:16mm"><span class="zl">(d)</span></div>
+</div>
+
+<!-- ============================ PAGE 2: SHEET P2 ============================ -->
+<div class="page">
+  <div class="sheethead"><span>Alexander Houston</span></div>
+  <h2 style="margin-top:0">Problem 2</h2>
+  <div class="statement">
+    <p>A fast-food restaurant operates both a drive-through facility and a walk-in facility. On a
+    randomly selected day, let $X$ and $Y$, respectively, be the proportions of the time that the
+    drive-through and walk-in facilities are in use, and suppose that the joint density function of
+    these random variables is</p>
+    <p>$$f(x,y) = \begin{cases} \tfrac{2}{3}(x+2y), & 0 \le x \le 1,\; 0 \le y \le 1, \\ 0, & \text{elsewhere.} \end{cases}$$</p>
+    <p>Find</p>
+    <ol class="parts" type="a">
+      <li>the marginal density of $X$.</li>
+      <li>the marginal density of $Y$.</li>
+      <li>the probability that the drive-through facility is busy less than one-half of the time.</li>
+    </ol>
+  </div>
+
+  <div class="zone" style="min-height:38mm"><span class="zl">(a)</span></div>
+  <div class="zone" style="min-height:38mm"><span class="zl">(b)</span></div>
+  <div class="zone" style="min-height:42mm"><span class="zl">(c)</span></div>
+</div>
+
+<!-- ============================ PAGE 3: SHEET P3 ============================ -->
+<div class="page">
+  <div class="sheethead"><span>Alexander Houston</span></div>
+  <h2 style="margin-top:0">Problem 3</h2>
+  <div class="statement">
+    <p>Each rear tire on an experimental airplane is supposed to be filled to a pressure of 40
+    pounds per square inch (psi). Let $X$ denote the actual air pressure for the right tire and $Y$
+    denote the actual air pressure for the left tire. Suppose that $X$ and $Y$ are random variables
+    with the joint density function</p>
+    <p>$$f(x,y) = \begin{cases} k(x^2+y^2), & 30 \le x \le 50,\; 30 \le y \le 50, \\ 0, & \text{elsewhere.} \end{cases}$$</p>
+    <p>Find</p>
+    <ol class="parts" type="a">
+      <li>Find $k$.</li>
+      <li>Find $P(30 \le X \le 40 \text{ and } 40 \le Y \le 50)$.</li>
+      <li>Find the probability that both tires are underfilled.</li>
+    </ol>
+  </div>
+
+  <div class="zone" style="min-height:30mm"><span class="zl">Note</span></div>
+  <div class="zone" style="min-height:34mm"><span class="zl">(a)</span></div>
+  <div class="zone" style="min-height:32mm"><span class="zl">(b)</span></div>
+  <div class="zone" style="min-height:34mm"><span class="zl">(c)</span></div>
+</div>
+
+<!-- ============================ PAGE 4: SHEET P4, part (a) ============================ -->
+<div class="page">
+  <div class="sheethead"><span>Alexander Houston</span></div>
+  <h2 style="margin-top:0">Problem 4</h2>
+  <div class="statement">
+    <p>A coin is tossed twice. Let $Z$ denote the number of heads on the first toss and $W$ the
+    total number of heads on the 2 tosses. If the coin is unbalanced and a head has a 40% chance of
+    occurring, find</p>
+    <ol class="parts" type="a">
+      <li>the joint probability distribution of $W$ and $Z$;</li>
+      <li>the marginal distribution of $W$;</li>
+      <li>the marginal distribution of $Z$;</li>
+      <li>the probability that at least 1 head occurs.</li>
+    </ol>
+  </div>
+
+  <div class="zone" style="min-height:12mm"><span class="zl">Note</span></div>
+
+  <table class="grid">
+    <tr><th>Outcome</th><th>Probability</th><th>Z</th><th>W</th></tr>
+    <tr><td style="width:20mm"></td><td style="width:48mm"></td><td style="width:14mm"></td><td style="width:14mm"></td></tr>
+    <tr><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <p style="margin:8px 0 2px 0"><strong>(a)</strong></p>
+  <table class="grid">
+    <tr><th class="stub" style="height:9mm"></th><th style="width:25mm"></th><th style="width:25mm"></th></tr>
+    <tr><th style="height:11mm"></th><td></td><td></td></tr>
+    <tr><th style="height:11mm"></th><td></td><td></td></tr>
+    <tr><th style="height:11mm"></th><td></td><td></td></tr>
+  </table>
+  <div class="zone" style="min-height:10mm"><span class="zl">Note</span></div>
+</div>
+
+<!-- ============================ PAGE 5: SHEET P4, parts (b)-(d) ============================ -->
+<div class="page">
+  <div class="sheethead"><span>Alexander Houston</span></div>
+  <h2 style="margin-top:0">Problem 4, continued</h2>
+  <div class="zone" style="min-height:34mm"><span class="zl">(b)</span></div>
+  <div class="zone" style="min-height:30mm"><span class="zl">(c)</span></div>
+  <div class="zone" style="min-height:20mm"><span class="zl">(d)</span></div>
+</div>
+
+<!-- ============================ PAGE 6: REFERENCE P1 ============================ -->
+<div class="page ref">
+  <h1>Pen layer, write exactly this</h1>
+  <p>Reference only. <strong>Import only the five sheet pages (1&ndash;5) into your notes app; these
+  reference pages stay on screen.</strong> Every block tagged
+  <span class="badge b-pen">PEN</span> goes into the matching zone in your handwriting. The typed
+  layer <span class="badge b-typed">TYPED</span> is already on the sheets.</p>
+  <hr>
+  <h2>Problem 1</h2>
+  <p><span class="badge b-pen">PEN</span><strong>Table cells</strong> (each cell is $x+y$ over 30, write them as fractions):</p>
+  <table>
+    <tr><th></th><th>y = 0</th><th>y = 1</th><th>y = 2</th></tr>
+    <tr><th>x = 0</th><td>0</td><td>1/30</td><td>2/30</td></tr>
+    <tr><th>x = 1</th><td>1/30</td><td>2/30</td><td>3/30</td></tr>
+    <tr><th>x = 2</th><td>2/30</td><td>3/30</td><td>4/30</td></tr>
+    <tr><th>x = 3</th><td>3/30</td><td>4/30</td><td>5/30</td></tr>
+  </table>
+  <p><span class="badge b-pen">PEN</span><strong>Table note zone:</strong></p>
+  <p>Total = (0+1+2+1+2+3+2+3+4+3+4+5)/30 = 30/30 = 1 &#10003;</p>
+  <p><span class="badge b-pen">PEN</span><strong>(a)</strong> rows x = 0, 1, 2 of the y = 1 column:</p>
+  <p>$$P(X \le 2, Y = 1) = \frac{1+2+3}{30} = \frac{6}{30} = \frac{1}{5} = 0.20$$</p>
+  <p><span class="badge b-pen">PEN</span><strong>(b)</strong> rows x = 2, 3 of the y = 0 column:</p>
+  <p>$$P(X \ge 2, Y < 1) = \frac{2+3}{30} = \frac{5}{30} = \frac{1}{6} \approx 0.1667$$</p>
+  <p><span class="badge b-pen">PEN</span><strong>(c)</strong> every cell where x beats y, one line per y:</p>
+  <p>y = 0: x = 1,2,3 &rarr; 1 + 2 + 3 = 6</p>
+  <p>y = 1: x = 2,3 &rarr; 3 + 4 = 7</p>
+  <p>y = 2: x = 3 &rarr; 5</p>
+  <p>$$P(X > Y) = \frac{6+7+5}{30} = \frac{18}{30} = \frac{3}{5} = 0.60$$</p>
+  <p><span class="badge b-pen">PEN</span><strong>(d)</strong> pairs summing to 4 are (2,2) and (3,1):</p>
+  <p>$$P(X+Y=4) = \frac{4+4}{30} = \frac{8}{30} = \frac{4}{15} \approx 0.2667$$</p>
+</div>
+
+<!-- ============================ PAGE 8: REFERENCE P2 ============================ -->
+<div class="page ref">
+  <h2>Problem 2</h2>
+  <p><span class="badge b-pen">PEN</span><strong>(a)</strong> marginal of X = integrate y out over its full range:</p>
+  <p>$$g(x) = \int_0^1 \tfrac{2}{3}(x+2y)\,dy = \tfrac{2}{3}\Big[xy + y^2\Big]_0^1 = \tfrac{2}{3}(x+1), \quad 0 \le x \le 1$$</p>
+  <p>(and 0 elsewhere)</p>
+  <p><span class="badge b-pen">PEN</span><strong>(b)</strong> marginal of Y = integrate x out:</p>
+  <p>$$h(y) = \int_0^1 \tfrac{2}{3}(x+2y)\,dx = \tfrac{2}{3}\Big[\tfrac{x^2}{2} + 2xy\Big]_0^1 = \tfrac{2}{3}\big(\tfrac{1}{2} + 2y\big) = \frac{1+4y}{3}, \quad 0 \le y \le 1$$</p>
+  <p>(and 0 elsewhere)</p>
+  <p><span class="badge b-pen">PEN</span><strong>(c)</strong> use the marginal g(x) from (a). Three separate lines,
+  the middle one is the running-addition step:</p>
+  <p>$$P(X < \tfrac{1}{2}) = \int_0^{1/2} \tfrac{2}{3}(x+1)\,dx = \tfrac{2}{3}\Big[\tfrac{x^2}{2} + x\Big]_0^{1/2}$$</p>
+  <p>$$\tfrac{1}{8} + \tfrac{1}{2} = \tfrac{5}{8}$$</p>
+  <p>$$P(X < \tfrac{1}{2}) = \tfrac{2}{3} \cdot \tfrac{5}{8} = \frac{5}{12} \approx 0.4167$$</p>
+  <blockquote><p>That middle line is the Assignment 1 lesson: the addition inside the bracket gets
+  its own visible step, not skipped over.</p></blockquote>
+</div>
+
+<!-- ============================ PAGE 9: REFERENCE P3 ============================ -->
+<div class="page ref">
+  <h2>Problem 3</h2>
+  <p><span class="badge b-pen">PEN</span><strong>Helper integrals zone</strong>, show the cube subtractions, they are the running additions of this problem:</p>
+  <p>$$\int_{30}^{50} x^2\,dx = \frac{50^3 - 30^3}{3} = \frac{125{,}000 - 27{,}000}{3} = \frac{98{,}000}{3}$$</p>
+  <p>$$\int_{30}^{40} x^2\,dx = \frac{40^3 - 30^3}{3} = \frac{64{,}000 - 27{,}000}{3} = \frac{37{,}000}{3}$$</p>
+  <p>$$\int_{40}^{50} x^2\,dx = \frac{50^3 - 40^3}{3} = \frac{125{,}000 - 64{,}000}{3} = \frac{61{,}000}{3}$$</p>
+  <p><span class="badge b-pen">PEN</span><strong>(a)</strong> total integral must equal 1. By symmetry of x&sup2; and y&sup2;:</p>
+  <p>$$\iint (x^2+y^2)\,dA = 2 \cdot \frac{98{,}000}{3} \cdot 20 = \frac{3{,}920{,}000}{3}$$</p>
+  <p>$$k \cdot \frac{3{,}920{,}000}{3} = 1 \;\Rightarrow\; k = \frac{3}{3{,}920{,}000} \approx 7.65 \times 10^{-7}$$</p>
+  <p><span class="badge b-pen">PEN</span><strong>(b)</strong> integrate over 30 &le; x &le; 40, 40 &le; y &le; 50 (each strip is 10 wide):</p>
+  <p>$$\int_{30}^{40}\!\!\int_{40}^{50} (x^2+y^2)\,dy\,dx = 10\cdot\frac{37{,}000}{3} + 10\cdot\frac{61{,}000}{3} = \frac{370{,}000 + 610{,}000}{3} = \frac{980{,}000}{3}$$</p>
+  <p>$$P = \frac{3}{3{,}920{,}000} \cdot \frac{980{,}000}{3} = \frac{980{,}000}{3{,}920{,}000} = \frac{1}{4} = 0.25$$</p>
+  <p><span class="badge b-pen">PEN</span><strong>(c)</strong> both underfilled = both below the 40 psi target, so 30 &le; x &le; 40 and 30 &le; y &le; 40:</p>
+  <p>$$\int_{30}^{40}\!\!\int_{30}^{40} (x^2+y^2)\,dy\,dx = 10\cdot\frac{37{,}000}{3} + 10\cdot\frac{37{,}000}{3} = 20\cdot\frac{37{,}000}{3} = \frac{740{,}000}{3}$$</p>
+  <p>$$P = \frac{740{,}000}{3{,}920{,}000} = \frac{37}{196} \approx 0.1888$$</p>
+  <p>Sanity: less than the 1/4 from (b), the density is smallest in the low-pressure corner. &#10003;</p>
+  <blockquote><p>Watch the big number: <strong>3,920,000</strong> appears four times. Make every comma
+  and zero count, a smudged one reads as 392,000.</p></blockquote>
+</div>
+
+<!-- ============================ PAGE 10: REFERENCE P4 + EXPORT CHECKLIST ============================ -->
+<div class="page ref">
+  <h2>Problem 4</h2>
+  <p><span class="badge b-pen">PEN</span><strong>Setup zone:</strong></p>
+  <p>p = P(H) = 0.4, &nbsp; q = P(T) = 0.6</p>
+  <p><span class="badge b-pen">PEN</span><strong>Outcome table rows</strong> (probability column shows the product, that's the visible construction):</p>
+  <table>
+    <tr><th>Outcome</th><th>Probability</th><th>Z</th><th>W</th></tr>
+    <tr><td>T T</td><td>0.6 &times; 0.6 = 0.36</td><td>0</td><td>0</td></tr>
+    <tr><td>T H</td><td>0.6 &times; 0.4 = 0.24</td><td>0</td><td>1</td></tr>
+    <tr><td>H T</td><td>0.4 &times; 0.6 = 0.24</td><td>1</td><td>1</td></tr>
+    <tr><td>H H</td><td>0.4 &times; 0.4 = 0.16</td><td>1</td><td>2</td></tr>
+  </table>
+  <p><span class="badge b-pen">PEN</span><strong>(a)</strong> joint table, you write the labels too (the possible
+  values of W and Z are part of the answer). Put 0 in the impossible cells, don't leave them blank:</p>
+  <table>
+    <tr><th></th><th>Z = 0</th><th>Z = 1</th></tr>
+    <tr><th>W = 0</th><td>0.36</td><td>0</td></tr>
+    <tr><th>W = 1</th><td>0.24</td><td>0.24</td></tr>
+    <tr><th>W = 2</th><td>0</td><td>0.16</td></tr>
+  </table>
+  <p><span class="badge b-pen">PEN</span><strong>Note under the joint table:</strong> the 0 cells are impossible
+  outcomes (can't have 0 total heads after a head on toss 1; can't have 2 total without one).</p>
+  <p><span class="badge b-pen">PEN</span><strong>(b)</strong> marginal of W = sum each W row, additions written out:</p>
+  <p>P(W=0) = 0.36</p>
+  <p>P(W=1) = 0.24 + 0.24 = 0.48</p>
+  <p>P(W=2) = 0.16</p>
+  <p>Check: 0.36 + 0.48 + 0.16 = 1 &#10003;</p>
+  <p><span class="badge b-pen">PEN</span><strong>(c)</strong> marginal of Z = sum each Z column, additions written out:</p>
+  <p>P(Z=0) = 0.36 + 0.24 = 0.60</p>
+  <p>P(Z=1) = 0.24 + 0.16 = 0.40</p>
+  <p>Check: Z is just &ldquo;head on the first toss,&rdquo; and P(Z=1) = 0.40 matches the 40% coin. &#10003;</p>
+  <p><span class="badge b-pen">PEN</span><strong>(d)</strong></p>
+  <p>$$P(\text{at least 1 head}) = 1 - P(W=0) = 1 - 0.36 = 0.64$$</p>
+  <hr>
+  <h2>Before you export</h2>
+  <ul>
+    <li>Export <strong>the five sheets only</strong>. No reference pages, no blanks.</li>
+    <li>Box every final answer: 1/5, 1/6, 3/5, 4/15, the two marginals, 5/12, k, 1/4, 37/196, the three W values, the two Z values, 0.64.</li>
+    <li>Legibility pass: 3,920,000 (commas), 37/196 (the 9), 0.1667 vs 0.1888, and any minus sign that could read as an equals.</li>
+    <li>Every addition visible: if a number came from adding, the addition is on the page.</li>
+  </ul>
+</div>
+
+</body></html>
