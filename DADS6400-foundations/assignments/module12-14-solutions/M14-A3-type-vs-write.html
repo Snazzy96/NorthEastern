@@ -1,0 +1,226 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>DADS6400 A3 Type vs Write</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"
+        integrity="sha384-KKWa9jJ1MZvssLeOoXG6FiOAZfAgmzsIIfw8BXwI9+kYm0lPCbC6yTQPBC00F1/L"
+        crossorigin="anonymous"></script>
+<style>
+  @page { margin: 14mm 15mm; }
+  body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; line-height: 1.45;
+         color: #111; max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 16pt; border-bottom: 2px solid #333; padding-bottom: 4px; margin-top: 0; }
+  h2 { font-size: 13pt; margin-top: 1.2em; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 1.2em 0; }
+  strong { color: #000; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  .sheethead { display: flex; justify-content: space-between; font-size: 10pt; color: #333;
+               border-bottom: 1.5px solid #333; padding-bottom: 3px; margin-bottom: 8px; }
+  .statement { margin: 6px 0 10px 0; }
+  .statement p { margin: 0.35em 0; }
+  .parts { margin: 0.3em 0 0.6em 1.2em; padding: 0; }
+  .parts li { margin: 0.15em 0; }
+  .zone { border: 1.5px dashed #b5b5b5; border-radius: 6px; margin: 8px 0; padding: 4px 8px; }
+  .zone .zl { font-size: 8.5pt; color: #999; font-style: italic; }
+  .grid { border-collapse: collapse; margin: 6px auto; }
+  .grid th, .grid td { border: 1.2px solid #555; text-align: center; font-size: 10.5pt; }
+  .grid th { background: #f2f2f2; padding: 3px 10px; }
+  .grid td { width: 24mm; height: 11mm; }
+  .grid td.given { font-family: Georgia, serif; font-size: 11pt; }
+  .grid th.stub { width: 20mm; }
+
+  .badge { display: inline-block; font-family: Arial, sans-serif; font-size: 8.5pt; font-weight: bold;
+           padding: 1px 7px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+  .b-pen { background: #111; color: #fff; }
+  .ref table { border-collapse: collapse; margin: 0.6em 0; font-size: 10.5pt; }
+  .ref th, .ref td { border: 1px solid #999; padding: 3px 9px; text-align: center; }
+  .ref th { background: #f0f0f0; }
+  blockquote { border-left: 3px solid #888; margin: 0.7em 0; padding: 2px 12px; color: #333;
+               background: #f7f7f7; }
+  mjx-container { overflow-x: auto; overflow-y: hidden; }
+</style></head><body>
+
+<!-- ============================ PAGE 1: SHEET P1 ============================ -->
+<div class="page">
+  <div class="sheethead"><span>Alexander Houston</span></div>
+  <h2 style="margin-top:0">Problem 1</h2>
+  <div class="statement">
+    <p>Two tire-quality experts examine stacks of tires and assign a quality rating to each tire on
+    a 3-point scale. Let $X$ denote the rating given by expert A and $Y$ denote the rating given by
+    B. The following table gives the joint distribution for $X$ and $Y$.</p>
+  </div>
+
+  <table class="grid">
+    <tr><th class="stub">f(x, y)</th><th>y = 1</th><th>y = 2</th><th>y = 3</th><th style="background:#fff"></th></tr>
+    <tr><th>x = 1</th><td class="given">0.10</td><td class="given">0.05</td><td class="given">0.02</td><td></td></tr>
+    <tr><th>x = 2</th><td class="given">0.10</td><td class="given">0.35</td><td class="given">0.05</td><td></td></tr>
+    <tr><th>x = 3</th><td class="given">0.03</td><td class="given">0.10</td><td class="given">0.20</td><td></td></tr>
+    <tr><th style="background:#fff"></th><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <p class="statement">Find $\mu_X$ and $\mu_Y$.</p>
+
+  <div class="zone" style="min-height:12mm"><span class="zl">Note</span></div>
+  <div class="zone" style="min-height:62mm"></div>
+</div>
+
+<!-- ============================ PAGE 2: SHEET P2 ============================ -->
+<div class="page">
+  <div class="sheethead"><span>Alexander Houston</span></div>
+  <h2 style="margin-top:0">Problem 2</h2>
+  <div class="statement">
+    <p>Suppose that $X$ and $Y$ have the following joint probability function:</p>
+  </div>
+
+  <table class="grid">
+    <tr><th class="stub">f(x, y)</th><th>y = 2</th><th>y = 4</th><th style="background:#fff"></th></tr>
+    <tr><th>x = 1</th><td class="given">0.10</td><td class="given">0.15</td><td></td></tr>
+    <tr><th>x = 3</th><td class="given">0.20</td><td class="given">0.30</td><td></td></tr>
+    <tr><th>x = 5</th><td class="given">0.10</td><td class="given">0.15</td><td></td></tr>
+    <tr><th style="background:#fff"></th><td></td><td></td><td></td></tr>
+  </table>
+
+  <ol class="parts" type="a">
+    <li>Find the expected value of $g(X, Y) = XY^2$.</li>
+    <li>Find $\mu_X$ and $\mu_Y$.</li>
+  </ol>
+
+  <div class="zone" style="min-height:58mm"><span class="zl">(a)</span></div>
+  <div class="zone" style="min-height:36mm"><span class="zl">(b)</span></div>
+</div>
+
+<!-- ============================ PAGE 3: SHEET P3 ============================ -->
+<div class="page">
+  <div class="sheethead"><span>Alexander Houston</span></div>
+  <h2 style="margin-top:0">Problem 3</h2>
+  <div class="statement">
+    <p>Find the proportion $X$ of individuals who can be expected to respond to a certain
+    mail-order solicitation if $X$ has the density function:</p>
+    <p>$$f(x) = \begin{cases} \dfrac{2(x+2)}{5}, & 0 < x < 1, \\ 0, & \text{elsewhere.} \end{cases}$$</p>
+  </div>
+
+  <div class="zone" style="min-height:20mm"><span class="zl">Note</span></div>
+  <div class="zone" style="min-height:78mm"></div>
+</div>
+
+<!-- ============================ PAGE 4: SHEET P4, first half ============================ -->
+<div class="page">
+  <div class="sheethead"><span>Alexander Houston</span></div>
+  <h2 style="margin-top:0">Problem 4</h2>
+  <div class="statement">
+    <p>The length of time, in minutes, for an airplane to obtain clearance for takeoff at a certain
+    airport is a random variable $Y = 3X - 2$, where $X$ has the density function given by:</p>
+    <p>$$f(x) = \begin{cases} \tfrac{1}{4}e^{-x/4}, & x > 0 \\ 0, & \text{elsewhere} \end{cases}$$</p>
+    <p>Determine the mean and variance of the random variable $Y$.</p>
+  </div>
+
+  <div class="zone" style="min-height:64mm"></div>
+  <div class="zone" style="min-height:64mm"></div>
+</div>
+
+<!-- ============================ PAGE 5: SHEET P4, second half ============================ -->
+<div class="page">
+  <div class="sheethead"><span>Alexander Houston</span></div>
+  <h2 style="margin-top:0">Problem 4, continued</h2>
+  <div class="zone" style="min-height:34mm"></div>
+  <div class="zone" style="min-height:56mm"></div>
+  <div class="zone" style="min-height:20mm"><span class="zl">Note</span></div>
+</div>
+
+<!-- ============================ PAGE 6: REFERENCE P1 ============================ -->
+<div class="page ref">
+  <h1>Pen layer, write exactly this</h1>
+  <p>Reference only. <strong>Import only the five sheet pages (1&ndash;5) into your notes app; these
+  reference pages stay on screen.</strong> Blocks tagged <span class="badge b-pen">PEN</span> go
+  into the sheets in your handwriting, top to bottom in the same order as the boxes.</p>
+  <hr>
+  <h2>Problem 1</h2>
+  <p><span class="badge b-pen">PEN</span><strong>Table strips:</strong> the empty right column is the
+  row sums = P(X = x); the empty bottom row is the column sums = P(Y = y). Write the additions in the
+  Note box, the results in the strips:</p>
+  <p>Rows: 0.10 + 0.05 + 0.02 = <strong>0.17</strong> &nbsp;&middot;&nbsp; 0.10 + 0.35 + 0.05 = <strong>0.50</strong> &nbsp;&middot;&nbsp; 0.03 + 0.10 + 0.20 = <strong>0.33</strong></p>
+  <p>Columns: 0.10 + 0.10 + 0.03 = <strong>0.23</strong> &nbsp;&middot;&nbsp; 0.05 + 0.35 + 0.10 = <strong>0.50</strong> &nbsp;&middot;&nbsp; 0.02 + 0.05 + 0.20 = <strong>0.27</strong></p>
+  <p><span class="badge b-pen">PEN</span><strong>Note box:</strong> the row additions above, plus the check:</p>
+  <p>0.17 + 0.50 + 0.33 = 1.00 and 0.23 + 0.50 + 0.27 = 1.00 &#10003;</p>
+  <p><span class="badge b-pen">PEN</span><strong>Big box</strong>, means from the marginals, additions visible:</p>
+  <p>$$\mu_X = 1(0.17) + 2(0.50) + 3(0.33) = 0.17 + 1.00 + 0.99 = 2.16$$</p>
+  <p>$$\mu_Y = 1(0.23) + 2(0.50) + 3(0.27) = 0.23 + 1.00 + 0.81 = 2.04$$</p>
+  <blockquote><p>Watch the 0.99 in the &mu;X line, a rushed 9 reads as 4. Box both answers.</p></blockquote>
+</div>
+
+<!-- ============================ PAGE 7: REFERENCE P2 ============================ -->
+<div class="page ref">
+  <h2>Problem 2</h2>
+  <p><span class="badge b-pen">PEN</span><strong>Table strips</strong> (marginals, additions in the margin or beside the table):</p>
+  <p>Rows: 0.10 + 0.15 = <strong>0.25</strong> &nbsp;&middot;&nbsp; 0.20 + 0.30 = <strong>0.50</strong> &nbsp;&middot;&nbsp; 0.10 + 0.15 = <strong>0.25</strong></p>
+  <p>Columns: 0.10 + 0.20 + 0.10 = <strong>0.40</strong> &nbsp;&middot;&nbsp; 0.15 + 0.30 + 0.15 = <strong>0.60</strong></p>
+  <p><span class="badge b-pen">PEN</span><strong>(a)</strong> one line per cell, $x \cdot y^2 \cdot f(x,y)$, then the sum:</p>
+  <p>(1, 2): 1 &middot; 4 &middot; 0.10 = 0.40</p>
+  <p>(1, 4): 1 &middot; 16 &middot; 0.15 = 2.40</p>
+  <p>(3, 2): 3 &middot; 4 &middot; 0.20 = 2.40</p>
+  <p>(3, 4): 3 &middot; 16 &middot; 0.30 = 14.40</p>
+  <p>(5, 2): 5 &middot; 4 &middot; 0.10 = 2.00</p>
+  <p>(5, 4): 5 &middot; 16 &middot; 0.15 = 12.00</p>
+  <p>$$E[XY^2] = 0.40 + 2.40 + 2.40 + 14.40 + 2.00 + 12.00 = 33.60$$</p>
+  <p><span class="badge b-pen">PEN</span><strong>(b)</strong> from the marginals, additions visible:</p>
+  <p>$$\mu_X = 1(0.25) + 3(0.50) + 5(0.25) = 0.25 + 1.50 + 1.25 = 3.00$$</p>
+  <p>$$\mu_Y = 2(0.40) + 4(0.60) = 0.80 + 2.40 = 3.20$$</p>
+</div>
+
+<!-- ============================ PAGE 8: REFERENCE P3 ============================ -->
+<div class="page ref">
+  <h2>Problem 3</h2>
+  <p>"Proportion who can be expected to respond" = $E[X]$, a continuous expected value.</p>
+  <p><span class="badge b-pen">PEN</span><strong>Note box</strong>, quick validity check that f is a density:</p>
+  <p>$$\int_0^1 \frac{2(x+2)}{5}\,dx = \frac{2}{5}\Big[\frac{x^2}{2} + 2x\Big]_0^1 = \frac{2}{5}\Big(\frac{1}{2} + 2\Big) = \frac{2}{5}\cdot\frac{5}{2} = 1 \;\checkmark$$</p>
+  <p><span class="badge b-pen">PEN</span><strong>Big box:</strong></p>
+  <p>$$E[X] = \int_0^1 x\cdot\frac{2(x+2)}{5}\,dx = \frac{2}{5}\int_0^1 (x^2+2x)\,dx = \frac{2}{5}\Big[\frac{x^3}{3}+x^2\Big]_0^1$$</p>
+  <p>Running addition on its own line:</p>
+  <p>$$\frac{1}{3} + 1 = \frac{4}{3}$$</p>
+  <p>$$E[X] = \frac{2}{5}\cdot\frac{4}{3} = \frac{8}{15} \approx 0.5333$$</p>
+  <blockquote><p>The answer is a proportion, so the fraction 8/15 with the decimal beside it is the
+  full answer. Box it.</p></blockquote>
+</div>
+
+<!-- ============================ PAGE 9: REFERENCE P4 ============================ -->
+<div class="page ref">
+  <h2>Problem 4</h2>
+  <p>Method: find E[X] and Var(X) from the density first, then use the linear-transform rules.
+  Four boxes on the sheets, in order:</p>
+  <p><span class="badge b-pen">PEN</span><strong>Box 1 (page 4 top), E[X] by parts.</strong> u = x, dv = &frac14;e<sup>&minus;x/4</sup> dx, so du = dx, v = &minus;e<sup>&minus;x/4</sup>:</p>
+  <p>$$E[X] = \int_0^\infty x\cdot\tfrac14 e^{-x/4}\,dx = \Big[-x\,e^{-x/4}\Big]_0^\infty + \int_0^\infty e^{-x/4}\,dx$$</p>
+  <p>Boundary term = 0 at both ends (at x = 0 the x factor kills it, as x &rarr; &infin; the exponential wins). So:</p>
+  <p>$$E[X] = \Big[-4e^{-x/4}\Big]_0^\infty = 0 - (-4) = 4$$</p>
+  <p><span class="badge b-pen">PEN</span><strong>Box 2 (page 4 bottom), E[X&sup2;] by parts again.</strong> u = x&sup2;, dv = &frac14;e<sup>&minus;x/4</sup> dx, so du = 2x dx, v = &minus;e<sup>&minus;x/4</sup>:</p>
+  <p>$$E[X^2] = \Big[-x^2 e^{-x/4}\Big]_0^\infty + \int_0^\infty 2x\,e^{-x/4}\,dx$$</p>
+  <p>Boundary term = 0 again. The remaining integral is the Box 1 integral without the &frac14;, so 4 times bigger:</p>
+  <p>$$\int_0^\infty x\,e^{-x/4}\,dx = 4\int_0^\infty x\cdot\tfrac14 e^{-x/4}\,dx = 4(4) = 16$$</p>
+  <p>$$E[X^2] = 2(16) = 32$$</p>
+  <p><span class="badge b-pen">PEN</span><strong>Box 3 (page 5 top), Var(X), subtraction visible:</strong></p>
+  <p>$$\operatorname{Var}(X) = E[X^2] - (E[X])^2 = 32 - 4^2 = 32 - 16 = 16$$</p>
+  <p><span class="badge b-pen">PEN</span><strong>Box 4 (page 5 middle), transform to Y with the rules stated:</strong></p>
+  <p>$$E[aX+b] = aE[X]+b \qquad \operatorname{Var}(aX+b) = a^2\operatorname{Var}(X)$$</p>
+  <p>$$E[Y] = 3E[X] - 2 = 3(4) - 2 = 10 \text{ minutes}$$</p>
+  <p>$$\operatorname{Var}(Y) = 3^2\operatorname{Var}(X) = 9(16) = 144 \text{ minutes}^2$$</p>
+  <p><span class="badge b-pen">PEN</span><strong>Note box (page 5 bottom):</strong></p>
+  <p>The &minus;2 shifts the mean but does not affect variance, a shift leaves the spread unchanged.
+  Only the &times;3 scales the spread, and it scales the variance by 3&sup2; = 9.</p>
+  <hr>
+  <h2>Before you export</h2>
+  <ul>
+    <li>Export <strong>the five sheets only</strong>. No reference pages, no blanks.</li>
+    <li>Box every final answer: 2.16, 2.04, 33.60, 3.00, 3.20, 8/15 (&asymp; 0.5333), 10 minutes, 144 minutes&sup2;.</li>
+    <li><strong>Units on Problem 4</strong>: "minutes" on E[Y], "minutes&sup2;" on Var(Y). They are part of the answer.</li>
+    <li>Digit pass: the 0.99 in P1, the 14.40 in P2(a), 8/15 vs 8/13, and 144 (not 149).</li>
+    <li>Every addition and subtraction visible: if a number came from combining others, the arithmetic is on the page.</li>
+  </ul>
+</div>
+
+</body></html>
