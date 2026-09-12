@@ -1,6 +1,45 @@
 # Progress
 
 ## Current Term
+**Fall 2026** — DADS6600 (Computation & Visualization) + DADS6700 (Data Management), concurrent, Sep 9 – Dec 20. Both started Wed Sep 9; Week 1 is a short week ending Sun Sep 13 (= Mon Sep 14 12:59 pm KST).
+- Summer 2026 DADS6400 ✅ DONE (both Coursera certs issued; grade block below kept for reference).
+
+## Fall 2026 — Week 1 (due Sun Sep 13 ET / Mon Sep 14 12:59 pm KST) — set up 2026-09-12
+
+**Repo/DAE folders built, both Canvas shells + Coursera mapped.** Maps: `IE6600-visualization/syllabus/canvas-modules.md`, `IE6700-data-management/syllabus/canvas-modules.md`; live syllabus notes in each `syllabus/syllabus-canvas-fall2026.md`; Module 1 Coursera content captured in each `lectures/module01/`.
+
+**🔴 Two surprises vs the July read:**
+1. **6700 midterm (Nov 1) + final (Dec 18) are PROCTORED — Respondus LockDown Browser + webcam.** Install + Tech Check Quiz before Nov 1.
+2. **6700 instructor is Dinesh Chinthaka Pathum Herath Gedara**, not Xuemin Jin; weights differ from the PDF (Final 18%, Presentation 20%, HW 15%, Milestones 12%).
+Also: Coursera Assess Your Learning quizzes now say "monitored for academic integrity and AI-usage."
+
+**Both courses lock Module 1 behind the Introduction module.** Claude marked all mark-as-done pages ✅ (6600: Welcome, Navigating, Course Tools; 6700: Welcome, Navigating, Respondus, VM, Use Case Project). **Alex still must:** (a) post "Meet Your Fellow Learners" in BOTH courses (100–200 words each, different prompts), (b) take the Academic Integrity Attestation in BOTH (1 Q, unlimited attempts). Then Module 1 unlocks.
+
+### What's Due — Week 1
+- [ ] **6600** Meet Your Fellow Learners post (unlock gate) — name/city, background + goals, LinkedIn optional, viz/analysis experience
+- [ ] **6600** Academic Integrity Attestation (unlock gate)
+- [ ] **6600** Course Tools: Anaconda + Jupyter (1 pt, ungraded) — ✅ BUILT: `Houston.test.ipynb` + `Houston.Welcome.ipynb` executed clean in `DAE/DADS6600 Computation Visualization/` (copies in `assignments/intro-course-tools/`). Upload both.
+- [ ] **6600** 1 — Quiz: Introduction - Data - Part 1 (10 Q, 10 pts, no time limit, open until Sep 16) — locked until unlock. Content = five Vs, data workflow 5 steps, structured vs unstructured, data pyramid. Notes ready.
+- [ ] **6600 Coursera** Module 1 Assess Your Learning (1 quiz, ≥80%)
+- [ ] **6700** Meet Your Fellow Learners post (unlock gate) — name/city, education + company/role/aspirations, what you want from course+program, 1–2 fun facts
+- [ ] **6700** Academic Integrity Attestation (unlock gate)
+- [ ] **6700** Discussion "1 — Data management and data analytics" (100 pts, due Sep 13, open until Sep 16) — prompt locked until unlock; Alex drafts, Claude critiques
+- [ ] **6700 Coursera** 3 Assess Your Learning quizzes (Database Technology / File vs DB / Elements of a DB System), ≥80% each
+- [ ] **6700** Register the Azure VM (link + creds in `syllabus/Azure Lab Services Instructions DADS6700 Fall 2026.docx`; NEU email; stop VM when done)
+- [ ] **6700** Install Respondus LockDown Browser + take Tech Check Quiz (not urgent, before Nov 1)
+- [ ] **6700** Start thinking Use Case Project topic (Milestone 1 proposal due Sep 27) — HomeRelay is the obvious pick
+
+### Next 3 weeks
+- Sep 17 (Thu 12:59 KST): 6700 Disc 2 "Sober Use Case" post · Sep 20: 6600 Quiz 2, 6700 Quiz #1 + Disc 2 replies
+- Sep 24: 6700 Disc 3 "Building an ER Model" post · Sep 27: 6600 Quiz 3, **6700 Milestone #1 proposal**, Disc 3 replies
+- Oct 1/4: 6700 Disc 4 EER post, **HW #1**; 6600 **Lab 4 Python Proficiency** (first 100-pt lab)
+
+### Topics to Revisit (Fall)
+- (none yet)
+
+---
+
+# DADS6400 archive (Summer 2026)
 **Summer 2026** — DADS6400 (Foundations for Data Analytics)
 - Course officially started Wed Apr 29; Module 1 ran May 6–10; Module 2 ran May 11–17; Module 3 ran May 18–24.
 
