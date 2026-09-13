@@ -13,21 +13,27 @@
 2. **6700 instructor is Dinesh Chinthaka Pathum Herath Gedara**, not Xuemin Jin; weights differ from the PDF (Final 18%, Presentation 20%, HW 15%, Milestones 12%).
 Also: Coursera Assess Your Learning quizzes now say "monitored for academic integrity and AI-usage."
 
-**Both courses lock Module 1 behind the Introduction module.** Claude marked all mark-as-done pages ✅ (6600: Welcome, Navigating, Course Tools; 6700: Welcome, Navigating, Respondus, VM, Use Case Project). **Alex still must:** (a) post "Meet Your Fellow Learners" in BOTH courses (100–200 words each, different prompts), (b) take the Academic Integrity Attestation in BOTH (1 Q, unlimited attempts). Then Module 1 unlocks.
+**Both courses UNLOCKED 2026-09-13** (Alex posted intros + attestations). Claude marked every Module 1 page done in both courses (6600 Overview/Flow/Questions; 6700 Overview/Flow/Summary/Look Ahead). 6700 M1 Flow = textbook Ch. 1 → 3 Coursera lessons → discussion. **Textbook (Lemahieu) NOT on file** — Coursera readings are lifted from Ch. 1, so they cover it for now; get the book via NEU library before M3 (ER modeling).
 
 ### What's Due — Week 1
-- [ ] **6600** Meet Your Fellow Learners post (unlock gate) — name/city, background + goals, LinkedIn optional, viz/analysis experience
-- [ ] **6600** Academic Integrity Attestation (unlock gate)
+- [x] **6600** Meet Your Fellow Learners post ✅ 2026-09-13
+- [x] **6600** Academic Integrity Attestation ✅ 2026-09-13
 - [ ] **6600** Course Tools: Anaconda + Jupyter (1 pt, ungraded) — ✅ BUILT: `Houston.test.ipynb` + `Houston.Welcome.ipynb` executed clean in `DAE/DADS6600 Computation Visualization/` (copies in `assignments/intro-course-tools/`). Upload both.
-- [ ] **6600** 1 — Quiz: Introduction - Data - Part 1 (10 Q, 10 pts, no time limit, open until Sep 16) — locked until unlock. Content = five Vs, data workflow 5 steps, structured vs unstructured, data pyramid. Notes ready.
+- [x] **6600** 1 — Quiz: Introduction - Data - Part 1 — ✅ TAKEN 2026-09-13 (Alex pasted the 10 Q, Claude verified: A C D D C C B B C / A B C E). Check score in gradebook.
 - [ ] **6600 Coursera** Module 1 Assess Your Learning (1 quiz, ≥80%)
-- [ ] **6700** Meet Your Fellow Learners post (unlock gate) — name/city, education + company/role/aspirations, what you want from course+program, 1–2 fun facts
-- [ ] **6700** Academic Integrity Attestation (unlock gate)
-- [ ] **6700** Discussion "1 — Data management and data analytics" (100 pts, due Sep 13, open until Sep 16) — prompt locked until unlock; Alex drafts, Claude critiques
+- [x] **6700** Meet Your Fellow Learners post ✅ 2026-09-13
+- [x] **6700** Academic Integrity Attestation ✅ 2026-09-13
+- [x] **6700** Discussion 1 — ✅ POSTED 2026-09-13 (~320 words, Power Query pipeline = file-based approach story, day-job details generalized). Replies drafted for Haley Modi + Melody Yang; **Alex to confirm both replies posted** (due same night, Week 1 only).
 - [ ] **6700 Coursera** 3 Assess Your Learning quizzes (Database Technology / File vs DB / Elements of a DB System), ≥80% each
 - [ ] **6700** Register the Azure VM (link + creds in `syllabus/Azure Lab Services Instructions DADS6700 Fall 2026.docx`; NEU email; stop VM when done)
 - [ ] **6700** Install Respondus LockDown Browser + take Tech Check Quiz (not urgent, before Nov 1)
 - [ ] **6700** Start thinking Use Case Project topic (Milestone 1 proposal due Sep 27) — HomeRelay is the obvious pick
+
+### Still open for Week 1 (Mon Sep 14 12:59 pm KST)
+- [ ] Course Tools upload (6600, ungraded) · [ ] 6600 Coursera M1 quiz · [ ] 6700 Coursera 3 quizzes · [ ] confirm 2 discussion replies posted
+
+### Last session — 2026-09-12/13 (Fall kickoff)
+Mapped both Canvas shells + Coursera, built folders/notes, marked all intro + M1 pages done, unlock done by Alex, Quiz 1 answers verified, 6700 Discussion 1 drafted from his resume (`Houston_Resume_2026.pdf` on desktop) and posted, 2 replies drafted. Rules changed: **no AI-citation reminders ever** (CLAUDE.md + memory). Rubric trays on Canvas discussions time out via MCP; skip them.
 
 ### Next 3 weeks
 - Sep 17 (Thu 12:59 KST): 6700 Disc 2 "Sober Use Case" post · Sep 20: 6600 Quiz 2, 6700 Quiz #1 + Disc 2 replies

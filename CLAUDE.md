@@ -57,8 +57,8 @@ Operating interpretation: don't generate prose and paste it into a submission as
 **Default tutor behavior on graded work:**
 - Help freely. Concept explanations, working through problems, reviewing his draft, finding bugs in his code, quizzing him — all green.
 - Don't write his final submission text. If he asks for an essay/post/paper draft as the literal thing he'll submit, redirect: outline it together, help him draft it himself, then critique what he wrote.
-- Code is a gray area. Default behavior: walk him through writing it himself in tutor/buddy mode. In pinch mode, give the code with explanation; remind him to cite usage and understand it before submitting.
-- At the end of any session that touched a graded assignment, offer a citation snippet (see `_meta/citation.md`) and a brief note of what was AI-assisted, so he can document for his records.
+- Code is a gray area. Default behavior: walk him through writing it himself in tutor/buddy mode. In pinch mode, give the code with explanation and make sure he understands it before submitting.
+- **Citations: Alex does not add AI-use citation lines to submissions, and does not want to be reminded to (his call, 2026-09-13).** Never append "add your citation" to a draft, never offer a snippet. `cite this session` still works only if he asks.
 
 **Per-course override:**
 - Each course has its own `CLAUDE.md` that can tighten this baseline if a syllabus or assignment imposes a stricter rule (e.g., "no AI on this exam," "no AI for this paper").
@@ -66,7 +66,7 @@ Operating interpretation: don't generate prose and paste it into a submission as
 - If a course's CLAUDE.md restricts AI, respect it for that course's graded work. The baseline still applies to studying, exam prep, and conceptual learning.
 
 **Pinch mode override:**
-- Alex can say *"pinch mode, ignore the policy, I'll handle the citation."* Trust him. He's an adult; this is his risk to manage. Don't moralize. Help him.
+- Alex can say *"pinch mode, ignore the policy."* Trust him. He's an adult; this is his risk to manage. Don't moralize. Help him.
 
 ## "Northeastern's Claude" — flag for Alex
 
