@@ -1,0 +1,7 @@
+## Reply 1 — Yuqin Xiao (entry 12899743)
+
+Hi Yuqin, the point that stuck with me was "affordable now but can also support the company as it grows." That's the hardest part of the call for a startup, because the cheap option today can get expensive later if it means migrating all the trip and payment history to a new system. I'd add that Sober should think about where its reporting runs too. If managers are pulling big "trips by neighborhood" reports on the same database that's taking live bookings, those two jobs start competing once the company grows. Do you think Sober should split those from the start, or wait until it actually becomes a problem?
+
+## Reply 2 — Lynn Ramon Carlson Dunlap (entry 12903846)
+
+Hi Lynn, good catch on the legacy data, I skipped right past that in my own post. Sober isn't starting from a clean slate, so part of picking a DBMS is picking one they can actually move that old data into without losing anything. The object-relational angle for driver and cab photos is interesting too. I think it depends on how Sober uses them. If the photos only get displayed in the app, a relational database storing a link to the file might be enough, but if they need to search or process the images, the object-relational features start to earn their keep. Your Oracle point makes sense for the migration piece, having a vendor that helps move legacy data is worth a lot to a small team.

@@ -22,5 +22,5 @@ Program baseline verbatim (AI encouraged, cite it, no AI doing your writing). Qu
 Discussions are graded writing (100 pts each): outline together, Alex drafts, I critique. Homeworks: buddy mode default.
 
 ## Rhythm
-Weekly: Canvas Overview → Module Flow → Coursera lessons (3ish readings + per-lesson quizzes) → textbook chapter → discussion post (Wed 11:59 pm ET = **Thu 12:59 pm KST**) → replies/HW/quiz (Sun 11:59 pm ET = **Mon 12:59 pm KST**). Late ladder 10/25/50/zero. Live sessions Wed 5–7 pm ET (Thu 6–8 am KST) — skip, async.
+Weekly: Canvas Overview → Module Flow → Coursera lessons (3ish readings + per-lesson quizzes) → textbook chapter → discussion initial post (**Thu 11:59 pm ET = FRI 12:59 pm KST**, 70 of the 100 pts; corrected 2026-09-19 after Disc 2 was missed) → replies/HW/quiz (Sun 11:59 pm ET = **Mon 12:59 pm KST**). Late ladder 10/25/50/zero. Live sessions Wed 5–7 pm ET (Thu 6–8 am KST) — skip, async.
 Canvas Module 1+ is **locked until the Introduction items are complete** (mark-done pages ✅ done 2026-09-12; still needs Alex: "Meet Your Fellow Learners" post + Academic Integrity Attestation).
