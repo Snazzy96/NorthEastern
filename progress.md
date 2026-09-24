@@ -60,7 +60,7 @@ Week 1 graded clean: 6600 Quiz 1 **10/10**, Course Tools 1/1, Attestation 1/1 ·
 
 ## Fall 2026 — Week 3 (due Mon Sep 28 12:59 pm KST) — mapped 2026-09-25
 Grades so far: 6600 Quiz 1 10/10, Quiz 2 10/10 · 6700 Disc 1 100, Quiz #1 10/10, **Disc 2 74/100 (TA: "25% deduction for late submission", ~26 h late → ladder is 10% <24 h, 25% after; content itself was ~full marks)**.
-- [ ] **6700 Disc 3 "Building an ER Model" initial post (70) — due FRI Sep 25 12:59 KST.** Draft in `IE6700-data-management/discussions/disc03-building-er-model.md` (384 words), waiting on Alex's OK to post.
+- [x] **6700 Disc 3 "Building an ER Model" initial post ✅ POSTED 2026-09-24 21:34 UTC (Fri 06:34 KST, on time, entry 12960038).** 394 words, text in `IE6700-data-management/discussions/disc03-building-er-model.md`. HomeRelay line grounded in the real `ticket_quotes` table (ticket_id + vendor_id + amount).
 - [ ] 6700 Disc 3 — 2 replies (30) · Mon Sep 28 12:59 KST (staggered)
 - [ ] **6700 Milestone #1 Project Proposal (100) · Mon Sep 28 12:59 KST.** Word/PDF, 2–3 pp double-spaced, 12pt Arial, APA. Rubric: Background 30 / Business Problems 30 / Requirements 40. Can't use Sober. **Assignment AI rule: AI-generated sections must be highlighted + AI use explained** → Alex writes, Claude outlines/critiques. Example proposal = Canvas file 42238060.
 - [ ] 6600 Quiz 3 Introduction - Visualization (10) · Mon Sep 28 12:59 KST
