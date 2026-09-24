@@ -17,19 +17,21 @@ Format to match: condensed study notes (definitions, transcript boil-downs, quiz
 ### 6600 (course 261733, slug computation-and-visualization-for-analytics-part-1)
 - [ ] M2 Coursera: Lesson 1 Finding and Preprocessing the Data + Lesson 2 Data Preprocessing (readings + both video transcripts) → `lectures/module02/`
 - [ ] M2 Canvas pages: 2 — Overview / Module Flow / Questions to Consider
-- [ ] M3 Coursera (Introduction - Visualization): all lessons, readings + transcripts → `lectures/module03/`
-- [ ] M3 Canvas pages 13855370/71/72 + Quiz 3 details (10 pts, due Mon Sep 28 12:59 KST)
+- [x] M3 Coursera (Introduction - Visualization): all lessons, readings + transcripts → `lectures/module03/`
+- [x] M3 Canvas pages 13855370/71/72 + Quiz 3 details (10 pts, due Mon Sep 28 12:59 KST)
 
 ### 6700 (course 261737, slug data-management-for-analytics-part-1)
 - [ ] M2 Coursera: Architecture of a DBMS + Categorization of DBMSs readings → `lectures/module02/`
 - [ ] M2 Canvas pages: Overview / Module Flow / Summary / A Look Ahead; Disc 2 prompt + Alex's posted answer + 2 replies (already in `discussions/`)
-- [ ] M3 Coursera: Data Modeling ER Model / Phases of Database Design / Examples of the ER → `lectures/module03/`
-- [ ] M3 Canvas pages 13855631/32/35/36
-- [ ] **Disc 3 "Building an ER Model" prompt** (topic 3231107) — post due **Fri Sep 25 12:59 KST**
-- [ ] **Milestone #1 Project Proposal full spec + rubric** (item 13855634, due Mon Sep 28 12:59 KST, 100 pts) → `projects/` — the real deliverable, HomeRelay topic
+- [x] M3 Coursera: Data Modeling ER Model / Phases of Database Design / Examples of the ER → `lectures/module03/`
+- [x] M3 Canvas pages 13855631/32/35/36
+- [x] **Disc 3 "Building an ER Model" prompt** (topic 3231107) — post due **Fri Sep 25 12:59 KST**
+- [x] **Milestone #1 Project Proposal full spec + rubric** (item 13855634, due Mon Sep 28 12:59 KST, 100 pts) → `projects/` — the real deliverable, HomeRelay topic
 - [ ] Instructor's Week 2 Classroom Connect + office hours PDFs (Canvas announcement Sep 17, Dinesh) — practice questions for quizzes/exams live in these
 
+**2026-09-25:** all Week 3 (M3) items above done, see progress.md Week 3. Still open: M2 captures for both courses + the Dinesh Week 2 PDFs.
+
 ## Then
-- [ ] Mark Week 3 Canvas "mark as done" pages complete in both courses
+- [x] Mark Week 3 Canvas "mark as done" pages complete in both courses
 - [ ] ASK Alex before marking Week 3 Coursera lessons done (he may want to read them before Quiz 3 + the ER discussion)
 - [ ] Update `progress.md` Week 3 section + commit
