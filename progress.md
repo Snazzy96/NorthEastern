@@ -58,6 +58,16 @@ Week 1 graded clean: 6600 Quiz 1 **10/10**, Course Tools 1/1, Attestation 1/1 ·
 - **Fri Sep 25 12:59 KST**: 6700 Disc 3 "Building an ER Model" post · Sep 27: 6600 Quiz 3, **6700 Milestone #1 proposal**, Disc 3 replies
 - Oct 1/4: 6700 Disc 4 EER post, **HW #1**; 6600 **Lab 4 Python Proficiency** (first 100-pt lab)
 
+## Fall 2026 — Week 3 (due Mon Sep 28 12:59 pm KST) — mapped 2026-09-25
+Grades so far: 6600 Quiz 1 10/10, Quiz 2 10/10 · 6700 Disc 1 100, Quiz #1 10/10, **Disc 2 74/100 (TA: "25% deduction for late submission", ~26 h late → ladder is 10% <24 h, 25% after; content itself was ~full marks)**.
+- [ ] **6700 Disc 3 "Building an ER Model" initial post (70) — due FRI Sep 25 12:59 KST.** Draft in `IE6700-data-management/discussions/disc03-building-er-model.md` (384 words), waiting on Alex's OK to post.
+- [ ] 6700 Disc 3 — 2 replies (30) · Mon Sep 28 12:59 KST (staggered)
+- [ ] **6700 Milestone #1 Project Proposal (100) · Mon Sep 28 12:59 KST.** Word/PDF, 2–3 pp double-spaced, 12pt Arial, APA. Rubric: Background 30 / Business Problems 30 / Requirements 40. Can't use Sober. **Assignment AI rule: AI-generated sections must be highlighted + AI use explained** → Alex writes, Claude outlines/critiques. Example proposal = Canvas file 42238060.
+- [ ] 6600 Quiz 3 Introduction - Visualization (10) · Mon Sep 28 12:59 KST
+- [ ] Coursera AYL: 6700 Phases of DB Design / ER Model / Examples of the ER · 6600 Module 3 (none taken yet)
+- [ ] Mark-done pages: 6600 M3 (3) + 6700 M3 (4)
+- Next week (Mon Oct 5 12:59 KST): 6700 Disc 4 EER post (Fri Oct 2 12:59 KST), **HW #1**, 6600 **Lab 4 Python Proficiency (100)**.
+
 ### Topics to Revisit (Fall)
 - (none yet)
 
