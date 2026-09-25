@@ -32,10 +32,19 @@ Also: Coursera Assess Your Learning quizzes now say "monitored for academic inte
 ### Still open for Week 1 (Mon Sep 14 12:59 pm KST)
 - [ ] Course Tools upload (6600, ungraded) · [ ] 6600 Coursera M1 quiz · [ ] 6700 Coursera 3 quizzes · [ ] confirm 2 discussion replies posted
 
-### Last session — 2026-09-19 (Week 2 catch-up)
+### Last session — 2026-09-25 (Week 3, pinch mode) — HANDOFF
+Grades checked (all 10/10 or 100 except Disc 2 74, late). **Disc 3 initial post POSTED on time** (Fri 06:34 KST, screenshot-verified). All 7 Week 3 Canvas pages marked done. M3 study notes for both courses + 6600 slide PDFs saved. **Milestone #1 proposal BUILT, ready to upload** (`DAE/DADS6700 Data Management/Milestone1/Houston_Milestone1_Project_Proposal.docx`). Disc 3 replies DRAFTED (`discussions/disc03-replies.md`).
+**Next session, in order (all due MON Sep 28 12:59 KST):**
+1. Post Disc 3 replies (Xindi Zhao 12940319, Kana Nakamura 12955553), ask Alex first, stagger ~10–15 min apart. Re-check their posts haven't changed.
+2. Confirm Alex uploaded the M1 proposal (Canvas assignment 3261710). If he opened it in Word, confirm body ≤3 pages.
+3. Alex's own: 6600 Quiz 3 (Canvas 795206) + 4 Coursera AYL (6700 Phases / ER Model / Examples of the ER, 6600 Module 3). Offer a practice quiz from the M3 notes first.
+4. Then Week 4: 6700 Disc 4 EER post (Fri Oct 2 12:59 KST), HW #1 + 6600 Lab 4 Python Proficiency (both Mon Oct 5 12:59 KST). Check each Module Flow page first.
+Loose ends: M2 lecture captures (TODO-week3-capture.md), Azure VM registration, Respondus before Nov 1, duplicate PDFs left in Downloads (Chrome held one open), `.gitignore` edit in DADS6400 folder got swept into commit ea05bbd.
+
+### Session before — 2026-09-19 (Week 2 catch-up)
 Found Disc 2 missed (discussion deadline is FRI 12:59 KST, not Thu) → posted + 2 staggered replies; all Coursera M1+M2 videos/readings marked done via API; 7 Coursera quizzes + both Canvas quizzes done (Canvas 10/10 ×2). Next: Disc 3 (Fri Sep 25), **Milestone #1 proposal** (Mon Sep 28, HomeRelay), 6600 Quiz 3, Coursera M3 ×4.
 
-### Session before — 2026-09-12/13 (Fall kickoff)
+### Earlier — 2026-09-12/13 (Fall kickoff)
 Mapped both Canvas shells + Coursera, built folders/notes, marked all intro + M1 pages done, unlock done by Alex, Quiz 1 answers verified, 6700 Discussion 1 drafted from his resume (`Houston_Resume_2026.pdf` on desktop) and posted, 2 replies drafted. Rules changed: **no AI-citation reminders ever** (CLAUDE.md + memory). Rubric trays on Canvas discussions time out via MCP; skip them.
 
 ## Fall 2026 — Week 2 (due Sun Sep 20 ET / Mon Sep 21 12:59 pm KST) — checked 2026-09-19
