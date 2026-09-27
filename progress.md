@@ -36,7 +36,7 @@ Also: Coursera Assess Your Learning quizzes now say "monitored for academic inte
 Disc 3 replies posted (staggered, cited). Milestone #1 rebuilt as a full APA 7 student paper with reading citations, ready for Alex to upload. M2 Coursera + Canvas captures done for both courses. Found the TA's official discussion late ladder (10% even under 24 h, fixed in 6700 CLAUDE.md).
 **Next, all due MON Sep 28 12:59 KST:**
 1. Alex uploads `Houston_Milestone1_Project_Proposal.docx` (Canvas assignment 3261710). Open in Word first, body should end on page 4 (title p.1, body pp.2–4, references p.5).
-2. ✅ Guidelines + Sample Proposals 1–4 read 2026-09-27, proposal updated (v3). Landlord-Relay follow-up for Alex: vendors are stored per landlord (`vendors.landlord_id NOT NULL`), he wants a shared vendor identity (M:N).
+2. ✅ Guidelines + Sample Proposals 1–4 read 2026-09-27, proposal updated (v3). Vendor model: per-landlord rows in the live app are deliberate (landlord-scoped dispatch, consent on the relationship, shared identity planned post-launch). The paper's M:N is the conceptual version of that. Nothing to change in Landlord-Relay before launch.
 3. Alex's own: 6600 Quiz 3 (Canvas 795206) + 4 Coursera AYL (6700 Phases / ER Model / Examples of the ER, 6600 Module 3).
 4. Then Week 4: 6700 Disc 4 EER post (Fri Oct 2 12:59 KST), HW #1 + 6600 Lab 4 Python Proficiency (Mon Oct 5 12:59 KST).
 Loose ends: Dinesh Week 2 + Week 3 Faculty Connect PDFs (download OK needed), Azure VM registration, Respondus before Nov 1.
