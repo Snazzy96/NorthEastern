@@ -32,14 +32,17 @@ Also: Coursera Assess Your Learning quizzes now say "monitored for academic inte
 ### Still open for Week 1 (Mon Sep 14 12:59 pm KST)
 - [ ] Course Tools upload (6600, ungraded) · [ ] 6600 Coursera M1 quiz · [ ] 6700 Coursera 3 quizzes · [ ] confirm 2 discussion replies posted
 
-### Last session — 2026-09-25 (Week 3, pinch mode) — HANDOFF
-Grades checked (all 10/10 or 100 except Disc 2 74, late). **Disc 3 initial post POSTED on time** (Fri 06:34 KST, screenshot-verified). All 7 Week 3 Canvas pages marked done. M3 study notes for both courses + 6600 slide PDFs saved. **Milestone #1 proposal BUILT, ready to upload** (`DAE/DADS6700 Data Management/Milestone1/Houston_Milestone1_Project_Proposal.docx`). Disc 3 replies DRAFTED (`discussions/disc03-replies.md`).
-**Next session, in order (all due MON Sep 28 12:59 KST):**
-1. Post Disc 3 replies (Xindi Zhao 12940319, Kana Nakamura 12955553), ask Alex first, stagger ~10–15 min apart. Re-check their posts haven't changed.
-2. Confirm Alex uploaded the M1 proposal (Canvas assignment 3261710). If he opened it in Word, confirm body ≤3 pages.
-3. Alex's own: 6600 Quiz 3 (Canvas 795206) + 4 Coursera AYL (6700 Phases / ER Model / Examples of the ER, 6600 Module 3). Offer a practice quiz from the M3 notes first.
-4. Then Week 4: 6700 Disc 4 EER post (Fri Oct 2 12:59 KST), HW #1 + 6600 Lab 4 Python Proficiency (both Mon Oct 5 12:59 KST). Check each Module Flow page first.
-Loose ends: M2 lecture captures (TODO-week3-capture.md), Azure VM registration, Respondus before Nov 1, duplicate PDFs left in Downloads (Chrome held one open), `.gitignore` edit in DADS6400 folder got swept into commit ea05bbd.
+### Last session — 2026-09-27 (Week 3 finalize)
+Disc 3 replies posted (staggered, cited). Milestone #1 rebuilt as a full APA 7 student paper with reading citations, ready for Alex to upload. M2 Coursera + Canvas captures done for both courses. Found the TA's official discussion late ladder (10% even under 24 h, fixed in 6700 CLAUDE.md).
+**Next, all due MON Sep 28 12:59 KST:**
+1. Alex uploads `Houston_Milestone1_Project_Proposal.docx` (Canvas assignment 3261710). Open in Word first, body should end on page 4 (title p.1, body pp.2–4, references p.5).
+2. If Alex OKs the download: read `case study project guidelines.pdf` + Sample Proposals 1–4 (announcement 3374064) and adjust the proposal if they add rules.
+3. Alex's own: 6600 Quiz 3 (Canvas 795206) + 4 Coursera AYL (6700 Phases / ER Model / Examples of the ER, 6600 Module 3).
+4. Then Week 4: 6700 Disc 4 EER post (Fri Oct 2 12:59 KST), HW #1 + 6600 Lab 4 Python Proficiency (Mon Oct 5 12:59 KST).
+Loose ends: Dinesh Week 2 + Week 3 Faculty Connect PDFs (download OK needed), Azure VM registration, Respondus before Nov 1.
+
+### Session before — 2026-09-25 (Week 3, pinch mode)
+Disc 3 initial post on time, all Week 3 mark-done pages, M3 notes both courses, Milestone #1 first build, Disc 3 replies drafted.
 
 ### Session before — 2026-09-19 (Week 2 catch-up)
 Found Disc 2 missed (discussion deadline is FRI 12:59 KST, not Thu) → posted + 2 staggered replies; all Coursera M1+M2 videos/readings marked done via API; 7 Coursera quizzes + both Canvas quizzes done (Canvas 10/10 ×2). Next: Disc 3 (Fri Sep 25), **Milestone #1 proposal** (Mon Sep 28, HomeRelay), 6600 Quiz 3, Coursera M3 ×4.
@@ -68,12 +71,13 @@ Week 1 graded clean: 6600 Quiz 1 **10/10**, Course Tools 1/1, Attestation 1/1 ·
 - Oct 1/4: 6700 Disc 4 EER post, **HW #1**; 6600 **Lab 4 Python Proficiency** (first 100-pt lab)
 
 ## Fall 2026 — Week 3 (due Mon Sep 28 12:59 pm KST) — mapped 2026-09-25
-Grades so far: 6600 Quiz 1 10/10, Quiz 2 10/10 · 6700 Disc 1 100, Quiz #1 10/10, **Disc 2 74/100 (TA: "25% deduction for late submission", ~26 h late → discussion ladder is 0% <24 h, 25% 24–48 h, 50% 48–72 h, zero after; missed the free window by ~2 h. Content itself was ~full marks)**.
+Grades so far: 6600 Quiz 1 10/10, Quiz 2 10/10 · 6700 Disc 1 100, Quiz #1 10/10, **Disc 2 74/100 (TA: "25% deduction for late submission", ~26 h late). Official discussion ladder (TA announcement Sep 25): 10% <24 h, 25% 24–48 h, 50% 48–72 h, zero after. No free window. Content itself was ~full marks**.
 - [x] **6700 Disc 3 "Building an ER Model" initial post ✅ POSTED 2026-09-24 21:34 UTC (Fri 06:34 KST, on time, entry 12960038).** 394 words, text in `IE6700-data-management/discussions/disc03-building-er-model.md`. HomeRelay line grounded in the real `ticket_quotes` table (ticket_id + vendor_id + amount).
-- [ ] 6700 Disc 3 — 2 replies (30) · Mon Sep 28 12:59 KST · **DRAFTED** in `discussions/disc03-replies.md` (Xindi Zhao: weak vs existence-dependent, Kana Nakamura: multi-car accidents + tree rule). Not posted, Alex's call on when (stagger). Naomi Malone already replied to Alex's post.
-- [ ] **6700 Milestone #1 Project Proposal (100) · Mon Sep 28 12:59 KST · ✅ BUILT, ready to upload** (pinch mode, Alex's call). `DAE/DADS6700 Data Management/Milestone1/Houston_Milestone1_Project_Proposal.docx` (copy + generator in `IE6700-data-management/projects/milestone1/`). 756 words, ~2.9 pp double-spaced 12pt Arial + references page, APA (Lemahieu 2018 + HUD/Census 2021 RHFS release). Voice-check clean. Scope: landlord, property, unit, tenant, vendor, property-vendor preference, ticket, dispatch attempt, quote, invoice + 10 cardinality rules. Rubric Background 30 / Problems 30 / Requirements 40.
+- [x] **6700 Disc 3 — 2 replies ✅ POSTED 2026-09-27** (Xindi Zhao 08:03 UTC entry 12977666, Kana Nakamura 08:15 UTC entry 12977676, staggered 12 min, Alex's go). Final text in `discussions/disc03-replies.md`, each now cites Lemahieu et al. (2018) + reference line.
+- [ ] **6700 Milestone #1 Project Proposal (100) · Mon Sep 28 12:59 KST · ✅ FINAL APA 7 VERSION 2026-09-27, Alex uploads** (pinch mode, Alex's call). `DAE/DADS6700 Data Management/Milestone1/Houston_Milestone1_Project_Proposal.docx` (copy + generator + `spec-and-rubric.md` in `IE6700-data-management/projects/milestone1/`). APA 7 student format: title page (name, MIE dept, course, instructor, date), page number top right, bold centered title on p.2, L1/L2 headings, '1.' list, refs on own page w/ hanging indent + textbook DOI. Body ~2.9 pp (66 of 69 lines, pages 2–4), 12pt Arial double. Readings now cited: Lemahieu Ch. 1 (file-based approach = landlord's scattered texts/contacts/spreadsheet) + Ch. 3 (design phases, ER limits) + HUD/Census RHFS stats (verified: 49.5M units, ~46% in 1–4 unit props, 70% individual investors, ~22% professionally managed). Added landlord spending limit + approve-first attributes so rule 10 is backed by stored data. Vendor-per-landlord rule matches the live schema (`vendors.landlord_id NOT NULL`). ⚠️ Instructor posted `case study project guidelines.pdf` + Sample Proposals 1–4 (Sep 26 announcement), NOT yet read, waiting on Alex's OK to download.
 - [ ] 6600 Quiz 3 Introduction - Visualization (10) · Mon Sep 28 12:59 KST
 - [ ] Coursera AYL: 6700 Phases of DB Design / ER Model / Examples of the ER · 6600 Module 3 (none taken yet)
+- [x] Coursera/Canvas M2 capture gap closed 2026-09-27: `IE6700-data-management/lectures/module02/coursera-m2-notes.md`, `IE6600-visualization/lectures/module02/coursera-m2-notes.md`. Coursera M1–M3 now fully captured both courses.
 - [x] Mark-done pages: 6600 M3 (3) + 6700 M3 (4) ✅ 2026-09-25 (API)
 - Notes captured: `IE6700-data-management/lectures/module03/coursera-m3-notes.md`, `IE6600-visualization/lectures/module03/coursera-m3-notes.md` (+ both slide PDFs). Quiz 3 trap: slides list 6 plot categories (adds grids & meshes), video says 5.
 - Next week (Mon Oct 5 12:59 KST): 6700 Disc 4 EER post (Fri Oct 2 12:59 KST), **HW #1**, 6600 **Lab 4 Python Proficiency (100)**.
