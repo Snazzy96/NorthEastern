@@ -24,3 +24,8 @@ Example proposal: `example-proposal-sample1.pdf` (influencer marketing, no citat
 | Business Problems | 30 | "Well-defined problems from multiple user perspectives; clearly connected to the topic" (>27) |
 | Requirements (mislabeled "Business Problems" on Canvas) | 40 | "Complete, specific, and aligned with business problems" (>36) |
 Standard band = "missing some minor elements" / "some user perspective" / "minor gaps".
+
+## Extra sources checked 2026-09-27
+- **Use Case Project overview page** (Canvas item 13855618): M1 "must be about two pages long and clearly explain the **problem definition, scope, processes, and requirements**." No template for M1. (Page also says the project is 25% of the grade, syllabus says 32%.)
+- **Dinesh's `case study project guidelines.pdf`** (Sep 26 announcement, copy in `../guidelines/`): he signs as **"Dr. Chinthaka Dinesh"** (use that on the APA title page). "The report MUST use the template!" applies to the FINAL combined report, no template exists yet. NoSQL = online playground is fine. Python app skeletons will be provided.
+- **Sample Proposals 1–4** (`../guidelines/`): no shared format. S1 (Sephora, this course May 2026) is the closest model: Background with citations, Business Problems split "From the customer / operational / business analytics perspective", Requirements citing Lemahieu et al. (2018) + numbered entity list with attributes and cardinalities, References. S1 body runs ~5 pages, so the 2–3 page limit isn't enforced hard. S3/S4 use cover pages (S4 = IE 6700 M1 with "Milestone 1: Project Proposal", NUID, email, signature). S4 adds an explicit out-of-scope note.
