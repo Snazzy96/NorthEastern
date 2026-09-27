@@ -141,6 +141,36 @@ for pre, ital, post in REFS:
     p.add_run(ital).italic = True
     p.add_run(post)
 
+# File properties: Alex as author, real build time, no template leftovers
+from datetime import datetime, timezone
+cp = doc.core_properties
+cp.author = cp.last_modified_by = "Alexander Houston"
+cp.comments = ""
+cp.title = TITLE
+cp.revision = 1
+cp.created = cp.modified = datetime.now(timezone.utc).replace(microsecond=0)
+
+# Modern layout mode (the template ships as Word 2010 compatibility mode)
+for cs in doc.settings.element.iter(qn("w:compatSetting")):
+    if cs.get(qn("w:name")) == "compatibilityMode":
+        cs.set(qn("w:val"), "15")
+
 doc.save(OUT)
+
+# Drop the template's stock thumbnail and stale app stats (Word rewrites app.xml on save)
+import zipfile, shutil, re, os
+tmp = OUT + ".tmp"
+with zipfile.ZipFile(OUT) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+    for item in zin.infolist():
+        if item.filename in ("docProps/thumbnail.jpeg", "docProps/app.xml"):
+            continue
+        data = zin.read(item.filename)
+        if item.filename == "_rels/.rels":
+            data = re.sub(rb'<Relationship [^>]*Target="docProps/(thumbnail\.jpeg|app\.xml)"/>', b"", data)
+        if item.filename == "[Content_Types].xml":
+            data = re.sub(rb'<Override PartName="/docProps/app\.xml"[^>]*/>', b"", data)
+        zout.writestr(item, data)
+shutil.move(tmp, OUT)
+
 body_words = sum(len(t.split()) for k, t in BODY)
 print("saved", OUT, "body words:", body_words)
