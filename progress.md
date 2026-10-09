@@ -84,7 +84,7 @@ Grades so far: 6600 Quiz 1 10/10, Quiz 2 10/10 · 6700 Disc 1 100, Quiz #1 10/10
 
 ### Last session — 2026-10-05 (Week 4 close-out, pinch mode) — ✅ WEEK 4 FULLY DONE (verified ~10:10 KST) — RESUME HERE
 Done: Disc 4 replies posted via API (Evan 13032291 08:01 KST, Jesus 13032560 08:20 KST, ~19 min gap; one tab froze, re-verified no duplicate). Pre-submit audit: HW1 docx metadata scrubbed (author/dates/thumbnail), all 9 pages eyeballed via Word EMF render (clean); Lab 4 Task 3 reverted to plain replace() per scaffold. **Alex submitted HW #1 (09:46 KST) + Lab 4 (09:49 KST), both on time per Canvas API.** Coursera: 6700 EER + UML AYL 100%, 6600 M4 AYL 90% (unlimited attempts, retake optional).
-**Week 5 (due Mon Oct 12 12:59 KST):** 6600 Lab 5 built (`DAE/.../Lab5/Houston_Assignment_5.ipynb`, not submitted); 6700 Quiz #2 (Canvas, 14 min closed-book, prep `IE6700.../lectures/module05/coursera-m5-notes.md`); 6700 Disc 5? (check Module Flow, no disc topic listed for M5/M6 in API); Coursera 6700 M5 AYL ×4 (Catalog, Data Quality, Governance, Roles) + 6600 M5 AYL. Coursera M4/M5 readings still not marked complete. Textbook: rent eTextbook before HW #2 (Oct 19).
+**Week 5 (due Mon Oct 12 12:59 KST):** 6600 Lab 5 built + audited 2026-10-10 (clean run, extra Task 4 output removed; `DAE/.../Lab5/Houston_Assignment_5.ipynb`, NOT submitted, Alex uploads); 6700 Quiz #2 (Canvas, 14 min closed-book, prep `IE6700.../lectures/module05/coursera-m5-notes.md`); 6700 Disc 5? (check Module Flow, no disc topic listed for M5/M6 in API); Coursera 6700 M5 AYL ×4 (Catalog, Data Quality, Governance, Roles) + 6600 M5 AYL. Coursera M4/M5 readings still not marked complete. Textbook: rent eTextbook before HW #2 (Oct 19).
 
 ### Session before — 2026-10-02 (Week 4 + Week 5 prep, pinch mode)
 Done: Disc 4 initial post (on time), HW #1 fully built, 6600 Labs 4 + 5 built, M4/M5 mark-done pages (both courses), M4/M5 notes. Nothing submitted (Alex's rule).
@@ -96,6 +96,7 @@ Done: Disc 4 initial post (on time), HW #1 fully built, 6600 Labs 4 + 5 built, M
 5. **Textbook:** NEU has no Cambridge access; book2look preview stops at Ch 3. Rent the eTextbook before HW #2 (M6, due Oct 19 KST).
 
 ## Fall 2026 — Week 4 (due Mon Oct 5 12:59 KST) + Week 5 prep (due Mon Oct 12) — worked 2026-10-02 (pinch mode)
+**Week 4 grades back (2026-10-10):** 6600 Lab 4 **100/100**. 6700 HW #1 **97** (−1 supervisor should be entity ×2, −1 no reference list). 6700 Disc 4 **97** (−2 tree rule documented not modeled / ACCIDENT thin, −1 ref list repeated in replies + over word limit). Lessons saved to memory `feedback_6700_grading_lessons`.
 **Week 3 grades back:** 6700 Disc 3 **99** (Mechanics 9/10, "minor formatting/wording issues"), Milestone #1 **99** (Requirements 39/40, "exceptionally detailed and well aligned"), 6600 Quiz 3 10/10. Lesson applied: tighter wording + APA reference on every discussion post.
 - [x] **6700 Disc 4 EER initial post ✅ POSTED 2026-10-01 21:58 UTC (Fri 06:58 KST, on time, entry 13012978).** 354 words, text in `IE6700-data-management/discussions/disc04-eer-model.md`. (First attempt froze the tab and never posted, verified via `require_initial_post` before reposting.)
 - [x] **6700 Disc 4 replies ✅ POSTED 2026-10-05** (Evan 13032291 08:01 KST, Jesus 13032560 08:20 KST). Text in `discussions/disc04-replies.md`.
