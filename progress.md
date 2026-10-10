@@ -4,6 +4,14 @@
 **Fall 2026** — DADS6600 (Computation & Visualization) + DADS6700 (Data Management), concurrent, Sep 9 – Dec 20. Both started Wed Sep 9; Week 1 is a short week ending Sun Sep 13 (= Mon Sep 14 12:59 pm KST).
 - Summer 2026 DADS6400 ✅ DONE (both Coursera certs issued; grade block below kept for reference).
 
+## 🔴 STANDING COUNTDOWN — surface at the START of every session
+- **6700 MIDTERM — Mon Nov 2, 12:59 pm KST (Sun Nov 1 ET).** 15%. Proctored: Respondus LockDown Browser + webcam. Closed-book. Covers M1–M8 (fundamentals, DBMS architecture, ER/EER, UML, relational model, normalization/mapping, SQL Pt 1).
+  - [ ] Alex: install Respondus + pass the Tech Check Quiz on the exam laptop/network (Canvas "Course Tools: Respondus" page 13855616) — **do by Oct 18**
+  - [ ] Alex: download "DADS 6700 Practice Questions (Set 1).pdf" (announcement 2026-10-11) → OneDrive handoff folder → work through in tutor mode; answer key coming "in a few days"; more sets promised
+  - [ ] Build a study plan week-by-week from Oct 12; real study, not pinch mode — nobody can sit this with him
+- **6700 FINAL — Fri Dec 18.** 18%. Same proctoring. Milestone 5 presentation same day.
+- Lesson 2026-10-11: this was flagged once on Sep 12 and then dropped off the radar until the professor's practice-set email. Keep this block at the top; never let an exam become a footnote.
+
 ## Fall 2026 — Week 1 (due Sun Sep 13 ET / Mon Sep 14 12:59 pm KST) — set up 2026-09-12
 
 **Repo/DAE folders built, both Canvas shells + Coursera mapped.** Maps: `IE6600-visualization/syllabus/canvas-modules.md`, `IE6700-data-management/syllabus/canvas-modules.md`; live syllabus notes in each `syllabus/syllabus-canvas-fall2026.md`; Module 1 Coursera content captured in each `lectures/module01/`.
