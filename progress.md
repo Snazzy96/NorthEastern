@@ -8,7 +8,9 @@
 - **6700 MIDTERM — Mon Nov 2, 12:59 pm KST (Sun Nov 1 ET).** 15%. Proctored: Respondus LockDown Browser + webcam. Closed-book. Covers M1–M8 (fundamentals, DBMS architecture, ER/EER, UML, relational model, normalization/mapping, SQL Pt 1).
   - [ ] Alex: install Respondus + pass the Tech Check Quiz on the exam laptop/network (Canvas "Course Tools: Respondus" page 13855616) — **do by Oct 18**
   - [x] Practice Set 1 pulled 2026-10-11 → IE6700-data-management/exams/midterm-practice-set1.{pdf,md} (17 pp: Coastline Film Services build + Valley Vines + Minor Hockey reads; parts A read / B build / C position / D read). NOT a graded assignment. Answer key coming in a few days; more sets promised. Work it in tutor mode from Oct 12.
-  - [ ] Build a study plan week-by-week from Oct 12; real study, not pinch mode — nobody can sit this with him
+  - [x] **Prep kit built 2026-10-11 → `IE6700-data-management/exams/midterm-prep/`** (README, ER/EER cheatsheet + 9 concept diagrams, HomeRelay reference model, Practice Set 1 tutor key + 9 diagrams, M1-5 review + 130 flashcards, M6-8 teach-ahead with HomeRelay mapping/normalization/SQL, mock exam A (Hangang Coffee) + key + 4 figures, 60-Q MC exam B, day-by-day study plan Oct 12 to Nov 2, external resources incl. pdbmbook.com quiz engine + author videos). ~32k words.
+  - **⚠️ Cardinality convention is LOOK-ACROSS** (verified vs Ch 3 slides 19/21; see memory). HW1 drew/footnoted the opposite and was not dinged. Before Milestone 2: fix `assignments/hw1/diagram_lib.py` `link()` docstring + card placement so new diagrams are right.
+  - [ ] Start study plan Mon Oct 12 after Quiz 2 (`midterm-prep/09-study-plan.md`)
 - **6700 FINAL — Fri Dec 18.** 18%. Same proctoring. Milestone 5 presentation same day.
 - Lesson 2026-10-11: this was flagged once on Sep 12 and then dropped off the radar until the professor's practice-set email. Keep this block at the top; never let an exam become a footnote.
 

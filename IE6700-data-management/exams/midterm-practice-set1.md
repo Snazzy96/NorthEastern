@@ -13,7 +13,7 @@ Coordinates film/TV productions in Metro Vancouver. For each production: hires p
 - **Location managers:** for every location a production uses, one crew member is the location manager for that production at that location.
 
 ## Part A: Reading a model
-**Figure 1** (first draft): PRODUCTION(production number [key], title) —1..1— REQUESTS —0..N— PERMIT(permit number [key], start date, end date) —0..N— COVERS —1..1— LOCATION(location number [key], name). Min..max written on the entity side, Lemahieu style: each PRODUCTION requests 0..N permits; each PERMIT is requested by 1..1 production; each PERMIT covers 1..1 location; each LOCATION is covered by 0..N permits.
+**Figure 1** (first draft): PRODUCTION(production number [key], title) —1..1— REQUESTS —0..N— PERMIT(permit number [key], start date, end date) —0..N— COVERS —1..1— LOCATION(location number [key], name). **Cardinality convention (verified against Lemahieu Ch 3 slides 19 and 21, 2026-10-11): LOOK-ACROSS.** The min..max written next to an entity is how many of THAT entity one instance on the other side relates to. So here: a PERMIT is requested by 1..1 PRODUCTION and a PRODUCTION requests 0..N PERMITs; a PERMIT covers 1..1 LOCATION and a LOCATION is covered by 0..N PERMITs. (HW1 used the opposite reading and the grader let it slide; the exam will not.)
 - **A1(a)** State in plain language what each of the two cardinalities on COVERS means.
 - **A1(b)** Is PERMIT a weak entity type? Explain, using Figure 1.
 - **A2** Table: for each attribute of a person (person number, name, date of birth, age, phone numbers, home address, union membership number) give simple/composite, single/multi-valued, stored/derived, and "could it be the key? why or why not?" (last column carries most weight).
