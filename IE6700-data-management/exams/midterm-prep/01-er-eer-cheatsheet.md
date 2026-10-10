@@ -80,11 +80,11 @@ Diamond. Connects two or more entity types. A **relationship** is one instance: 
 
 This is the single most-tested mechanic on the exam, and the one HW1 got backwards (the grader let it slide; the midterm will not). Lemahieu's text describes the same idea in words, and the course slides and every figure in the practice set use this placement.
 
-For LANDLORD, 1..N, WORKS_WITH, 0..N, VENDOR (diagram (d)):
+For LANDLORD 1..N WORKS_WITH 0..N VENDOR (diagram (d)):
 - The 0..N next to VENDOR: each landlord has 0 to many vendors. A new landlord has none yet.
 - The 1..N next to LANDLORD: each vendor has 1 to many landlords. A vendor is only in HomeRelay because a landlord added them, and several landlords can share one.
 
-Practice set A1(a), COVERS. Figure 1 draws PERMIT, 0..N, COVERS, 1..1, LOCATION, with 0..N beside PERMIT and 1..1 beside LOCATION. Template: the 1..1 next to LOCATION means **each permit has exactly one location**. The 0..N next to PERMIT means **each location has zero to many permits**. Check against the scenario: a permit is for the municipality where the location sits, so one location per permit; a location nobody has filmed at yet has no permits. The figure is consistent. Your answer is those two sentences plus the scenario check.
+Practice set A1(a), COVERS. Figure 1 draws PERMIT 0..N COVERS 1..1 LOCATION, with 0..N beside PERMIT and 1..1 beside LOCATION. Template: the 1..1 next to LOCATION means **each permit has exactly one location**. The 0..N next to PERMIT means **each location has zero to many permits**. Check against the scenario: a permit is for the municipality where the location sits, so one location per permit; a location nobody has filmed at yet has no permits. The figure is consistent. Your answer is those two sentences plus the scenario check.
 
 Min = **participation**. Min 1 means mandatory: the thing on the other side cannot exist without one of these. Min 0 means optional.
 Max = the **1:1 / 1:N / M:N** shape. Max 1 on both sides = one-to-one. Max 1 on one side, N on the other = one-to-many. N on both = many-to-many.
