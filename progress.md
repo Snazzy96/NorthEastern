@@ -7,7 +7,7 @@
 ## 🔴 STANDING COUNTDOWN — surface at the START of every session
 - **6700 MIDTERM — Mon Nov 2, 12:59 pm KST (Sun Nov 1 ET).** 15%. Proctored: Respondus LockDown Browser + webcam. Closed-book. Covers M1–M8 (fundamentals, DBMS architecture, ER/EER, UML, relational model, normalization/mapping, SQL Pt 1).
   - [ ] Alex: install Respondus + pass the Tech Check Quiz on the exam laptop/network (Canvas "Course Tools: Respondus" page 13855616) — **do by Oct 18**
-  - [ ] Alex: download "DADS 6700 Practice Questions (Set 1).pdf" (announcement 2026-10-11) → OneDrive handoff folder → work through in tutor mode; answer key coming "in a few days"; more sets promised
+  - [x] Practice Set 1 pulled 2026-10-11 → IE6700-data-management/exams/midterm-practice-set1.{pdf,md} (17 pp: Coastline Film Services build + Valley Vines + Minor Hockey reads; parts A read / B build / C position / D read). NOT a graded assignment. Answer key coming in a few days; more sets promised. Work it in tutor mode from Oct 12.
   - [ ] Build a study plan week-by-week from Oct 12; real study, not pinch mode — nobody can sit this with him
 - **6700 FINAL — Fri Dec 18.** 18%. Same proctoring. Milestone 5 presentation same day.
 - Lesson 2026-10-11: this was flagged once on Sep 12 and then dropped off the radar until the professor's practice-set email. Keep this block at the top; never let an exam become a footnote.
