@@ -12,6 +12,10 @@
   - **⚠️ Cardinality convention is LOOK-ACROSS** (verified vs Ch 3 slides 19/21; see memory). HW1 drew/footnoted the opposite and was not dinged. Before Milestone 2: fix `assignments/hw1/diagram_lib.py` `link()` docstring + card placement so new diagrams are right.
   - [ ] Start study plan Mon Oct 12 after Quiz 2 (`midterm-prep/09-study-plan.md`)
 - **6700 FINAL — Fri Dec 18.** 18%. Same proctoring. Milestone 5 presentation same day.
+- **6600 has ZERO exams, no Respondus** (verified 2026-10-11). 6700 Quizzes 2-5 are closed-book honor system, 14 min, NOT proctored. Coursera AYLs say "monitored for AI-usage" but are not proctored. That is the complete list of proctored items.
+- **Days to midterm as of 2026-10-11: 22.** Alex's reaction when he learned: gut punch. He has "not absorbed" the course so far; the kit + plan assume a 3-week cram at ~1 hr/day. Open each session with the countdown and the day's plan item.
+
+**Session 2026-10-11 (Sat) close-out.** Verified no other proctored items; pulled Practice Set 1 via Canvas API download; built + committed the full midterm prep kit (4 parallel builds, look-across cardinality correction propagated); Respondus steps captured in `midterm-prep/00-README.md`. **Still open from earlier today:** Alex's Quiz 2 tonight (due Mon Oct 12 12:59 KST), Alex uploads Lab 5 (same deadline), Coursera 6700 M5 AYL x4 + 6600 M5 AYL; 6600 Week 6 Canvas downloads (Lab 6 ipynb + athlete_events.csv, Superstore.csv + instructions PDF) NOT yet pulled, waiting on Alex's go; HW #2 still blocked on textbook Ch 6 (no free legit copy; rent/library/TA options in `midterm-prep/10-external-resources.md`). Textbook's free quiz engine (pdbmbook.com/quiz, book's own MC by chapter) + author videos are the no-cost study route.
 - Lesson 2026-10-11: this was flagged once on Sep 12 and then dropped off the radar until the professor's practice-set email. Keep this block at the top; never let an exam become a footnote.
 
 ## Fall 2026 — Week 1 (due Sun Sep 13 ET / Mon Sep 14 12:59 pm KST) — set up 2026-09-12
