@@ -197,6 +197,11 @@ Built from the HW1 and Discussion 4 feedback (97 and 97, every lost point was on
 
 Bonus: on written homework, add a plain Reference list (Lemahieu et al., 2018) once at the end. Not an AI line, just the reference.
 
+
+## Quiz-key traps (from graded Canvas quizzes)
+- **Quiz #2 Q3 (2026-10-13):** the correct answer was "In an aggregation, the aggregate can have its own attribute types and relationship types," which matches the book. Multiple superclasses ARE allowed (specialization lattice / shared subclass), and domains are NOT drawn in an ER diagram. The point was lost to a broken answer option: "Domains ... displayed in an" and "ER model" rendered as two separate bubbles, so the aggregation option was the 4th bubble, not the 3rd. On the exam, pick by the full text of the option, never by letter.
+- **Quiz #2 Q5 pattern:** read the diagram, not the wording. An underlined attribute is the key. Check which subclass the relationship actually attaches to (only COMMERCIAL FLIGHT had customers, not PRIVATE FLIGHT).
+
 ---
 
 ## Reference
