@@ -64,6 +64,10 @@ These two flags are load-bearing — Swetha's Rationale rubric literally rewards
 - **`# Task N:` / `# Task Na:`** — prefix comments in notebooks that have numbered tasks (projects especially).
 - **`# Added a print so I can ...`** — narrate small helper additions plainly: _"Added a print so I can actually see where the 4 centers landed instead of only eyeballing the plot."_
 
+## 4b. Answer / interpretation cells are paragraphs, not bold-label bullets
+
+When a notebook answers questions (EDA Q&A, project "what does this show" cells), write prose paragraphs, one per question group, with the comma-chained sentences and "so" logic above. **Never** the `- **Label:** answer` bullet layout, that's an AI formatting tell and none of his graded write-ups (6400 M8-M11 labs, Projects 2-3) use it. A short bold group heading (e.g. `**1. Data Overview**`) so the grader can find each answer is fine. Numbered lists only for genuinely separate items (M11's three "islands"). Set 2026-10-18 when Alex asked whether the 6600 EDA "speaks like all my other submissions."
+
 ## 5. The "Additional Example" arc (how the last 10 points are won)
 
 Every extra example follows the same three-beat shape. Match it.
