@@ -1,0 +1,136 @@
+# Episode 6: From Diagram to Tables
+# Modules 6 and 7: the relational model, keys, integrity constraints, and mapping ER and EER to relations. No SQL.
+
+SAM: Maya, before we start, I want to talk about the worst kind of bug. The quiet kind.
+MAYA: Oh, I love the quiet kind. Go.
+SAM: Picture an analyst with a big Power Query pipeline. Records from a bunch of source systems, merged together, feeding a dashboard the bosses read every morning. One day somebody upstream changes an I D column from a number to text. Leading zeros show up. Zero one one nine instead of one nineteen.
+MAYA: And the merge stops matching.
+SAM: No error. Nothing turns red. The inner merge just quietly drops every row that didn't find a partner. Dashboard shows fewer records, and nobody notices for a week.
+MAYA: [sighs] That's the whole episode. A merge is a join on a key. When the key on one side doesn't line up with a real key on the other, a database refuses the row. Power Query shrugs. What that analyst was enforcing by hand, by eyeballing row counts, has a name. Referential integrity. Today we learn where it comes from, and how to turn a diagram into tables that enforce it for you.
+SAM: What's the exam piece?
+MAYA: Two things. Know the relational vocabulary and the kinds of keys cold, because definitions are free points. And be able to take an ER or EER diagram and map it to tables, step by step, saying where every foreign key goes and why.
+SAM: Start me at zero. What is the relational model?
+MAYA: The professor's line: a database is a collection of relations. A relation is a set of tuples, each representing a similar real world entity. A tuple is an ordered list of attribute values. Intuition version: a relation is a table, a tuple is a row, and the column headers are attribute types.
+SAM: So the ER diagram was the whiteboard, and this is the actual spreadsheet.
+MAYA: Exactly. ER was conceptual and implementation agnostic. The relational model is the logical model you actually build from. And the professor gave a four part translation. Entity type becomes relation. Entity becomes tuple. Attribute type becomes column name. And one attribute value becomes a cell.
+SAM: Say that once more, slower.
+MAYA: Kind of thing on the left, one actual thing on the right. Entity type, relation. One entity, one tuple, one row. Attribute type, column name. One value, one cell.
+SAM: And you write a relation down how?
+MAYA: Relation name, then the attribute types in brackets. Student, then student number, name, home phone, address. That line is the relational schema, the shape. The rows sitting in it right now are the instance, which the book also calls the relation state. Schema is the blank form. Instance is the stack of filled in forms, and it changes with every insert.
+SAM: Two more words. Degree and cardinality. I know those from the ER episodes.
+MAYA: [laughs] And this is trap number one. In the relational model, the degree of a relation is its number of columns. The cardinality of a relation is its number of rows. Count the attribute types, that's degree. Count the tuples, that's cardinality.
+SAM: Hold on. In ER, degree was how many entity types are in a relationship. Binary, ternary.
+MAYA: Right. And cardinality in ER was the min and max on a relationship line, read look-across. Same words, different meanings. If the exam hands you a table and asks its cardinality, it wants a row count. Not one to many.
+SAM: That's evil.
+MAYA: It's vocabulary reuse. Also, because a relation is a set, two identical rows are not allowed and row order means nothing. A table with two identical rows isn't a relation.
+SAM: What's a domain?
+MAYA: The range of admissible values for an attribute type. The professor's example: supplier number is an integer from one to nine thousand nine hundred ninety nine. So the letters A B C are out, zero point five is out. The domain constraint says every value must be atomic, single, and from that domain. His wrong example was one course row whose name cell held two course names. Hang onto that. It explains where foreign keys go in about ten minutes.
+SAM: Keys. I've used that word my whole life and I'm about to find out I've been using it wrong.
+MAYA: A little. First, the superkey. A superkey is any set of attribute types where no two tuples can share the same combination of values. It guarantees uniqueness, and it's allowed to carry baggage.
+SAM: Baggage meaning what?
+MAYA: Take Student. Student number alone is a superkey. Student number plus name is also a superkey, because tacking a name onto something unique stays unique. And the set of all columns is always a superkey, since duplicate rows aren't allowed. But name plus home phone plus address? Not a superkey. A father and son with the same name can share a home phone and an address, all three values identical.
+SAM: So what's a key?
+MAYA: A key is a minimal superkey. No redundant attribute types, so remove any one attribute and it stops being unique. Student number is a key. Student number plus name is a superkey but not a key, because name is dead weight. Two words to tattoo: uniqueness and minimality. And the key constraint says every relation has at least one key.
+SAM: Now candidate, primary, alternate.
+MAYA: Some relations have more than one key. Student number works, so does social security number. All of them are candidate keys. You pick one based on how the business uses it, and that's the primary key. The leftovers are what the professor's slides call alternative keys. Plenty of books say alternate key. Same thing, but use his word.
+SAM: And the primary key has a special rule.
+MAYA: The entity integrity constraint. The attribute types in the primary key can never be NULL. Not any part of it. If the primary key is two columns, neither can be blank. The primary key is how other tables point at a row, and you can't point at a blank.
+SAM: Is NULL zero?
+MAYA: No. NULL means missing, unknown, or not applicable. Not zero, not an empty string. A ticket with no vendor yet has a NULL vendor, not vendor number zero.
+SAM: Okay. Foreign key.
+MAYA: An attribute, or set of attributes, in one relation that refers to the primary key of another. It's how relations connect, the way relationship types connected entity types. Professor's example: department I D is the primary key of Department and also sits in Employee as a foreign key. Think of a coat check. Your ticket is a foreign key. It's only valid if there's a hook with that number.
+SAM: And it's the column I pick in the merge dialog.
+MAYA: Literally. Now the rule that analyst was enforcing by hand. Referential integrity has two parts. One, the foreign key has the same domain, the same data type, as the primary key it references. Two, every foreign key value must match an existing primary key value, or be NULL.
+SAM: Wait. Part one is the leading zero bug.
+MAYA: [excited] Yes! Text on one side, number on the other, nothing matches. Part two is the dropped rows. If an employee says department one oh six and there is no department one oh six, a database rejects that row at the door. Power Query lets it in, then silently loses it in the merge.
+SAM: And when the lookup side has duplicates, my rows double.
+MAYA: Because what you merged on wasn't a key on that side. No uniqueness. So the professor's slide lists four constraints. Domain, key, entity integrity, referential integrity.
+SAM: Hold on. You said a foreign key can be NULL. So an employee can have no department?
+MAYA: That's his exact example, an employee not assigned yet. Referential integrity allows NULL. If the business says every employee must have one, that's a separate NOT NULL rule on top.
+SAM: What if I delete a department that still has employees pointing at it?
+MAYA: Four options. To be clear, these aren't in the professor's slides yet, they're from the prep notes, so know the names and logic. Restrict refuses the delete while anything still points at it. Cascade deletes the children along with the parent. Set NULL blanks out the children's foreign keys, which only works if that column allows NULL. Set default points them at a default parent. The same four apply when a referenced key value gets updated.
+SAM: HomeRelay version.
+MAYA: Delete a ticket, its numbered messages should cascade, they mean nothing alone. Delete a landlord with properties and ticket history, you want restrict. You never want a cascade wiping a building's repair history because someone cleaned up an account.
+SAM: Okay, main event. Diagram to tables.
+MAYA: It's a recipe. Step one, every regular entity type becomes a relation. Simple attributes become columns. Composite attributes get flattened, so address becomes street, city, postcode. Derived attributes like age aren't stored. Pick the primary key. HomeRelay: person with person I D, name, email. Property with property I D, street, city, postcode. Lease, ticket, vendor, technician, invoice, each with its own I D.
+SAM: Step two, weak entities.
+MAYA: A weak entity gets its own relation, plus the owner's primary key as a foreign key. Its primary key is the owner's key plus the partial key, together. Unit is weak under property, because unit two B exists in a hundred buildings. So unit's primary key is property I D plus unit number. Message under ticket: ticket I D plus sequence number.
+SAM: Step three, relationships. This is where I lose track of which table gets the foreign key.
+MAYA: Use the professor's slide. Supplier, a relationship called on order, purchase order. Next to supplier, one dot dot one. Next to purchase order, zero to N. Look-across: the number next to an entity says how many of that entity one instance on the other side has. So each purchase order has exactly one supplier. Each supplier has zero to N purchase orders.
+SAM: One to many. Supplier's the one, purchase order's the many.
+MAYA: And the foreign key goes on the many side. Purchase order gets supplier number. Why? Try it backwards. Put the order number inside supplier. Supplier thirty seven has five orders. What goes in the cell?
+SAM: Five order numbers. Oh. A list in a cell.
+MAYA: Which breaks the domain constraint. Each order has exactly one supplier, so the order's row has room for exactly one supplier number.
+SAM: And the one dot dot one does something else.
+MAYA: It makes the foreign key NOT NULL. Minimum one, never blank. If it said zero dot dot one, an order might have no supplier yet, and the column could be NULL. Minimum of one becomes NOT NULL. That's how total participation survives into the tables.
+SAM: One to one?
+MAYA: No new table. Put the foreign key on the side that must have a partner, so the column can be NOT NULL. If both sides are mandatory, either works, or you might merge the two tables.
+SAM: Many to many?
+MAYA: Always its own table. Professor's slide: supplier supplies product, zero to M on one side, zero to N on the other. Neither side can hold one foreign key, both would need lists. So you build a supplies table with supplier number and product number, both foreign keys, together forming the primary key. Purchase price and delivery period live in that table, because they describe the pair.
+SAM: That's the bridge table I build in Power Query so the data model doesn't throw a many to many fit.
+MAYA: Same move. HomeRelay has two. Tenant signs lease, because roommates share a lease, gives a lease tenant table. Landlord works with vendor gives a landlord vendor table, with preferred and since inside it.
+SAM: But the real app keeps vendors per landlord.
+MAYA: On purpose. Landlord scoped dispatch, consent lives on the relationship. Deliberate product call. In the course model you draw many to many, and the per landlord facts sit in the bridge table. Same instinct: the relationship owns its facts.
+SAM: Next.
+MAYA: Multivalued attributes get their own table. Person has phone numbers, plural, so a person phone table with person I D and phone, both together as the primary key. Three numbers, three rows. Never phone one, phone two, phone three columns.
+SAM: Ternary.
+MAYA: New table, one foreign key per participating entity type, plus the relationship's attributes. HomeRelay's assigned links ticket, vendor, technician, with assigned on. So an assignment table with all three IDs plus assigned on. By default all three foreign keys together are the primary key. If one side has one dot dot one next to it, meaning each pair of the other two has exactly one of it, that column can come out of the key.
+SAM: Recursive?
+MAYA: The foreign key points back at its own table. HomeRelay's reopens: zero dot dot one next to the original role, look-across, so each follow-up has at most one original. One to many, so ticket gets an original ticket I D column referencing ticket, nullable since most tickets aren't follow-ups. A recursive many to many gets its own table with two foreign keys into the same table, named by role.
+SAM: Let me say the ticket row. Ticket I D, status, opened at, tenant I D, property I D plus unit number, original ticket I D.
+MAYA: Good. Property I D plus unit number is a composite foreign key, because unit's primary key is two columns. Tenant and unit are NOT NULL, exactly one each. Original ticket is nullable.
+SAM: Now EER. Specialization.
+MAYA: Three families. Option one: a table for the superclass and one per subclass. Person with the shared stuff, landlord with person I D plus tax I D, tenant with person I D plus emergency contact. The subclass primary key is the superclass key, also a foreign key. Works for any mix of disjoint, overlapping, total, partial. Cost: joins to see a whole landlord.
+SAM: Option two.
+MAYA: Subclass tables only, no person table, so landlord and tenant each repeat name and email. Only valid if the specialization is total, because a person in no subclass has nowhere to live. And overlapping stores anyone who's both twice.
+SAM: Option three.
+MAYA: One big table, every subclass column jammed in, plus a type attribute. Fine for disjoint with few subclass attributes. Lots of NULLs, since tenants have a blank tax I D. For overlapping, the variant is one yes or no flag per subclass.
+SAM: HomeRelay's person is overlapping and partial.
+MAYA: Partial kills option two. Overlapping kills a single type column. And landlord owns properties while tenant signs leases, relationships hanging off one subclass only. So option one. Property gets the landlord's person I D, NOT NULL, because the one dot dot one next to landlord says each property has exactly one landlord.
+SAM: And categories, the union thing?
+MAYA: A category like payer, which is either a person or a company. Different keys, so the category gets its own table with a new surrogate key, payer I D, and each superclass table carries payer I D as a foreign key, nullable since most people aren't payers.
+SAM: Whole HomeRelay schema, fast.
+MAYA: Person, person phone, landlord, tenant. Property, with landlord I D. Unit, keyed by property plus unit number. Lease, with the unit's two columns. Lease tenant. Ticket. Message, keyed by ticket plus sequence number. Vendor, landlord vendor, technician with vendor I D, assignment, and invoice with vendor I D and ticket I D. Fifteen tables.
+SAM: [chuckles] Fifteen. What did we lose?
+MAYA: The question the professor loves. Keys and NOT NULL can enforce exactly one. They can't enforce at least one in the other direction. The one dot dot N next to property says each landlord has at least one property. Nothing stops a landlord row with zero. Same for each lease has at least one signer. In option one, nothing stops a person landing in both subclass tables under a disjoint rule, or forces them into one under a total rule. And rules EER already couldn't hold, like a ticket must concern the tenant's own leased unit, still aren't held. Name your losses in every mapping answer.
+SAM: Exam traps. Let me be wrong a bunch.
+MAYA: Please.
+SAM: The cardinality of the ticket table is one to many.
+MAYA: No. Cardinality of a relation is its number of rows. Degree is its number of columns. One to many is ER relationship language.
+SAM: Student number plus name is a candidate key, because it's unique.
+MAYA: Unique, so it's a superkey. Not minimal, because student number alone works. Candidate keys are minimal.
+SAM: Referential integrity means a foreign key can never be NULL.
+MAYA: Wrong. It must match an existing primary key value or be NULL. NOT NULL is an extra rule you add when the minimum is one.
+SAM: In a one to many, the one side holds the foreign key, because it's the parent.
+MAYA: Backwards. The many side holds it, because each of its rows points to exactly one parent. The other way puts a list in a cell.
+SAM: Many to many, I'll put the foreign key on whichever side has fewer rows.
+MAYA: No. Many to many always gets its own table, both foreign keys forming the primary key, relationship attributes inside.
+SAM: Weak entity, the partial key is the primary key.
+MAYA: Owner's primary key plus the partial key, together. Unit number alone repeats across buildings.
+SAM: Cheat sheet. What goes on the two pages?
+MAYA: Five lines. One: degree is columns, cardinality is rows, no duplicate rows. Two: superkey is unique, key is unique and minimal, candidate keys are all the keys, primary is the chosen one, the rest are alternative keys. Three: four constraints, domain, key, entity integrity meaning primary key never NULL, referential integrity meaning foreign key matches or is NULL. Four: foreign key on the many side, minimum one means NOT NULL, and many to many, multivalued, and ternary each get their own table. Five: specialization options, and subclass only tables need total. Then always list what the mapping lost.
+SAM: Rapid fire. Hit me.
+MAYA: Question one. A relation has six columns and two hundred rows. What are its degree and cardinality?
+[PAUSE]
+SAM: Degree six, cardinality two hundred.
+MAYA: Correct. Degree counts attribute types, cardinality counts tuples.
+MAYA: Question two. Student has student number, name, home phone, address. Is student number plus home phone a key? Explain.
+[PAUSE]
+SAM: It's unique, so yes.
+MAYA: No. It's a superkey but not a key. Drop home phone and student number alone is still unique, so it isn't minimal.
+MAYA: Question three. Each purchase order has exactly one supplier, and each supplier has zero to N purchase orders. Which table gets the foreign key, and can it be NULL?
+[PAUSE]
+SAM: Supplier gets the purchase order number, and it can be NULL.
+MAYA: Both backwards. Purchase order gets supplier number, NOT NULL. Many side holds it, and exactly one means minimum one.
+MAYA: Question four. Landlord works with vendor is many to many with an attribute called preferred. What table do you create, what's its primary key, and where does preferred go?
+[PAUSE]
+SAM: A landlord vendor table. Primary key is landlord I D plus vendor I D. Preferred lives in that table.
+MAYA: Correct. Preferred describes the pair, so it lives where the pair lives.
+MAYA: Question five. Person specializes into landlord and tenant, overlapping and partial. Which mapping option is invalid, and why?
+[PAUSE]
+SAM: Subclass tables only. Partial means some people are in no subclass, so they'd have nowhere to go.
+MAYA: Right, and overlapping would store anyone who's both twice.
+SAM: So: a relation is a table with rules, keys hold it together, and a diagram maps over by a recipe where the foreign key lands on the many side.
+MAYA: And next time a merge comes back with a weird row count, you're watching referential integrity fail. Now you know its name, and how a database would have stopped it.
+SAM: That's episode six of eight. See you on the next drive.
+MAYA: Drive safe.

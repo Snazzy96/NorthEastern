@@ -1,0 +1,82 @@
+--- page 1 ---
+DADS 6700 - IntroductionDr. Chinthaka DineshDepartment of Mechanical & Industrial Engineering, College of Engineering, Northeastern University
+1
+
+--- page 2 ---
+Who am I..qName: Dr. Chinthaka DineshqCurrent: Assistant Professor in COE-NEU (Vancouver);                      Adjunct Professor in School of Engineering Science, SFU                      AI Advisor in CIVA, Portland, USA                    Co-founder and CSA in SeyyaTech, Vancouver, Canadaq Previous research positions at IDMI-NUS, NII-Tokyo, GSIP Laboratory-York University, Multimedia Laboratory-SFUqEducation : PhD in Engineering Science (3D Image Processing), SFU, Canada                           BSc in Electrical & Electronic Engineering, UOP , Sri Lanka        q10+ Years of research experience in signal processing, image processing, and machine learning for various applications. qMy current passion is developing more interpretable and trustworthy ML models by integrating deep learning techniques with signal processing methods, including Graph Signal Processing, Graph Neural Networks, model-based deep learning, and interpretable LLMs.
+2
+
+
+--- page 3 ---
+Who am I..
+Google Scholar Linkedin3
+
+
+--- page 4 ---
+Today in Faculty Connect
+4
+Course Logistics 
+- Course Requirements and Expectations- project Introduction  
+
+
+--- page 5 ---
+Course LogisticsCanvas: Go to place for “all” information related to your courseFaculty Connect: W 5:00 pm-6:00 pm EST via Zoom.Faculty OH: W 6:00 pm – 7:00 pm ESTConnect via Q&A Discussion and Classroom Connect Topics in Canvas Discussions5
+
+--- page 6 ---
+Course Tips
+Work hard & Smart
+Do the assigned readings
+Do other readings
+Be patient and have reasonable expectations
+Seek help sooner rather than later
+Success in this course comes consistent effort and engagement J 6
+
+--- page 7 ---
+Working with AI Responsibly
+7
+
+--- page 8 ---
+Working with AI Responsibly
+8
+Remember: You are investing time and money in your education. The skills you build by doing the work yourself are what will serve you in your career
+q AI tools like ChatGPT, Claude can be helpful learning assistants, but they cannot replace your learning processq What's Allowed: Using AI to:ü Clarify concepts you are studyingü Debug errors in your codeü Debugging code and understanding error messagesü Exploring alternative approaches to problemsü Generating synthetic data for testingü Improving writing clarity (after you have written a draft)ü Brainstorming, idea generation starter code to build uponq What’s NOT Allowed:üSubmitting AI-generated work as your own without significant modificationü Using AI to complete assignments without understanding       the problem, concepts, and solutionü Having AI write your project report or exam answersü Bypassing learning objectives by delegating your thinking to AI
+Please follow the Northeastern guidernce to learning with AI 
+
+--- page 9 ---
+Your Mind First, the LLM Second, You Decide
+9
+
+--- page 10 ---
+Course Evaluation
+q Quizzes                           15% q Homeworks                   15%q Midterm Exam              15%q Final Exam                     18%q Discussions                    5%q Project                            20%q Project Milestone         12%
+10
+
+--- page 11 ---
+Course Evaluation
+q All quizzes and exams are closed book, closed notes, and using responded lockdown browser. q There will be 5 quizzes. The due dates for all quizes have already been posted on Canvas.q There will be 5 homeworks.q Midterm Exam: See the canvas for due dateq Final Exam: See the canvas for due dateq The project details will be discussed shortly.
+11
+
+--- page 12 ---
+12
+Textbookq Textbook: Wilfried Lemahieu, Seppe vanden Broucke, and Bart Baesens, Principle of Database Management: The Practical Guide to Storing, Managing and Analyzing Big and Small Data, Cambridge University Press (August 30, 2018), ISBN: 978-1-107-18612-5.
+   Additional Resources from the Textbook
+
+
+--- page 13 ---
+13
+Course TopicsArchitecture and Categorization
+Relational Model
+Normalization of Relational Model 
+Fundamental Concepts of Database
+Conceptual Data Modeling Organization of Data Management
+Mapping EER Model to Relational ModelStructured Query Language (SQL)NoSQL Databases (MongoDB and Nei4J)
+
+--- page 14 ---
+Software ToolsDatabase Design & Modelingq Draw.io – For creating ER/EER diagrams (https://www.drawio.com)
+Database Managementq MySQL Workbench – SQL development and database administration (https://www.mysql.com/products/workbench/)
+Programming & Analysisq Python – with Pandas, SQLAlchemy libraries
+Practice & Learningq Database Playground provided by our course textbook (http://pdbmbook.com/) 14
+
+--- page 15 ---
+Thank you J
+                                                    Q & A15

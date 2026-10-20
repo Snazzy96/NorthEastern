@@ -50,7 +50,7 @@ Format per question: **Answer**, then **Why** (the justification the marker want
 **Common wrong answer.** Putting hours on SHIFT (then every worker on the shift must have identical hours) or on STAFF (then a person has one hours value for life).
 
 ### B3 Shift slots
-**Answer.** SHIFT is a weak entity type (double rectangle) with partial key (date, slot) (dashed underline), owned by STORE through the identifying relationship SCHEDULES (double diamond). Cardinalities: STORE 1..1 next to STORE (each shift belongs to exactly one store), SHIFT 0..N next to SHIFT (a store has any number of shifts).
+**Answer.** SHIFT is a weak entity type (double rectangle) with partial key (date, slot) (solid underline, with the borrowed store key dashed), owned by STORE through the identifying relationship SCHEDULES (double diamond). Cardinalities: STORE 1..1 next to STORE (each shift belongs to exactly one store), SHIFT 0..N next to SHIFT (a store has any number of shifts).
 **Why.** "Slot 1 on 12 October" exists in every store, so date and slot cannot identify a shift on their own. The full key is store code plus date plus slot, which is exactly what a weak entity expresses.
 **Common wrong answer.** Giving SHIFT its own shift number and calling it strong. Allowed, but then you must say why you invented a key the scenario does not have, and you lose the "numbered within each store" semantics.
 

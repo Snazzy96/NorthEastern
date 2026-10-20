@@ -1,0 +1,131 @@
+--- page 1 ---
+2026-10-19, 4:17 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu · Empwr.ai
+Page 1 of 5https://app.empwr.ai/o/10854/meeting/202144?utm_medium=meeting_chat&utm_source=teams_chat&utm_content=meeting_url
+Empwr.ai meeting outcome: https://app.empwr.ai/o/10854/meeting/202144
+DADS6700 Classroom Connect Fall 2026
+October 14, 20262:00pm - 3:00pm
+Suggested Project
+Relational Model and Normalization Faculty Connect Series
+Add
+Topics
+Next StepsProcess ClarityStudent ExperienceCourse PlanningLearning Risk
+Course SupportCourse ContentMeeting LogisticsCourse Assessment
+Learning StrategyCourse ResourcesInformation ModelingDatabase Design
+Schema DesignDocument SharingData QualityHands-On PracticeKey Concepts
+Summary
+ConciseDetailedTranscript
+Course PlanningMeeting Logistics
+Chinthaka Pathum Dinesh Herath Gedara opened the Faculty Connect session, noting he is on Pacific 
+time while Meghna Banerjee is on Eastern time. He explained that after covering the conceptual model 
+(business requirements and constraints converted into a high-level, implementation-agnostic ER 
+diagram), the next two to three sessions will focus on the relational model, a logical, implementation-
+friendly model used to build the actual database. He also plans to include examples relevant to the 
+upcoming midterm exam.
+Course SupportLearning Strategy
+Chinthaka stressed that the one-hour weekly session cannot cover all concepts, so he will pick and 
+choose important ones and add extra examples useful for the midterm and final exams. Students are 
+strongly encouraged to watch the course videos and go through the learning material for each week, 
+
+--- page 2 ---
+2026-10-19, 4:17 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu · Empwr.ai
+Page 2 of 5https://app.empwr.ai/o/10854/meeting/202144?utm_medium=meeting_chat&utm_source=teams_chat&utm_content=meeting_url
+and to join his office hours or other office hours if any material is unclear.
+Information ModelingKey Concepts
+He introduced the basics of the relational model: a database is a collection of relations, and each 
+relation corresponds to an entity type (e.g., student, supplier, employee) and is defined as a set of 
+tuples. A tuple is an ordered list of attribute values describing one entity. Using a Supplier table 
+(supplier number, name, address, city, status) as an example, he showed that a relation can be 
+visualized as a table, each row is a tuple, each column name is an attribute type, and each cell is an 
+attribute value. He then mapped ER terms to relational terms: entity type to relation, entity to tuple, 
+attribute type to column name, and attribute to cell value.
+Process ClaritySchema Design
+Chinthaka recommended using meaningful names for relations and attribute types, drawing an analogy 
+to naming variables meaningfully in Python rather than using X1 or X2. Relations are written as the 
+relation name followed by the attribute types in brackets.
+Data QualityKey Concepts
+He explained domains as the range of admissible values for an attribute type, with examples such as 
+supplier numbers restricted to integers from 1 to 9999 (so ABC, 0.5, and 100001 are invalid) and a 
+day/month/year date domain (so 15 as a month is invalid). The domain constraint states that every 
+attribute value must be atomic, single, and within the attribute's domain; multi-valued entries, such as 
+two course numbers in one cell, or out-of-range values, such as 100 study points for a course, violate 
+it.
+Database DesignKey Concepts
+He covered keys in depth. Because a relation is a set, no two tuples are identical, so tuples can be 
+uniquely identified. A super key is a subset of attribute types such that no two tuples share the same 
+combination of values for it. Using a Student relation (student number, name, home phone, address), 
+name, home phone, and address alone are not super keys because duplicates are possible, while 
+student number is. Combinations like student number plus name are also super keys, and the set of all 
+attributes is always a default super key. With Rita and Meghna Banerjee participating, he walked 
+through why student number plus name remains unique even when two students share a name. A key 
+is a super key with no redundant attribute types, so student number is the key while student number 
+plus name plus home phone is a super key but not a key. The key constraint requires every relation to 
+have at least one key.
+
+--- page 3 ---
+2026-10-19, 4:17 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu · Empwr.ai
+Page 3 of 5https://app.empwr.ai/o/10854/meeting/202144?utm_medium=meeting_chat&utm_source=teams_chat&utm_content=meeting_url
+Database DesignSchema Design
+Chinthaka explained candidate keys (all keys of a relation, e.g., student number and social security 
+number), the primary key (the one candidate chosen based on business use, e.g., student number at a 
+university), and alternative keys (the remaining candidates). The primary key must satisfy the entity 
+integrity constraint, meaning it cannot be null, since it is used to uniquely identify tuples and to link 
+relations.
+Information ModelingDatabase Design
+He introduced foreign keys using Department and Employee tables: department ID is the primary key in 
+Department and appears in Employee as a foreign key that refers to it, establishing the relationship 
+between the two relations. The referential integrity constraint requires the foreign key to have the same 
+data type/domain as the primary key it references, and each non-null foreign key value must match an 
+existing primary key value (e.g., department 106 would be invalid if it does not exist). Null foreign key 
+values are allowed, such as an employee not yet assigned to a department.
+Next StepsCourse Assessment
+Chinthaka said he will share the PPT, continue the relational model discussion in the next Faculty 
+Connect along with normalization (very important for the midterm), share solutions to the previously 
+posted ER-diagram practice questions later this week or early next week, and release additional 
+relational-model practice questions in coming weeks. Students should attempt the ER practice 
+questions on their own first. He closed by inviting students to join his office hours immediately after.
+Decisions2
+Action Items4
+Normalization will be covered in the next Faculty Connect session because it is important for the midterm 
+exam.
+Over the next two to three Faculty Connect sessions, the instructor will cover key relational model 
+concepts and midterm-relevant examples, focusing on the most important material rather than full 
+coverage; students should use the course videos and learning materials to cover the rest.
+
+--- page 4 ---
+2026-10-19, 4:17 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu · Empwr.ai
+Page 4 of 5https://app.empwr.ai/o/10854/meeting/202144?utm_medium=meeting_chat&utm_source=teams_chat&utm_content=meeting_url
+Risks1
+Issues1
+Open Questions1
+People
+Attendees
+Share the relational model PPT with students.
+CP
+Share solutions to the ER diagram midterm practice questions later this week or early next week.
+CP
+Share additional practice questions related to relational models over the coming weeks.
+CP
+Cover normalization in the next Faculty Connect session.
+CP
+Faculty Connect covers only selected relational model concepts, so students who rely on it alone and skip 
+the course videos and learning materials may miss important topics needed for the midterm and final 
+exams.
+Attendance in this session was minimal, with only Meghna Banerjee and Rita participating directly, 
+and Chinthaka had to ask at the start of the screen share whether participants could see his 
+screen.
+The transcript appears to cover these relational-model concepts, but it does not include any unresolved 
+question from the meeting itself.
+
+--- page 5 ---
+2026-10-19, 4:17 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu · Empwr.ai
+Page 5 of 5https://app.empwr.ai/o/10854/meeting/202144?utm_medium=meeting_chat&utm_source=teams_chat&utm_content=meeting_url
+TBTanla Bilir
+t.bilir@northeastern.eduOwner Viewed
+SPSakshi Pawar
+pawar.saks@northeastern.edu
+CPChinthaka Pathum Dinesh Herath …
+c.herathgedara@northeastern.edu Viewed
+AVAditi Vivek Kulkarni
+kulkarni.aditiv@northeastern.edu
+ADAJ Dalal
+a.dalal@northeastern.edu

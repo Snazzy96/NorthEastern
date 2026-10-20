@@ -189,7 +189,7 @@ Built 2026-10-11. 130 cards plus 24 multiple-choice items at the end. Cover the 
 **A:** Double rectangle and double diamond.
 
 **Q:** How is a partial key drawn?
-**A:** Dashed underline.
+**A:** Solid underline. The DASHED underline goes on the owner's key copied onto the weak entity ("borrowed from"). Professor's Wk4 slide 3: LineNo solid, OrderID dashed. Corrected 2026-10-21.
 
 **Q:** Entity type vs entity.
 **A:** The concept (CUSTOMER) vs one instance (customer 42).
@@ -219,7 +219,7 @@ Built 2026-10-11. 130 cards plus 24 multiple-choice items at the end. Cover the 
 **A:** Mandatory participation. The entity must take part in at least one.
 
 **Q:** In Lemahieu notation, where is the min..max written and what does it count?
-**A:** Next to the entity, counting how many relationship instances that one entity takes part in.
+**A:** LOOK-ACROSS. The min..max next to entity X counts how many X one instance of the OTHER entity relates to. Slide 21: Room 0..N, BELONGS TO, 1..1 Hotel = each room belongs to exactly one hotel; each hotel has zero to N rooms. (Corrected 2026-10-21; this card used to say the opposite.)
 
 **Q:** Classify binary relationships by their max cardinalities.
 **A:** 1:1, 1:N, M:N.

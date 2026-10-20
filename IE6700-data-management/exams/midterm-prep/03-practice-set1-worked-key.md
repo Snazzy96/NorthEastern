@@ -126,7 +126,7 @@ The lecture notation only allows minimums of 0 or 1 and maximums of 1 or N. No 2
 
 ### B4 Shooting days (diagram `set1_b4_shooting_days.png`)
 
-**Answer.** SHOOTING DAY as a **weak entity type** (double box) with partial key `day number` (dashed underline), owned by PRODUCTION through the **identifying relationship** PLANS (double diamond). `1..1` next to PRODUCTION: a shooting day belongs to exactly one production. `1..N` next to SHOOTING DAY: a production has at least one shooting day (0..N if you do not want to enforce B8 rule 1; say which).
+**Answer.** SHOOTING DAY as a **weak entity type** (double box) with partial key `day number` (solid underline, with the borrowed production key dashed), owned by PRODUCTION through the **identifying relationship** PLANS (double diamond). `1..1` next to PRODUCTION: a shooting day belongs to exactly one production. `1..N` next to SHOOTING DAY: a production has at least one shooting day (0..N if you do not want to enforce B8 rule 1; say which).
 
 **Justification.** "Day 1, Day 2, and so on" exists in every production, so `day number` cannot identify a day on its own. The full key is production number + day number, borrowed through PLANS, which is the textbook definition of a weak entity (slide 21, ROOM inside HOTEL). Add a `date` attribute if you want the calendar date; it is not the key because two productions can shoot on the same date.
 

@@ -1,0 +1,210 @@
+--- page 1 ---
+2026-09-17, 11 :03 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu
+Page 1 of 7https://app.empwr.ai/o/10854/meeting/196911 ?utm_medium=meeting _chat&utm _source=teams _chat&utm _content=meeting _url
+Empwr.ai generated conversation outcome: https://app.empwr.ai/o/10854/meeting/196911
+DADS6700 Classroom Connect Fall 2026
+September 16, 2026 2:00pm - 3:00pm
+Topics
+Schedule Risk Student Experience Compliance Risk Assessment Strategy
+Information Access Technical Risk Tool Selection Program Requirements
+Program Planning Course Planning Learning Risk Course Support Course Content
+Course Management Course Requirements Course Project Learning Strategy
+Responsible AI Course Resources Engagement Risk Time Management
+Course Policies
+Summary
+ Concise Detailed Transcript
+Program Planning Course Management
+Chinthaka Dinesh opened the first DADS 6700 Faculty Connect by introducing his background as an 
+Assistant Professor in Northeastern's College of Engineering (Vancouver campus), his teaching 
+portfolio in machine learning, deep learning, large language models, and database courses, and his 
+research focus on interpretable and trustworthy machine learning models that combine deep learning 
+with classical signal processing and graph methods. He also mentioned adjunct and advisory roles at 
+Simon Fraser University and AI startups (including work on personalized policy recommendation 
+systems) and invited students to review his Google Scholar page and connect with him on LinkedIn for 
+research and professional updates.
+Student Experience Program Requirements
+Students Meghna Banerjee and Peng Chen briefly introduced themselves, sharing prior experience in 
+dashboard development, machine learning, and traditional database application development with DB2 
+
+--- page 2 ---
+2026-09-17, 11 :03 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu
+Page 2 of 7https://app.empwr.ai/o/10854/meeting/196911 ?utm_medium=meeting _chat&utm _source=teams _chat&utm _content=meeting _url
+and MySQL, and noting they are in their second and third semesters respectively, having already taken 
+DADS 6400 and DADS 6600. Chinthaka acknowledged their backgrounds and moved on when another 
+student (Jesus) did not respond, keeping the focus on aligning expectations for everyone in the 
+course.
+Information Access Course Management
+Chinthaka explained the dual-platform setup using Canvas and Coursera: Coursera hosts the 
+pre-recorded video lessons while Canvas contains assignments, instructions, syllabus information, 
+announcements, and discussion forums. He highlighted that he will hold a weekly Faculty Connect on 
+Wednesdays 5–6 pm EST and his office hours immediately afterward from 6–7 pm EST, with additional 
+TA office hours posted on Canvas, and stressed the importance of monitoring Canvas announcements 
+regularly because they carry critical course information.
+Information Access Course Support
+He demonstrated how to use the Canvas Q&A discussion board and a dedicated Classroom Connect 
+discussion area for questions related to Faculty Connect content or requests for topics to be covered 
+in those sessions. He emphasized that students can also contact the TA via a shared course email 
+address, promising responses typically within 24 hours and no later than 48 hours, and invited 
+students to raise any issues about slow responses during Faculty Connect or his office hours so he 
+can address them.
+Course Requirements Time Management
+Chinthaka set expectations for workload, recommending that students plan for about 20 hours of effort 
+per week on average for this four-credit course, while acknowledging that some may manage with 
+closer to 10 hours depending on background. He stressed that trying to complete the course by 
+spending only 3–4 hours per week is unrealistic given the volume of readings, videos, homework, 
+quizzes, exams, discussion posts, and a final project, and urged students to realistically assess and 
+plan their weekly time commitment, especially if they are working part-time or full-time.
+Course Content Learning Strategy
+He clarified that Faculty Connect is a one-hour weekly session that cannot cover all material from the 
+module, so students are expected to watch all pre-recorded videos and complete required readings on 
+Coursera each week. Faculty Connect will instead focus on one or two of the most important or 
+challenging concepts from that week, exploring them with additional explanations, examples, and 
+practice questions, while office hours (instructor and TA) are intended for deeper dives and 
+personalized clarification on any topic students find difficult.
+
+--- page 3 ---
+2026-09-17, 11 :03 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu
+Page 3 of 7https://app.empwr.ai/o/10854/meeting/196911 ?utm_medium=meeting _chat&utm _source=teams _chat&utm _content=meeting _url
+pe so a ed c a cat o  o  a y top c stude ts d d cu t.
+Learning Strategy Engagement Risk
+Chinthaka advised students to seek help as soon as they get stuck on concepts, homework, or the 
+project instead of postponing questions until late in the term, explaining that delays often make 
+recovery difficult. He encouraged students to first make a genuine effort to understand material on 
+their own, then use office hours, TA support, and discussion boards for additional guidance, framing 
+consistent effort and proactive engagement as key determinants of success in the course.
+Responsible AI Course Policies
+A major portion of the session focused on responsible use of AI tools such as Claude, ChatGPT, and 
+Gemini. Chinthaka stated that these tools can be powerful learning assistants but must not replace 
+students' own thinking or serve as primary generators of homework or project content; doing so 
+undermines development of critical thinking, creativity, analytical skills, and reasoning that employers 
+expect, and constitutes a serious academic integrity violation that can negatively affect grades.
+Learning Strategy Responsible AI
+He delineated acceptable and unacceptable AI uses: it is allowed to use AI to clarify concepts, debug 
+code, explore alternative solutions, generate synthetic data, or polish the language and clarity of 
+writing; however, students must not use AI to fully generate assignment or project content or reports. 
+He warned that relying on AI to "pass" the course without building real skills wastes students' time and 
+money in the long run, reiterating that course policies on AI are designed to support genuine learning 
+and employability.
+Learning Strategy Responsible AI
+To help students use generative AI wisely, Chinthaka proposed a simple workflow where the student’s 
+own thinking comes first: for any problem, students should initially attempt a solution using their own 
+knowledge and reasoning, then, if needed, consult an LLM for additional insight, treating its response 
+as another input to their thinking rather than a final answer. He emphasized that students must critically 
+evaluate LLM outputs, compare them with their own ideas, iteratively refine their solutions, and always 
+remain the final decision-maker in their learning process.
+Assessment Strategy Course Requirements
+Chinthaka gave an overview of the course evaluation structure, which includes five quizzes, five 
+homework assignments, a midterm exam, a final exam, weekly discussion posts, and a final project. All 
+quizzes and exams are closed-book and closed-note, administered with Respondus LockDown 
+B  th t t  i ti  t  th  i d  d  ill l  i   t  b  t d 
+
+--- page 4 ---
+2026-09-17, 11 :03 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu
+Page 4 of 7https://app.empwr.ai/o/10854/meeting/196911 ?utm_medium=meeting _chat&utm _source=teams _chat&utm _content=meeting _url
+Browser that prevents navigation to other windows, and exams will also require cameras to be turned 
+on, with further proctoring details to be shared as exam dates approach; he noted that these 
+assessments are designed to test conceptual understanding rather than rote memorization.
+Course Planning Course Project
+He noted that dates for quizzes and exams are already posted on the course sites so students can plan 
+ahead, and that more detailed information about the final project, including expectations and structure, 
+is available on Canvas. He plans to devote the next Faculty Connect to a brief but more detailed 
+overview of the project and to begin discussing conceptual data modeling with examples and practice 
+questions, and invited any students seeking earlier clarification on project details to join his office 
+hours immediately after the meeting.
+Tool Selection Course Resources
+Chinthaka discussed course resources, mentioning the primary textbook for DADS 6700 and an 
+associated online resource site, although the site appeared temporarily down when he checked. He 
+made clear that purchasing the textbook is not mandatory because the course provides required 
+readings, videos, slide decks from Faculty Connect, practice problems with solutions, and sample 
+exam questions with solutions; he also listed key software tools to be used during the term, including 
+MySQL Workbench for SQL, Python for database-backed application development, and NoSQL tools 
+such as MongoDB and Neo4j, promising more detailed installation and usage guidance when those 
+components are introduced.
+Course Planning Course Content
+He briefly recapped that Week 1 focuses on fundamental database concepts and Week 2 on DBMS 
+architectures and categorizations, describing them as relatively easier topics and expressing hope that 
+students had begun working through the videos and readings. He invited anyone with questions about 
+these early modules to attend office hours or raise specific topics for future Faculty Connect sessions 
+so he can tailor explanations and examples to common areas of difficulty.
+Decisions 4
+Purchasing the course textbook is optional because required readings, videos, and supplemental materials 
+will be provided through the course platforms.
+Students may use generative AI to clarify concepts, debug code, explore alternative solutions, generate 
+
+--- page 5 ---
+2026-09-17, 11 :03 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu
+Page 5 of 7https://app.empwr.ai/o/10854/meeting/196911 ?utm_medium=meeting _chat&utm _source=teams _chat&utm _content=meeting _url
+Action Items2
+Risks 3
+Issues 1
+Stude ts ay use ge e at e  to c a y co cepts, debug code, e p o e a te at e so ut o s, ge e ate 
+synthetic data, and improve writing clarity, but may not use it to fully generate assignment, project, or 
+report content.
+Quizzes and exams in DADS 6700 are closed-book and closed-note; they use Respondus LockDown 
+Browser, and cameras must be on for exams.
+Faculty Connect will be held weekly on Wednesdays from 5–6 pm EST, and the instructor’s office hours 
+will follow from 6–7 pm EST.
+Provide detailed instructions and any needed installation guidance for MySQL Workbench, Python 
+database connectivity, and NoSQL tools such as MongoDB and Neo4j closer to when they are used in the 
+course.
+CP
+Share the Faculty Connect slide deck with students via Canvas after the session, including the Google 
+Scholar and LinkedIn links.
+CP
+Inappropriate use of AI to fully generate assignment or project content poses a serious academic integrity 
+risk that could result in grade penalties or other sanctions.
+Students who rely heavily on generative AI to complete assignments instead of developing their own 
+understanding may pass short-term assessments but fail to build the critical thinking and analytical skills 
+needed for future employment.
+Students who underestimate the expected weekly time commitment (around 20 hours on average) or 
+delay starting readings, videos, and homework may find it difficult to keep up with course demands and 
+perform well on quizzes and exams.
+The instructor demonstrated the textbook’s online resource site, but it appeared to be temporarily 
+inaccessible and he suggested checking again later.
+
+--- page 6 ---
+2026-09-17, 11 :03 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu
+Page 6 of 7https://app.empwr.ai/o/10854/meeting/196911 ?utm_medium=meeting _chat&utm _source=teams _chat&utm _content=meeting _url
+Open Questions2
+Projects
+Organize and extract key insights from ongoing initiatives
+internally and across organizations.
+Add to project(s)
+ Add
+People
+Attendees
+TB
+Tanla Bilir
+t.bilir@northeastern.edu
+Owner
+AD
+AJ Dalal
+a.dalal@northeastern.edu
+AV
+Aditi Vivek Kulkarni
+kulkarni.aditiv@northeastern.edu
+SP
+Sakshi Pawar
+pawar.saks@northeastern.edu
+CP
+Chinthaka Pathum Dinesh Herath …
+c.herathgedara@northeastern.edu
+Viewed
+What are the detailed requirements, milestones, and deliverables for the final project, including topic 
+scope, dataset expectations, and evaluation criteria?
+Are there any minimum hardware or software environment requirements (e.g., OS constraints, RAM, 
+versions) that students must meet to run MySQL Workbench, Python, MongoDB, and Neo4j effectively for 
+this course?
+
+--- page 7 ---
+2026-09-17, 11 :03 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu
+Page 7 of 7https://app.empwr.ai/o/10854/meeting/196911 ?utm_medium=meeting _chat&utm _source=teams _chat&utm _content=meeting _url
+Meeting Chat
+J
+Jesus Garcia 2:17 PM
+I'm having issues with my microphone. 
+My name is Jesus Garcia, I have a B.S. in 
+Economics from Northeastern. I've worked a bit 
+with data cleaning/auditing but haven't had as 
+much experience in this field specifically. I'm 
+interested to learn more.

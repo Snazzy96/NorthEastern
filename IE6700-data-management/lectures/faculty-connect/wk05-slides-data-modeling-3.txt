@@ -1,0 +1,66 @@
+--- page 1 ---
+1
+Data Management for AnalyticsConceptual Data Modeling (Part 3)Chinthaka Dinesh
+
+--- page 2 ---
+Overview•Phases of Database Design•Entity Relationship (ER) model•Enhanced Entity Relationship (EER) model
+2
+
+--- page 3 ---
+Enhanced Entity Relationship (EER) ModelqThe EER model is an extension of the ER modelqIt includes all the modeling concepts (entity types, attribute type, relationship type) of the ER model, as well as three new additional semantic data modeling:§Specialization/Generalization•Categorization•AggregationqExamples of the EER ModelqDesigning the EER Model3
+
+--- page 4 ---
+Specialization/GeneralizationqSpecialization refers to the process of defining a set of subclasses of an entity type–Example: ARTIST superclass with subclasses SINGER and ACTORqThe specialization process defines an “IS A” relationshipqThe specialization can then establish additional specific attribute types for each subclass–Example: singer can have a music style attribute typeqThe specialization can also establish additional specific relationship types for each subclass–Examples: actor can act in movies, singer can be part of a bandqA subclass inherits all attribute types and relationship types from its superclass4
+
+--- page 5 ---
+Specialization/Generalization
+5
+qGeneralization, also called abstraction, is the reverse process of specialization  –Specialization corresponds to a top-down process of conceptual refinement: e.g. The ARTIST entity type can be specialized in the subclasses SINGER and ACTOR.–Generalization corresponds to a bottom-up process of conceptual synthesis: e.g. the SINGER and ACTOR subclasses can be generalized in the ARTIST superclass
+
+--- page 6 ---
+Specialization/GeneralizationqThe disjointness constraint specifies to what subclasses an entity of the superclass can belong to  –A disjoint specialization is a specialization whereby an entity can be a member of at most one of the subclasses–An overlap specialization is a specialization whereby the same entity may be a member of more than one subclassqThe completeness constraint indicates if all entities of the superclass should belong to one of the subclasses or not –A total specialization is a specialization whereby every entity in the superclass must be a member of some subclass  –A partial specialization allows an entity to only belong to the superclass and to none of the subclasses6
+
+--- page 7 ---
+Specialization/Generalization
+7
+
+
+--- page 8 ---
+Specialization/Generalization
+8
+q A specialization can be several levels deep: a subclass can again be a superclass of another specialization. In a specialization hierarchy, every subclass can only have a single superclass and inherits the attribute types and relationship types of all its predecessor superclass all the way up to the root of the hierarchy. 
+
+--- page 9 ---
+Specialization/Generalization
+9
+q Specialization lattice: a subclass with multiple superclasses. 
+
+--- page 10 ---
+CategorizationqA category is a subclass that has several possible superclasses  qEach superclass represents a different entity typeqThe category represents a collection of entities that is a subset of the union of the superclasses
+10
+
+
+--- page 11 ---
+CategorizationqInheritance in the case of categorization corresponds to an entity inheriting only the attributes and relationships of that superclass it is a member of (selective inheritance) qA categorization can be total or partial  –Total: all entities of the superclasses belong to the subclass –Partial: not all entities of the superclasses belong to the subclass  
+11Note: total categorization can also be represented as a specialization/generalization!
+
+
+--- page 12 ---
+AggregationqEntity types that are related by a particular relationship type can be combined or aggregated into a higher-level aggregate entity typeqAggregation is especially useful when the aggregate entity type has its own attribute types and/or relationship types
+12
+
+
+--- page 13 ---
+Examples of the EER Model
+13
+
+
+--- page 14 ---
+Limitations of the ER modelq Although the EER model offers some new interesting modeling concepts such as specialization/generalization, categorization, and aggregation, the limitations of ER model still apply.   q Some of the limitations of ER models are addressed in the UML class diagram. 
+14
+
+--- page 15 ---
+Designing the EER Model1.Identify the entity types2.Identify the relationship types and assert their degree3.Assert the cardinality ratios and participation constraints (total versus partial participation)4.Identify the attribute types and assert whether they are simple or composite, single or multiple valued, derived or not5.Link each attribute type to an entity type or a relationship type6.Denote the key attribute type(s) of each entity type7.Identify the weak entity types and their partial keys8.Apply abstractions such as generalization/specialization, categorization and aggregation9.Assert the characteristics of each abstraction such as disjoint or overlapping, total or partial 15
+
+--- page 16 ---
+Case Study: SoberqA new taxi company deploying self-driving cars to provide cab services. People can also register their cars as Sober cabs (want to keep tracking the owners of these cars).qSober offers two kinds of servicesqRide-hailing: request can be made through a Sober App from anywhere, receive an estimated wait time, and a notification when the car arrives; fee based on time and distance. In addition, user can also get a cab by waving hand (deep learning can identify the gesture). For each service, Sober wants to store the time of pick-up, drop-off, the location of pick-up and drop-off, the ride duration, the distance, the number of passengers, the fee, the type of request (app, hand-waving), the number and name of the lead customer. The maximum number of passenger is six.qRide-sharing: carpooling. Sober and its customers can negotiate the fee whereby more customers per cab means a lower fee per customer. Sober pledge to plant a tree for each customer who books 20 uses of the ride-sharing service. Sober wants to store the time of pick-up and drop-off, the location of pick-up and drop-off, the ride duration, the distance, the number and names of all customers, and the upfront negotiated fee. The maximum number of passengers for a ride-sharing service is ten. qFor self-driving cars, Sober also wants to store information about accident dates, location, and damage amounts per car. 16

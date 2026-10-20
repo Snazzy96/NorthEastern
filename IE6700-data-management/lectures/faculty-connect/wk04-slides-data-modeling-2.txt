@@ -1,0 +1,66 @@
+--- page 1 ---
+Relationship Attribute TypesqRelationship type can also have attribute types just like entity types.qThese attribute types can be migrated to one of the participating entity types in case of a 1:1 or 1:N relationship type. However, for many-to-many (M:N), the attribute type needs to be explicitly specified.
+q The attribute type hours represents the number of hours an employee worked on a project.q Its value cannot be considered as the sole property of an employee or project1
+
+
+--- page 2 ---
+Weak Entity TypeqA strong entity type is an entity type that has a key attribute typeqA weak entity type is an entity type that does not have a key attribute type of its own–related to owner entity type from which it borrows an attribute type to make up a key attribute type
+qWeak entity types are represented in the ER model using a double-line rectangle qThe rhombus representing the relationship type through which the weak entity type borrows a key attribute type is also double-lined 2
+
+
+--- page 3 ---
+3
+
+
+--- page 4 ---
+4
+
+
+--- page 5 ---
+Weak Entity TypeqWeak entity type is always existent dependent from owner entity type (not vice versa!)
+5
+PURCHASE ORDER is an existence-dependent entity type but not a week entity type 
+
+--- page 6 ---
+6
+
+
+--- page 7 ---
+7
+
+
+--- page 8 ---
+Ternary (degree 3) Relationship TypesqThe majority of relationship types in an ER model are binary.qHowever, higher-order relationship types with more than two entity type, known as ternary relationship type, can occasionally occur, and special attention is needed to properly understand their meaning. qAssume that we have a situation where suppliers can supply products for projects.  qA supplier can supply a particular product for multiple projects.  qA product for a particular project can be supplied by multiple suppliers.  qA project can have a particular supplier supply multiple products.  qThe model must also include the quantity and due date for supplying a particular product to a particular project by a particular supplier.
+8
+
+--- page 9 ---
+Ternary Relationship TypesqA supplier can supply a particular product for 0 to N projects. qA product for a particular project can be supplied by 0 to N suppliersqA supplier can supply 0 to N products for a particular project
+qThe model includes the quantity and due date for supplying a particular product to a particular project by a particular supplier.9
+
+
+--- page 10 ---
+Ternary Relationship Types
+10
+qAn instructor can offer a course during 0 to N semesterqCourse during a semester is offered by 1 to N instructorsqInstructors can offer 0 to N courses during semester
+
+--- page 11 ---
+Examples of the ER Model: Human Resources Administration
+11
+
+
+--- page 12 ---
+12
+Examples of the ER Model: Purchase Order Administration
+
+
+--- page 13 ---
+Limitations of the ER modelqER model presents a temporary snapshot and cannot model temporal constraints. Examples:–a project needs to be assigned to a department after one month; –An employee needs to be assigned to a department after six months; –a purchase order must be assigned to a supplier after two weeks, etc.qER model cannot guarantee the consistency across multiple relationship types. Examples:–an employee should work in the department that he/she manages;–employees should work on projects assigned to departments to which the employees belong; –suppliers can only be assigned to purchase orders for products they can supply13
+
+--- page 14 ---
+Limitations of the ER modelqDomains are not included in the ER model–Examples: hours should be positive; prodtype must be red, white or sparkling, supstatus is an integer between 0 and 100qFunctions are not included in the ER model–Examples: calculate average number of projects an employee works on; determine which supplier charges the maximum price for a product
+14
+
+--- page 15 ---
+Summary
+•Phases of Database Design•Entity Relationship (ER) model
+15

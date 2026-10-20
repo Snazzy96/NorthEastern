@@ -1,0 +1,130 @@
+# Episode 8: Game Day
+# Exam strategy, the six question types and how to attack each, building the cheat sheet, the whole course as one story, the top ten traps.
+
+SAM: Okay, I've got a confession to open with. Back in college I had a stats final. Two hours, six questions. I spent fifty minutes on question one because I was sure I could crack it.
+MAYA: Did you crack it?
+SAM: I cracked it. Beautifully. Then I left the last two blank.
+MAYA: [laughs] And how did that go?
+SAM: About how you'd think. I knew that material. I just ran out of clock, and the grade said I didn't know it.
+MAYA: That's the whole episode right there. An exam doesn't measure what you know. It measures what you get onto the page, inside the time, in a form the grader can give points for. Those are three different skills, and only one of them is studying.
+SAM: So no new content today.
+MAYA: Today is game day. The logistics, a time budget, an attack plan for every question type, how to build your cheat sheet, and the whole course as one story so it sits in your head as one thing instead of seven modules. Then ten traps, rapid fire, and a quiz.
+SAM: I'm Sam, she's Maya, and this is the last one. Let's go.
+MAYA: Quick version of what's on the exam. Modules one through seven. No SQL, Module eight is not on it. Eight written questions, a hundred and twenty minutes, one attempt. Fifteen percent of your grade.
+SAM: Give me the rules of the room.
+MAYA: Four things. It runs in Respondus LockDown Browser with your webcam on. It's closed book. Once you start, you cannot exit and come back in. And the one gift, you can bring a cheat sheet, two A four sheets, written on both sides.
+SAM: Can't exit. So no bathroom run, no grabbing water halfway.
+MAYA: Exactly. Bathroom first, water on the desk, phone in another room, cheat sheet in hand, and read the instructions on the quiz page before you click start. Treat that click like a door locking behind you.
+SAM: And when's it due?
+MAYA: Sunday November first, eleven fifty-nine at night, Eastern time. For you in Korea, that's Monday November second at twelve fifty-nine in the afternoon. Which is a trap all by itself.
+SAM: Because Monday afternoon I'm at work.
+MAYA: Right, you work seven to three. So your real deadline is Sunday. Take it Sunday, rested, in daylight, not at midnight after a long weekend. And do the Respondus Tech Check Quiz days before, on the same laptop and the same wifi. If it fails, fixing it takes time you won't have Sunday night.
+SAM: That's very day job. You don't find out the system's broken on deadline day.
+MAYA: You've lived it. You work on products where the clock is real and there's a checklist for a reason. Nobody writes the checklist the morning of. Same deal here.
+SAM: Okay, time. A hundred and twenty minutes, eight questions.
+MAYA: Fifteen minutes a question. That's the anchor. But do the math honestly. Eight times fifteen is the whole two hours, so you're really working about thirteen minutes each, plus five minutes up front to read and five at the end to check.
+SAM: Read all eight first? Feels like wasted time.
+MAYA: Best five minutes you'll spend. Three reasons. You spot the ones you're sure of. Your brain starts chewing on the hard ones in the background. And nothing ambushes you at minute ninety.
+SAM: Then I do the sure ones first.
+MAYA: Sure ones first. Bank the points. It's a football two-minute drill. The team doesn't invent plays with the clock running, they run the plays they rehearsed. And the rule I care about most, never leave one blank. A blank is a guaranteed zero. Half an answer with a clear assumption gets partial credit.
+SAM: What if I'm at fifteen minutes and not done?
+MAYA: Write one line saying what you'd do next, and move on. Something like, next I would split the vendor facts into their own table. That line can earn points. Staring earns nothing.
+SAM: And the exam says write clearly and with good organization.
+MAYA: Which means short labeled steps, not a wall of text. And on build questions, write your assumptions down out loud. I assume a permit covers one location. Graders reward written assumptions, because the professor's practice set is blunt about it. No justification, no points, even if your conclusion is right. The assumption is part of the justification.
+SAM: Okay. Attack plans. What am I walking into?
+MAYA: Six question types. Four come straight from the professor's Practice Set One. Reading a diagram, building an E R or E E R model from a business story, taking a position, and deciding what E E R can't express. The other two are the likely Module six and seven types. Mapping a model to tables, and normalizing from functional dependencies.
+SAM: Start with reading a diagram.
+MAYA: Step one, for every cardinality, say the full sentence. This course reads cardinality look-across. The min to max printed next to an entity tells you how many of that entity one instance on the other side has. Said another way, the number sits next to the thing being counted.
+SAM: Give me the hotel.
+MAYA: Room, zero to N, belongs to, exactly one, Hotel. The exactly one sits next to Hotel, so each room has exactly one hotel. The zero to N sits next to Room, so each hotel has zero to N rooms. Step two, when they ask yes, no, or cannot tell, point at the exact piece that decides it. No, because of the exactly one next to Tour Date. The pointing is where the points are.
+SAM: Building from a story.
+MAYA: Nouns become entity types, verbs become relationship types, facts become attributes. Then hunt for the sentence that forces each choice, and quote it. Riley Chen was crew on one production and a performer on another, that forces overlapping. Applicants who were never hired, that forces partial. Then say every cardinality in both directions. End with two lines, your assumptions, and what the model can't hold.
+SAM: Taking a position. Like ternary versus three binaries.
+MAYA: Pick a side in your first sentence. Then two or three reasons, each tied to the scenario. Then concede whatever's true about the other side, and name the assumption that would flip you. For ternary versus binaries, the killer move is showing actual rows. Three pair tables can't tell you who managed Steveston Village for Harbour Lights, because both managers show up in both pair lists. The fact is about three things at once.
+SAM: And the can E E R express this ones.
+MAYA: Rule by rule. If yes, name the construct and draw it. A minimum of one, a weak entity, an overlapping specialization. If no, one line on why. The professor's own slide gives you the categories. Temporal rules. Consistency across more than one relationship type. Domains, like hours must be positive. And functions, meaning calculations.
+SAM: What about exactly two referees? Can't I just write two to two?
+MAYA: Not in this course. The professor's notation allows a minimum of zero or one and a maximum of one or N. That's it. So say it can't be drawn, say how close you can get, and say what that costs.
+SAM: Okay, Module six. Map a model to tables.
+MAYA: It's a recipe, walked in order. First three steps. Every strong entity gets a table, with composite attributes flattened into their parts and derived attributes dropped. Every weak entity gets a table whose primary key is the owner's key plus the partial key. And a one to one gets no new table, just a foreign key on the side that must have a partner.
+SAM: Next.
+MAYA: One to many, the many side gets the foreign key. Landlord owns property. Each property has exactly one landlord, that exactly one sits next to Landlord, look-across, so the property table carries landlord I D. Many to many gets its own bridge table, with both foreign keys together as the primary key and the relationship attributes living there. Multi-valued attributes get their own table. Ternaries get a table with one foreign key per entity.
+SAM: That's the bridge table I build in Power Query so the data model doesn't go many to many on me.
+MAYA: Exactly that. Then specialization, categorization, aggregation. For specialization, one table per class works for any combination. Subclass tables only is valid only when it's total. Then mark every primary key, mark every foreign key with the table it points to, and finish with one line on what got lost. The classic loss is a minimum of one on the many side. Every landlord owns at least one property, and keys alone can't enforce that.
+SAM: Last type. Functional dependencies, candidate keys, B C N F. Honestly, that's the one that scares me.
+MAYA: Fair. And the professor said in his October fourteenth session that normalization is very important for the midterm. So let's make it mechanical. A functional dependency, X determines Y, means if two rows agree on X, they must agree on Y. Put plainly, knowing X pins down Y.
+SAM: And where do candidate keys come from?
+MAYA: Attribute closure. Take a set of attributes. Scan the dependencies, and whenever a left side sits entirely inside your set, add its right side. Keep looping until nothing new gets added. If you end up with every attribute, that set is a superkey. If you can't drop anything and still get everything, it's a candidate key. A key is a superkey with nothing redundant in it.
+SAM: Do one with me.
+MAYA: HomeRelay. A table with ticket I D, vendor I D, vendor phone, and cost. Ticket I D determines vendor I D and cost. Vendor I D determines vendor phone. Closure of ticket I D. Start with ticket I D. Add vendor I D and cost. Now vendor I D is inside the set, so add vendor phone. That's everything, from one attribute. Ticket I D is a candidate key.
+SAM: Is the table in B C N F?
+MAYA: The B C N F test is one question. Is the left side of every dependency a superkey? Ticket I D, yes. Vendor I D, no, its closure is only vendor I D and vendor phone. Violation. So split it. A vendor table with vendor I D and vendor phone, keyed on vendor I D. A ticket table with ticket I D, cost, and vendor I D as a foreign key. Then one sentence on the anomaly you killed. Hank changes his phone, you update one row, not forty.
+SAM: Any shortcut?
+MAYA: One good one. An attribute that never shows up on the right side of any dependency has to be in every candidate key, because nothing else can produce it. Start your search there.
+SAM: And what does a full normalization answer look like on paper? Because I'll want to just write the final tables.
+MAYA: Don't. The final tables alone look like a guess. Write it as labeled lines. First, the dependencies, listed out. Second, the candidate keys, with the closure that proves them. Third, the violation, named by type, a partial dependency, a transitive one, or a left side that isn't a superkey. Fourth, the split, with every primary and foreign key marked. Then one sentence on which anomaly is gone. That's where the points live.
+SAM: Okay. The cheat sheet. Two sheets, both sides. What goes on it?
+MAYA: First rule, build it by hand, because building it is the studying. Every line you choose to write is a tiny test of whether you actually need it.
+SAM: So what goes on?
+MAYA: Six blocks. Block one, the notation legend. Double box is weak, double diamond is identifying, dashed underline is the key borrowed from the owner, while the partial key keeps a solid underline, double oval is multi-valued, dashed oval is derived. Under it, the look-across sentence. Each one on the other side has min to max of this one. And for a weak entity, the exactly one sits next to the owner. Block two, the specialization combos. Disjoint or overlapping is how many subclasses. Total or partial is whether every one lands in at least one.
+SAM: Three?
+MAYA: Block three, the mapping recipe, every step in order, one line each. Block four, the normal form ladder. First normal form, atomic values, no lists in a cell. Second, no non-prime attribute depends on just part of a key. Third, no non-prime attribute depends on a key through a non-key. B C N F, every left side is a superkey. And a prime attribute is any attribute inside some candidate key.
+SAM: Five and six.
+MAYA: Block five, the closure steps. Start, scan, add, repeat, check for everything. Block six, the confusable pairs. Physical versus logical data independence. Data owner versus data steward. Query rewriter versus optimizer. Weak versus existence dependent.
+SAM: And what stays off?
+MAYA: Anything you know cold. If you can say it without thinking, it's wasting ink. You don't need entity type equals rectangle. The space is for whatever goes wobbly at minute ninety.
+SAM: Zoom out for me. Seven modules. What's the one story?
+MAYA: Five chapters. Chapter one, Modules one and two, why databases at all. In the file-based approach every application keeps its own copy, so you get duplication, inconsistency, concurrency problems, and tight coupling. A database stores it once, a D B M S manages it, and three layers let you change storage or schema without breaking everything above.
+SAM: That's my day job before anyone gave it a database. Target records from multiple source systems, duplicates, conflicting records, and a Power Query pipeline standing in for the database.
+MAYA: [chuckles] You lived Module one. Chapter two, Modules three and four, model the business. E R, then E E R for kinds of things, then U M L as the other dialect. Chapter three, Module five, manage the data as an asset. The catalog holds the metadata, data quality means fitness for use, and governance gives people roles.
+SAM: So for HomeRelay, my vendor phone numbers are good quality if dispatch can reach the guy.
+MAYA: Right, quality is relative to the use. The same phone list could be fine for dispatch and useless for something else. That's fitness for use.
+SAM: Then tables.
+MAYA: Chapter four, Modules six and seven, turn the model into tables. Relations, keys, entity integrity, referential integrity, and the mapping recipe. Chapter five, Module seven, make the tables clean, so every fact lives in exactly one place. Why, model, manage, tables, clean. If a question says take this scenario to a database, that's the skeleton of your answer.
+SAM: Alright. Top ten traps. I'll say them wrong, you fix them.
+MAYA: You're good at the first half. Go.
+SAM: One. Room, zero to N, belongs to, exactly one, Hotel. The exactly one next to Hotel means each hotel has one room.
+MAYA: Backwards. Look across. The number next to Hotel counts hotels. Each room has exactly one hotel.
+SAM: Two. A permit can't exist without a production, so it's a weak entity.
+MAYA: No. Weak means it can't be identified on its own. Permit has its own permit number, so it's strong. It's existence dependent, which is a different thing.
+SAM: Three. Daily rate goes on Person.
+MAYA: Same person, different rate on each production. It's a fact about the pair, so it goes on the relationship.
+SAM: Four. Total means a person can be in two subclasses.
+MAYA: That's overlapping. Overlapping answers how many. Total answers whether every one is in at least one.
+SAM: Five. Owner as a superclass, with person, business, and municipality underneath.
+MAYA: That says every person is an owner. Different kinds of things playing one role is categorization, the circle with a u.
+SAM: Six. Three binaries are just a cleaner ternary.
+MAYA: They lose who did what for whom. Write out the rows and the answer turns ambiguous.
+SAM: Seven. The catalog stores the conceptual model.
+MAYA: It stores the external, logical, and internal definitions. The conceptual model is typically not in it.
+SAM: Eight. Adding an index without breaking the app is logical data independence.
+MAYA: Physical. Storage changes are physical. Schema changes, like adding a column, are logical.
+SAM: Nine. Student number plus name is a key.
+MAYA: It's a superkey. Student number alone already works, so name is redundant. A key has nothing redundant.
+SAM: Ten. The data steward decides who gets access.
+MAYA: That's the data owner, the final authority on access. The steward guards quality.
+MAYA: Cheat sheet moment. Five lines from today, top of sheet one. Fifteen minutes a question, read all eight, sure ones first, nothing blank. Every answer is a claim, a scenario quote, and an assumption. Each one on the other side has min to max of this one. Closure is start, scan, add, repeat. If it can be drawn, draw it.
+SAM: Quiz time.
+MAYA: Five questions, all over the course. Question one. Which part of the query processor picks an execution plan using the current indexes and statistics, the query rewriter or the query optimizer? Say why.
+[PAUSE]
+SAM: Rewriter? It rewrites the plan.
+MAYA: Optimizer. The rewriter simplifies the query without looking at the state of the database, and the optimizer is the one that costs plans against what's actually there.
+MAYA: Question two. Tenant, exactly one, files, zero to N, Ticket. Can one ticket be filed by two tenants? Point to what decides it.
+[PAUSE]
+SAM: No. The exactly one sits next to Tenant, so each ticket has exactly one tenant.
+MAYA: Right. And the zero to N next to Ticket says each tenant has zero to N tickets.
+MAYA: Question three. Your vendor table lists Pipe Pros and Pipe Pros Incorporated for the same company. Which data quality category is that? Intrinsic, contextual, representation, or access?
+[PAUSE]
+SAM: Intrinsic. Feels like an accuracy thing.
+MAYA: Representation. Two spellings of one thing is a consistency problem, and consistency sits in the representation category. Accuracy would be the phone number being flat wrong.
+MAYA: Question four. Landlord approves vendor, many to many, with an approved-on date. How many new tables, what's the primary key, and where does approved-on go?
+[PAUSE]
+SAM: One new bridge table. Primary key is landlord I D plus vendor I D, both foreign keys. Approved-on lives in the bridge.
+MAYA: Exactly. A many to many can't fit in a single foreign key, so the pair gets its own table, and a fact about the pair lives with the pair.
+MAYA: Question five. A lease tenant table has the primary key lease I D plus tenant I D. It also holds monthly rent, which depends on lease I D alone. Which normal form does it break, and how do you fix it?
+[PAUSE]
+SAM: Third normal form? Transitive?
+MAYA: Second. Monthly rent is non-prime and depends on just part of a composite key, which is a partial dependency. Move monthly rent to a lease table keyed on lease I D.
+SAM: That's eight episodes. Wrap it.
+MAYA: Here's your week. Tech Check now. Build the cheat sheet by hand. Do one practice set on a timer. Then Sunday, rested, take it. You know more than you think. The only job left is getting it onto the page.
+SAM: That's episode 8 of 8. Go get it.

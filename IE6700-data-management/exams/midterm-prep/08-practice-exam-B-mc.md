@@ -278,7 +278,7 @@ B. completeness
 C. uniqueness
 D. interpretability
 
-**45.** The role responsible for the meaning, quality and access rules of a data domain, as opposed to its technical storage, is the
+**45.** The role responsible for the meaning and quality of a data domain, as opposed to its technical storage, is the
 A. database administrator
 B. data steward
 C. query optimiser

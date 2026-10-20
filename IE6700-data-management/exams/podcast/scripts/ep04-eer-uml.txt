@@ -1,0 +1,133 @@
+# Episode 4: EER and UML
+# Module 4. Specialization and generalization, the two constraints, hierarchies and lattices, categorization, aggregation, U M L class diagrams, and how U M L lines up with E E R.
+
+SAM: Okay, picture this. My buddy Min-jun owns his parents' old apartment and rents it out. He also rents the place he lives in. Landlord and tenant. Same guy.
+MAYA: Very normal. Especially in Seoul.
+SAM: So he downloads a property app, and the signup screen says, are you a landlord or a tenant? Two little circles. Pick one. He picks landlord, and now he can't report the broken boiler in his own rental. Second account, second email. He was furious.
+MAYA: [laughs] Here's what I love about that. Somebody made a database design decision without knowing it. That radio button says one person can be in at most one of these groups. That's a constraint. It has a name. Today we learn it, and its partner.
+SAM: I'm Sam. Maya's here, and this is Module 4. What's on the exam from this chunk?
+MAYA: Reading an E E R diagram and saying its constraints out loud, choosing between specialization and categorization from a business story, and translating between E E R and a U M L class diagram. Every choice needs a sentence from the scenario that justifies it.
+SAM: We already had E R. Boxes, diamonds, ovals. Why an enhanced version?
+MAYA: Because plain E R can't say "kinds of." Take artists. Some sing, some act. A singer has a music style. An actor acts in movies. With one artist box, where does music style go?
+SAM: On artist, and it's blank for the actors.
+MAYA: And acts in hangs off every artist, including ones who never acted. The professor made exactly this point live: hang those on the generic box and the model gets ambiguous.
+SAM: I know this pain. Append two queries in Power Query with different columns, and it fills the missing ones with null.
+MAYA: That's the symptom. One table, a type column, a wall of nulls. E E R is the E R model plus three things: specialization and generalization, categorization, and aggregation. The professor said the first one gets used most, so we start there.
+MAYA: Specialization is defining subclasses of an entity type. Artist is the superclass. Singer and actor are subclasses. It's an "is a" relationship. A singer is an artist. Subclasses can add their own attribute types and relationship types, like music style. And a subclass inherits all the attribute types and relationship types of its superclass. So a singer automatically has the artist number and artist name, plus its own music style.
+SAM: And generalization is the same thing?
+MAYA: Same picture, opposite direction. Specialization is top-down, conceptual refinement. Start with artist, split it. Generalization, also called abstraction, is bottom-up, conceptual synthesis. Start with singers and actors, notice what they share, pull it up into artist.
+SAM: So my Power Query append is generalization.
+MAYA: [chuckles] It's the bottom-up instinct, yes. Two lists, same kind of thing. Done in the model, the shared part goes up to the superclass and the special parts stay down in the subclasses.
+SAM: Work version. My pipeline pulls records from several source systems. Every record has an I D, a source, a last updated date. But each record type has fields only it carries.
+MAYA: Superclass called record, one subclass per record type. Common fields live once, on record. Type-only fields live on the subclass. Nobody carries columns of nulls.
+SAM: Now the radio button.
+MAYA: Two constraints, independent of each other. First, the disjointness constraint: how many subclasses can one entity be in? Disjoint means at most one. Overlap means more than one is allowed. Put another way, disjoint is "one at most," overlap is "as many as apply."
+SAM: Min-jun's app is disjoint.
+MAYA: And the real world is overlap. That's the bug. Second, the completeness constraint: must every superclass entity land in some subclass? Total means yes, every entity is a member of some subclass. Partial means an entity can sit in the superclass and in none of the subclasses. Put another way, total is "nobody left over," partial is "leftovers allowed."
+SAM: How's it drawn?
+MAYA: A line from the superclass down to a small circle, then lines out to each subclass. Inside the circle, d for disjoint or o for overlap. On the line between the superclass and the circle, t for total or p for partial. Each subclass line gets a little curved arc, the subset sign. Letter in the circle answers how many. Letter on the top line answers whether everybody.
+SAM: Two yes-or-no questions, four combos.
+MAYA: And you say each out loud. Disjoint and total, the book's person example: "Every person is a professor or a student, never both." Overlap and partial, the book's artist: "An artist can be a singer, an actor, both, or neither."
+SAM: Disjoint and partial. A parking garage tracks cars and motorcycles, never both, but a bicycle is just a vehicle.
+MAYA: "A vehicle is at most one of car or motorcycle, and some are neither." Overlap and total: a campus card system where every cardholder is staff, student, or both. Nobody gets a card for being nobody. Hear the template? One clause per constraint.
+SAM: Do HomeRelay. Landlords, tenants, vendors. Disjoint, right? Clean.
+MAYA: Can one person be a landlord in one building and a tenant in another?
+SAM: Shit. Yes. That's the cold open.
+MAYA: So overlap. One sentence saying "the same person can be both" kills disjoint, however clean the categories feel. Now, is everyone a landlord or a tenant?
+SAM: Everyone picks something at signup. Total.
+MAYA: Depends what the superclass is. If it's a user account and signup forces a role, total is defensible. Your prep kit's model uses person, which includes people who are neither yet, like an applicant or a vendor's contact. Partial. And vendor isn't in this specialization at all. In that model a vendor is a business that employs technicians, its own entity type, kept on each landlord's list on purpose. No universal answer. Quote the sentence that decides it.
+SAM: The practice set did that to us.
+MAYA: Riley Chen, stunt performer on one production, camera assistant on another. That forces overlap. The applicants who were never hired force partial. The scenario says people are hired as crew or performers, and that "or" tempts you toward disjoint. Riley is there to overrule it.
+SAM: Can subclasses have subclasses?
+MAYA: Yes, several levels deep. The book: person into professor and student, then student into bachelor, master, and PhD. In a hierarchy, every subclass has only one superclass and inherits from all its predecessors up to the root. A PhD student has the person number, two levels up.
+SAM: And two parents?
+MAYA: A specialization lattice: a subclass with multiple superclasses. Multiple inheritance. The book's trike is both a motorcycle and a car. Its amphibian is both a car and a boat. The subclass inherits from all its superclasses. Everything from both. Remember "both," because categorization breaks it.
+SAM: Break it.
+MAYA: Categorization, also called a union type. A category is a subclass with several possible superclasses, each a different entity type. The book's example: account holder, which can be a person or a company. Different things, different keys. The category is a subset of the union of person and company.
+SAM: How's that not the trike?
+MAYA: Inheritance. The trike is a motorcycle and a car at once, so it inherits from both. A person account holder is not also a company. It inherits only from the superclass it actually belongs to. That's selective inheritance.
+SAM: Lattice, inherit from all my parents. Category, inherit from the one I came from.
+MAYA: Exactly. Drawn differently, too: a line from each superclass into a circle with a u, for union, and one line out of the circle to the category, with the subset arc. Here the t or p sits on that bottom line.
+SAM: Total and partial here too?
+MAYA: Yes. Total means all entities of the superclasses belong to the category. Partial means not all do. Account holder is partial, since plenty of people and companies hold no account. Trick question: a total categorization can be redrawn as a specialization. The professor showed it: account holder becomes the superclass, person and company the subclasses, total and disjoint. A partial one can't, because then every person would be an account holder.
+SAM: HomeRelay version?
+MAYA: Who pays an invoice: a person or a property management company. Payer is a category of person and company, partial. Your prep kit's test: candidates share a key and attributes? Specialization. Different things playing the same role? Categorization.
+SAM: Third one. Aggregation.
+MAYA: Entity types related by a relationship type get combined into one higher-level aggregate entity type. Draw a box around the two entities and their diamond. Use it when the combination needs its own attributes or relationships. Book example: consultants work on projects, the pairing is boxed as participation, and participation relates to contract. Reading the numbers, remember this course is look-across: the number next to an entity counts how many of that entity one instance on the other side has. Exactly one next to contract: each participation has exactly one contract. One to M next to participation: each contract covers one or more participations.
+SAM: Why not hook contract to consultant and project separately?
+MAYA: Then nothing ties them together. A contract could name a project the consultant never touched. HomeRelay: a work order is a ticket dispatched to a vendor, boxed, and the invoice bills against the work order. Otherwise an invoice could name a vendor who never touched that ticket.
+SAM: So E E R fixes everything?
+MAYA: No. The professor's slide says the E R limitations still apply. Four: no time rules, like a purchase order assigned to a supplier after two weeks. No consistency across relationship types, like an employee working in the department he manages. No domains, like hours must be positive. No functions, like an average. Some of these, the slide says, are addressed by U M L.
+SAM: U M L. Boxes with text inside.
+MAYA: The Unified Modeling Language, from software. For databases, the class diagram is the one that matters. A class is a blueprint for a set of objects, compare entity type. An object is one instance, compare entity. The box has three compartments: name, variables, methods. Variables correspond to attribute types. Methods are behavior, like calculate age, and there is no E R equivalent for them.
+SAM: Little minus and plus signs?
+MAYA: Access modifiers. Minus is private, plus is public, the hash sign is protected. The book recommends private variables. That's information hiding, or encapsulation: you reach a variable only through a getter to read it or a setter to change it. And a trap: variables with unique values, what E R calls keys, aren't directly supported in U M L. No underlines.
+SAM: And the lines between boxes?
+MAYA: An association, which corresponds to a relationship type. One occurrence is a link, compare relationship. You can draw several associations between the same two classes. Each has multiplicities, U M L's word for cardinalities.
+SAM: Here's where I get nervous. Same spot as E R?
+MAYA: Same spot. This course's E E R is look-across: the number next to an entity counts that entity per one instance on the other side. U M L writes multiplicity at the far end of the association, next to the thing being counted. Same spot, same reading, new symbols. A star is zero to N. Zero dot dot one is zero to one. One dot dot star is one to N. A plain one is exactly one.
+SAM: Prove it.
+MAYA: The book draws the hotel model both ways. E R: exactly one next to hotel, each room has exactly one hotel. U M L: the one is next to hotel too. And its big U M L example: one next to department, one dot dot star next to employee. Each employee works in exactly one department. Each department has one or more employees.
+SAM: So E E R to U M L, the numbers don't move.
+MAYA: They stay put. N becomes a star. Now two association flavors. An association class: when an association has its own variables or methods, hang a class box off the line with a dashed line. Supplier supplies product, and the supplies class holds price and delivery period. That's U M L's relationship with attributes.
+SAM: And the other?
+MAYA: The qualified association. A qualifier is one or more variables used as an index key to navigate from one class to the other, a small box on the starting class. It reduces the multiplicity. In E R, room is a weak entity, and each hotel has zero to N rooms. In U M L, hotel gets a room number box and the room end becomes zero to one. Hotel plus room number gives at most one room. That's how U M L represents weak entity types.
+SAM: Weak entity, qualified association. Not association class.
+MAYA: Burn that in.
+SAM: Specialization in U M L?
+MAYA: Subclasses connect to the superclass with a hollow triangle arrowhead pointing at the superclass, with the constraints in curly braces. The book's artist says partial, overlap. And categorization? U M L doesn't have it.
+SAM: Aggregation? Box around a relationship?
+MAYA: Careful. In U M L, aggregation is whole-part: a composite class contains a part class. Two kinds. Shared aggregation, a hollow diamond on the composite end. Company and consultant, star on both ends. A consultant can belong to several companies, or none, freelancing. Loose coupling.
+SAM: Filled diamond?
+MAYA: Composite aggregation, or composition. Bank and account: one next to bank, one dot dot star next to account. Each account belongs to exactly one bank. Each bank has one or more accounts. The part can belong to only one composite, so the max multiplicity on the composite side is one, and the minimum there is one or zero. Tight coupling.
+SAM: HomeRelay. Unit belongs to one property.
+MAYA: Filled diamond on property, the way your prep kit draws it.
+SAM: How does U M L fix the E R limits?
+MAYA: Methods, plus O C L, the Object Constraint Language. It writes constraints declaratively: class invariants that hold for every object, and pre and post conditions on methods. The book's examples: a department should have at least twenty employees. A department's manager must also work in that department. That second one is the cross-relationship consistency E R can't do.
+SAM: Anything else advanced?
+MAYA: The changeability property: default allows any edit, add only allows additions but no deletions, frozen allows no change once set. And a dependency is a using relationship, where changing one concept's specification may affect another that uses it.
+SAM: Bottom line, E E R versus U M L.
+MAYA: U M L has methods and O C L, neither with an E R equivalent. That's why the course summary calls U M L semantically richer. But U M L doesn't directly support keys, and E E R has categorization, U M L doesn't.
+SAM: Exam traps. Hit me.
+MAYA: You first. Disjoint means?
+SAM: Every entity has to be in a subclass.
+MAYA: No, that's total. Disjoint is how many subclasses, at most one. Total is whether every entity is in at least one. How many versus whether any.
+SAM: A location is owned by a person, a business, or a municipality. Owner superclass, three subclasses.
+MAYA: Practice set question B seven, wrong construct. Specialization says every person is an owner, sharing owner's key. They're different entity types playing one role. Categorization: owner is a category, u circle, partial.
+SAM: A trike inherits only from the parent it came from.
+MAYA: That's selective inheritance, categorization. The trike's in a lattice and inherits from both.
+SAM: In U M L a weak entity is an association class.
+MAYA: Qualified association. Association class is a relationship with attributes.
+SAM: Aggregation always means the box around a relationship.
+MAYA: Check the notation. E E R, the box. U M L, the whole-part diamond. The book's comparison table lines them up as counterparts, so on a matching question aggregation maps to aggregation. If asked to explain, explain the one in front of you.
+SAM: And U M L flips where the numbers go.
+MAYA: No. Far end, next to the thing counted, like your look-across numbers. Write the sentence: each other thing has min to max of this thing.
+SAM: Cheat sheet. What goes on my two pages?
+MAYA: Five lines. One: disjoint or overlap is how many, d or o in the circle. Total or partial is whether everyone, t or p on the superclass line. Two: hierarchy, one parent, inherit all the way up. Lattice, many parents, inherit from all. Category, u circle, inherit only from the one you belong to. Three: total categorization can be redrawn as a total, disjoint specialization, partial can't.
+MAYA: Four: star is zero to N, one dot dot star is one to N, same place as E E R. Weak entity is a qualified association, relationship attributes are an association class. Five: hollow diamond shared, filled diamond composition, and U M L has methods and O C L but no keys and no categorization.
+SAM: Quiz time.
+MAYA: Question one. A hockey league says everyone is a person, and some take more than one role. A parent might coach one team and referee in another division. Which constraint does that decide, and what value?
+[PAUSE]
+SAM: Disjointness. Overlap, because one person is a coach and a referee.
+MAYA: Right. It says nothing about completeness. That needs a different sentence, like people holding no role.
+MAYA: Question two. Which represents a weak entity type in U M L: association class, qualified association, composition, or generalization?
+[PAUSE]
+SAM: Composition. The unit dies with the building.
+MAYA: Tempting, but the book's answer is qualified association. The qualifier, like room number on hotel, plays the partial key and drops the room end to zero to one.
+MAYA: Question three. Bank with a filled diamond and a one beside it, a line, then one dot dot star next to account. Say both directions.
+[PAUSE]
+SAM: Each bank has one or more accounts. Each account belongs to exactly one bank.
+MAYA: Perfect. The number next to account counts accounts per bank, look-across. The one on the bank side fits composition, which caps the composite side at one.
+MAYA: Question four. Explain why a total categorization can be redrawn as a specialization but a partial one can't.
+[PAUSE]
+SAM: Total means everybody's in it, so the category becomes the parent?
+MAYA: Finish it. Every person and every company is an account holder, so account holder can be the superclass, with person and company as total, disjoint subclasses. If partial, making person a subclass of account holder would falsely say every person holds an account.
+MAYA: Question five. A department must have at least twenty employees. Can E E R express that? If not, what can?
+[PAUSE]
+SAM: Sure. Write twenty next to employee.
+MAYA: Not in this course's notation. The slides say minimum cardinality is zero or one, maximum is one or N. Twenty isn't on the menu. It's the book's own O C L example, a class invariant on department.
+SAM: [sighs] Okay. Wrap it.
+MAYA: E E R adds specialization and generalization, categorization, and aggregation. Two constraints: how many, and whether any. Lattices inherit from all parents, categories from one. U M L draws the same world with methods, O C L, diamonds, and no keys, and its numbers sit right where your look-across numbers sit.
+SAM: And Min-jun gets checkboxes instead of a radio button.
+MAYA: Overlap. Fixed.
+SAM: That's episode 4 of 8. Drive safe.

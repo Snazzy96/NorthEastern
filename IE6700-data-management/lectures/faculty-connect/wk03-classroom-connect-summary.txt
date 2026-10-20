@@ -1,0 +1,154 @@
+--- page 1 ---
+2026-09-25, 1:07 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu
+Page 1 of 6https://app.empwr.ai/o/10854/meeting/196912?utm_medium=meeting_chat&utm_source=teams_chat&utm_content=meeting_url
+Empwr.ai generated conversation outcome: https://app.empwr.ai/o/10854/meeting/196912
+DADS6700 Classroom Connect Fall 2026
+September 23, 20262:00pm - 3:00pm
+Suggested Project
+Case Study Database Design Project
+ Add
+Topics
+Information GapsDatabase ConceptsConceptual ModelingInformation Clarity
+Course PlanningLearning RiskCourse SupportMeeting LogisticsCourse Project
+Course ResourcesInformation SystemsInformation RepresentationCourse Concepts
+Summary
+ConciseDetailedTranscript
+Information SystemsCourse Concepts
+Herath Gedara, Chinthaka Pathum Dinesh opened by clarifying that the course emphasizes data 
+management as a foundation for later data analytics, stressing the need to organize raw, unstructured 
+data into well-structured forms that support efficient retrieval and analysis. He outlined the end-to-end 
+database design flow students will follow in the course and project: start from a clear business 
+problem, gather all business and data requirements, identify main entity types and relationships, 
+design a conceptual model, convert it to a logical (relational) data model, implement the database, and 
+finally connect it to an external application to perform simple analytics.
+Database ConceptsConceptual Modeling
+You're on a limited trial. Set up a pilot to try
+the full experience.
+ Schedule a Call
+Learn more
+
+--- page 2 ---
+2026-09-25, 1:07 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu
+Page 2 of 6https://app.empwr.ai/o/10854/meeting/196912?utm_medium=meeting_chat&utm_source=teams_chat&utm_content=meeting_url
+He introduced conceptual data modeling with a focus on the Entity Relationship (ER) model, explaining 
+that ER diagrams are high-level, implementation-agnostic graphical representations that even non-
+technical stakeholders can understand. He defined the three main ER building blocks—entity types, 
+attribute types, and relationship types—and illustrated entity types as core business concepts in a 
+university or online supplier system (e.g., Student, Instructor, Course, Department, Supplier, Product), 
+noting that the conceptual model represents entity types, not individual entity instances.
+Database ConceptsCourse Concepts
+Using analogies to tables, he clarified that an entity type corresponds roughly to a table structure, with 
+rows representing entities (instances) and columns representing attribute types. He defined attributes 
+as properties of entity types, and attributes themselves as specific values in table cells. He showed 
+standard ER notation: rectangles for entity types, ellipses for attribute types, and emphasized that key 
+attribute types are underlined to indicate they uniquely identify entities (e.g., Student ID, Supplier 
+Number, Social Security Number), unlike non-unique candidates such as names.
+Database ConceptsInformation Representation
+Herath introduced domains as the allowed set of values for an attribute type (e.g., patient blood type ∈ 
+{A, B, AB, O} plus possible null) and explained that nulls represent unknown or inapplicable values. He 
+noted that domains are conceptually important but are not shown explicitly in ER diagrams. He then 
+distinguished simple (atomic) attributes that cannot be meaningfully decomposed (e.g., Supplier 
+Number) from composite attributes that can be broken into meaningful sub-attributes (e.g., Name into 
+First Name and Last Name; Address into Street, City, Country, ZIP).
+Database ConceptsInformation Representation
+He further differentiated single-valued attributes, which have exactly one value per entity (e.g., 
+Product Number, official Product Name), from multi-valued attributes, which can have multiple values 
+per entity (e.g., a person’s phone numbers or email addresses). In ER notation, multi-valued attributes 
+are drawn with a double ellipse, and he noted that this indicates potential multiplicity, not a fixed count. 
+He also explained derived attributes, such as Age derived from Date of Birth, which are represented by 
+dashed ellipses because their values can be computed from other stored attributes rather than stored 
+independently.
+Database ConceptsInformation Representation
+Transitioning to relationships, he defined a relationship as an association among entity instances and a 
+relationship type as the set of such associations among instances of two or more entity types. Using 
+
+--- page 3 ---
+2026-09-25, 1:07 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu
+Page 3 of 6https://app.empwr.ai/o/10854/meeting/196912?utm_medium=meeting_chat&utm_source=teams_chat&utm_content=meeting_url
+Supplier–Product as an example, he showed how a relationship type (e.g., "Supplies") is represented 
+as a rhombus connecting two entity types, while actual relationship instances (e.g., S1 supplies P1 and 
+P2) are not depicted in ER diagrams. He emphasized that ER diagrams show relationship types 
+between entity types, not each individual association.
+Database ConceptsInformation Representation
+He introduced relationship degree as the number of participating entity types: binary (degree 2) 
+relationships like Supplier–Product, unary (degree 1) relationships such as an Employee supervising 
+other Employees, and ternary (degree 3) relationships like Tourist–Hotel–Travel Agency for bookings. 
+He used directional role interpretations to clarify semantics: for example, Supplier supplies Product 
+versus Product is supplied by Supplier, or Employee supervises Employee versus Employee is 
+supervised by Employee.
+Database ConceptsInformation Representation
+Herath then delved into cardinalities for relationship types, distinguishing minimum and maximum 
+cardinalities. Minimum cardinality (0 or 1) indicates partial (0) versus total (1) participation of entities in 
+a relationship; maximum cardinality (1 or N) indicates whether an entity can participate in at most one 
+relationship instance or in many. Using a Student–Course enrollment example with specific instances 
+(S1–S4 and C1–C3), he demonstrated how to calculate minimum and maximum cardinalities on each 
+side based on which instance connections exist, and explained that in ER notation the cardinalities for 
+one entity type are written near the opposite side of the relationship.
+Database ConceptsCourse Planning
+In the Student–Course example he showed that if all students are enrolled in at least one course, 
+student participation is total (minimum 1), whereas if some courses have no students, course 
+participation is partial (minimum 0). Maximum cardinality for students reflected the maximum number 
+of courses any student in the data was enrolled in, and for courses the maximum number of students 
+enrolled in a course. When Rita asked why one of the earlier maximum cardinality values was 3, he 
+clarified that course C1 was associated with three students in that instance set, thus giving a maximum 
+of three on that side. He summarized how to read the final ER cardinality notation textually (e.g., "A 
+student enrolls in at least one and at most M courses; a course is enrolled by zero to N students").
+Meeting LogisticsCourse Project
+Before closing, Herath reminded students that the project proposal due date is approaching and 
+mentioned he had intended to give a high-level project overview in the last 5–10 minutes. Instead, he 
+
+--- page 4 ---
+2026-09-25, 1:07 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu
+Page 4 of 6https://app.empwr.ai/o/10854/meeting/196912?utm_medium=meeting_chat&utm_source=teams_chat&utm_content=meeting_url
+encouraged students to join the upcoming office hours session, where he would walk through the 
+project requirements, record that segment for those who cannot attend, and share the slide deck from 
+this lecture. He invited students to review the PPT, come with questions, and follow up via office hours 
+or subsequent classes for clarification on conceptual modeling or project expectations.
+Decisions1
+Action Items2
+Risks1
+Issues1
+Open Questions1
+A high-level overview of the case studies project will be covered during office hours; that segment will be 
+recorded and made available to students who cannot attend.
+Share the lecture PPT on conceptual data modeling.
+CP
+Record and upload a short project overview covering the main requirements and expectations for the 
+upcoming project proposal.
+CP
+Students who do not attend office hours or watch the recorded project overview may have an incomplete 
+understanding of the project requirements and expectations as the proposal due date approaches.
+The high-level case study project overview was not covered in this session; the instructor said it 
+would be discussed during office hours or in a recording, so project requirements remained unclear 
+in this meeting.
+
+--- page 5 ---
+2026-09-25, 1:07 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu
+Page 5 of 6https://app.empwr.ai/o/10854/meeting/196912?utm_medium=meeting_chat&utm_source=teams_chat&utm_content=meeting_url
+Open Questions1
+Projects
+Organize and extract key insights from ongoing initiatives
+internally and across organizations.
+Add to project(s)
+ Add
+People
+Attendees
+TBTanla Bilir
+t.bilir@northeastern.edu Owner
+ADAJ Dalal
+a.dalal@northeastern.edu
+AVAditi Vivek Kulkarni
+kulkarni.aditiv@northeastern.edu
+SPSakshi Pawar
+pawar.saks@northeastern.edu
+CPChinthaka Pathum Dinesh Herath …
+c.herathgedara@northeastern.edu Viewed
+Meeting Chat
+PPeng Chen2:04 PM
+Yes
+What are the precise requirements, scope, and grading expectations for the upcoming project proposal 
+and overall case study project?
+
+--- page 6 ---
+2026-09-25, 1:07 AMDADS6700 Classroom Connect Fall 2026 - northeastern.edu
+Page 6 of 6https://app.empwr.ai/o/10854/meeting/196912?utm_medium=meeting_chat&utm_source=teams_chat&utm_content=meeting_url

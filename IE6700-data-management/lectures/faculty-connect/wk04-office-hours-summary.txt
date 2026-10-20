@@ -1,0 +1,62 @@
+--- page 1 ---
+Go Home Help
+ Copy Link
+DADS6700 Office Hours Fall 2026
+September 30, 20263:00pm - 4:00pm
+Topics
+Communication StrategyCompliance RiskInformation ClarityCourse SupportCourse Management
+Course ResourcesEngagement RiskCourse PoliciesCourse Concepts
+Summary
+Concise Detailed Transcript
+ Copy
+Course SupportCourse Concepts
+During office hours, Chinthaka Herath Gedara used a supplier–product–project example and an instructor–course–semester 
+example to help Rita understand ternary relationships in ER diagrams, walking through how to interpret cardinalities by fixing two 
+entities at a time and reasoning about how many of the third entity can be associated. He emphasized systematically analyzing 
+combinations (e.g., one supplier and one product, then one supplier and one project) to interpret the relationship constraints 
+clearly.
+Course ManagementCourse Policies
+After students left, Aditi Vivek Kulkarni and Chinthaka discussed how to handle students who had not submitted discussion 
+assignments, including one who had requested an extension only for the project proposal but not for discussions. They agreed 
+that because it is still early in the term they will send an additional reminder, wait one to two more days, and then grade based on 
+the late submission policy; if there is still no submission after that window, the student will receive a zero as they have already had 
+sufficient opportunity to submit.
+Communication StrategyCourse Resources
+Aditi raised that multiple students had asked via chat and Help Scout about accessing required textbook questions because the 
+Projects
+Add this meeting to a project so its decisions, risks and tasks
+update the project's status.
+Add to project(s)
+ Add
+Share this meeting
+Give view-only access to this meeting to others. They’ll be
+able to view the meeting details and share with others.
+Share
+People
+Attendees
+TB Tanla Bilir
+t.bilir@northeastern.edu
+Owner
+SP Sakshi Pawar
+pawar.saks@northeastern.edu
+AV Aditi Vivek Kulkarni
+Email Addresses
+Home
+Notifications 99+
+Projects
+Create Project
+Top People
+V Vancouver Collab …
+Q Qurat-ul-Ain Azim
+V Vancouver Classr…
+S Sakshi Pawar
+J Juwon Park
+Top Organizations
+N northeastern.edu
+E empwr.ai
+P powertrust.com
+Top Meeting Series
+IE 7374 Class 10 (…
+IE7615 Class 10 (2…
+DADS 6700 TA Ch…
+CP Chinthaka Pa…

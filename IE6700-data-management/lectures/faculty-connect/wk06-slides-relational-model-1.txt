@@ -1,0 +1,112 @@
+--- page 1 ---
+1
+Data Management for AnalyticsThe Relational Model (Part 1)Chinthaka Dinesh
+
+--- page 2 ---
+Basic ConceptsqIn the relational model, a database is represented as a collection of relationsqA relation is defined as a set of tuples that each represent a similar real world entity type such as a product, a supplier, an employee, etc. qA tuple is an ordered list of attribute values that each describe an aspect of an entity, such as supplier number, supplier name, supplier address, etc.2
+
+--- page 3 ---
+Basic Concepts
+3
+q A relation can be visualized as a table of values.
+qEach tuple corresponds to a row in the tableqAn example of a tuple: (52, Spirits & Co., “928, Strip”, Las Vegas, NULL)qAttribute types (e.g., SUPNR, SUPNAME) can be seen as the column       names 
+
+--- page 4 ---
+Basic Concepts
+4
+EER modelRelational ModelEntity typeRelationEntityTupleAttribute typeColumn nameAttribute Cell
+q Correspondence between EER model and relational model:
+
+--- page 5 ---
+Basic Conceptsq To facilitate understanding, it is recommended to use meaningful names for each relation and its attribute types: examples: üStudent (Studentnr, Name, HomePhone, Address)üProfessor (SSN, Name, HomePhone, OfficePhone, e-mail)üCourse (CourseNo, CourseName)qThe meaning of the relations and their attribute types is clear from the naming5
+
+--- page 6 ---
+Formal DefinitionsqLet's introduce the concept of a domainqA domain specifies the range of admissible values for an attribute type Example: §for SUPNR, a domain can consist of all integer values between 1 and 9999§time domain which defines time as day followed by month followed by yearqEach attribute type of a relation is defined using a corresponding domain
+6
+
+--- page 7 ---
+Formal DefinitionsqThe domain constraint states that the value of each attribute type A must be an atomic and single value from the domain dom(A)qExample: COURSE(coursenr, coursename, study points)Two Tuples:(10, Principles of Database Management, 6)(10, {Principles of Database Management, Database Modeling}, 6)  è WRONG! 
+7
+
+--- page 8 ---
+Types of KeysqKeys are very important concept in the relational model to uniquely identify tuples as well as to establish relationships between relations. –Superkeys and Keys–Candidate Keys, Primary Keys, Alternative Keys–Foreign Keys
+8
+
+--- page 9 ---
+Superkeys and KeysqA relation = a set of tuples; all tuples in a relation must be distinct!qA superkey is defined as a subset of attribute types of a relation R with the property that no two tuples in any relation state should have the same combination of values for these attribute typesqA superkey specifies a uniqueness constraint in the sense that no two distinct tuples can have the same values for the superkey 9
+
+--- page 10 ---
+Superkeys and KeysStudent (Studentnr, Name, HomePhone, Address)qWhat are the superkeys in this relation?q Every relation has at least one default superkey–the set of all its attribute typesqA superkey can have redundant attribute typesqExample: (Studentnr, Name, HomePhone)10
+
+--- page 11 ---
+Superkeys and KeysqA key K of a relation R is a superkey of R with the additional property that removing any attribute type from K leaves a set of attribute types that is no superkey of RqA key does not have any redundant attribute types (minimal superkey)qExample: Studentnr  qThe key constraint states that every relation must have at least 1 key that allows to uniquely identify its tuples 11
+
+--- page 12 ---
+Candidate Keys, Primary Keys and Alternative KeysqA relation may have more than one key (candidate keys)–PRODUCT: product number and product nameqOne of candidate keys is designated as the primary keyqPrimary key is used to identify tuples in the relation, to establish connections to other relations–Entity integrity constraint: attribute types that make up the primary key should always satisfy a NOT NULL constraintqOther candidate keys are then referred to as alternative keys12
+
+--- page 13 ---
+Foreign KeysqLike relationship types in the EER model, relations in the relational model can be connected. These connections are established through the concept of a foreign keyq A foreign key is an attribute (or a set of attributes) in one relation that refers to the primary key in another relation. It is used to link tables (i.e., relations) together and maintain referential integrity constraint:–thedata typeof anFKmust be thesameas thedata typeof the PKit references. –anFKin one relation (i.e., a table) must either match a value in the referenced primary key of another table or beNULL.13
+
+--- page 14 ---
+Foreign Keys
+14
+
+--- page 15 ---
+Foreign Keys
+15
+How can we map this ER model to the relational model ?
+
+--- page 16 ---
+Foreign Keys
+16
+How can we map this ER model to the relational model ?
+
+--- page 17 ---
+Foreign Keys
+17
+How can we now map this ER model to the relational model ?
+
+
+--- page 18 ---
+Foreign Keys
+18
+
+
+--- page 19 ---
+Relational Constraints
+Domain constraintThe value of each attribute type A must be an atomic and single value from the domain dom(A).Key constraintEvery relation has a key that allows to uniquely identify its tuples.Entity integrity constraintThe attribute types that make up the primary key should always satisfy a NOT NULL constraint.Referential integrity constraint- A foreign key FK has the same domain as the primary key PK attribute type(s) it refers to.- anFKin one relation must either match a value in the referenced primary key of another table or beNULL. 19
+qThe relational model support various integrity constraints on the values of the attribute       types to ensure that the data are always correct and consistent
+
+--- page 20 ---
+NormalizationqNormalization of a relational model is a process of analyzing the given relations to ensure they do not contain any redundant data.qThe goal of normalization is to ensure that no anomalies can occur during data insertion, deletion, or update.q A step-by-step procedure needs to be followed to transform an unnormalized relational model to a normalized relational model. 20
+
+--- page 21 ---
+Insertion, Deletion and Update Anomalies (with an unnormalized relational model) 
+21
+qAn example of a relational data model in which we only have two relations with all the information
+qThe SUPPLIES relation also includes all the attribute types for SUPPLIER and PRODUCTqThe PO_LINE relation includes purchase order date and supplier numberqBoth relations contain duplicate information that may easily lead to inconsistencies 
+
+
+--- page 22 ---
+Insertion, Deletion and Update Anomalies (with an unnormalized relational model)
+22
+qFor example: in the supplies table, all supplier and product information is repeated for each tuple, which creates a lot of redundant information
+
+--- page 23 ---
+Insertion Anomalies
+23
+qAn insertion anomaly can occur when inserting a new tuple in the SUPPLIERS relation.
+q It is difficult to insert a new product for which there are no supplier yet or a new supplier who does not supply anything yet. Why ?q The primary key is a combination of SUPNR and PRODNR, which can thus both not be NULL (entity integrity constraint) 
+
+--- page 24 ---
+Deletion Anomalies
+24
+qA deletion anomaly can occur if we were to delete a particular supplier from the SUPPLIES relation à all corresponding product data may get lost as well, which is not desirable.
+
+--- page 25 ---
+Update Anomalies
+25
+qAn update anomaly can occur when updating the suppler address in the SUPPLIES relation. This would necessitate multiple updates with the risk of inconsistency.
+
+--- page 26 ---
+Insertion, Deletion and Update AnomaliesqTo have a good relational data model, all relations in the model should be normalizedqA formal normalization procedure can be applied to transform an unnormalized relational model into a normalized form.  qThe advantages are two fold: –At the logical level, the users can easily understand the meaning of the data and formulate correct queries –At the implementation level, the storage space is used efficiently and the risk of inconsistent updates is reduced26

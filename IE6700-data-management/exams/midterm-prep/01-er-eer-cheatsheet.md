@@ -12,7 +12,7 @@ The whole chapter is about one thing: drawing the structure of the data so that 
 
 **Weak entity type** = a thing that cannot be identified on its own. It borrows part of its key from an owner. Double rectangle, connected to the owner through an **identifying relationship type** (double diamond). Each weak entity has exactly one owner, and in this course's look-across notation that **1..1 is drawn next to the OWNER** (read: each unit has 1..1 property). Diagram (b).
 
-HomeRelay: UNIT is weak under PROPERTY. "Unit 2B" exists in a hundred buildings. UnitNumber only means something once you know which property. So UnitNumber is a **partial key** (dashed underline), and the full key is PropertyID plus UnitNumber.
+HomeRelay: UNIT is weak under PROPERTY. "Unit 2B" exists in a hundred buildings. UnitNumber only means something once you know which property. So UnitNumber is a **partial key** (solid underline), PropertyID is copied onto UNIT with a **dashed** underline (borrowed from PROPERTY), and the full key is PropertyID plus UnitNumber. (Course notation per professor's Wk4 slide 3: partial key = SOLID underline; the owner's key copied onto the weak entity = DASHED underline, "borrowed from". Corrected 2026-10-21.)
 
 Same pattern in the practice set: TOUR DATE is weak under TOUR (date alone does not identify a tour date, two tours can both run on 12 August), GOAL is weak under GAME (goals are numbered within a game).
 
@@ -35,7 +35,7 @@ Ellipses hanging off an entity or a relationship. Diagram (a).
 | Stored | plain | you type it in | BirthDate |
 | Derived | dashed ellipse | computed from other data | Age (from BirthDate), OpenTicketCount (from the tickets) |
 | Key | underlined | uniquely identifies the entity | TenantID |
-| Partial key | dashed underline | identifies only within the owner | UnitNumber inside a PROPERTY |
+| Partial key | SOLID underline; the borrowed owner key on the weak entity gets the DASHED underline | identifies only within the owner | UnitNumber inside a PROPERTY |
 
 Rules of thumb for the "could it be the key?" column (practice set A2, the column that "carries the most weight"):
 - A key must be **unique** for every entity, **always present** (never null), and ideally **stable** (does not change).
@@ -148,7 +148,7 @@ EER can say: which things exist, what facts they carry, how they connect, min/ma
 | Permit must be requested 10 business days before the first shooting day | Cross-entity, temporal, computed. | Document it. |
 | Location manager must be a crew member hired on that production | A rule that links two different relationship types (HIRED and MANAGES). EER cardinalities only count, they do not compare. | Document it, or restructure so the rule becomes a cardinality (e.g., manager chosen from the HIRING aggregate). |
 | Reports-to must stay within the same department | Compares an attribute across the two ends of a recursive relationship. | Document; OCL `self.department = self.supervisor.department`. |
-| Exactly two referees per game | Min..max CAN say 2..2, written next to REFEREE on OFFICIATES (each game has 2..2 referees). So this one IS expressible as a cardinality. The question is what it costs: a game cannot be entered until both referees are known. | Say "yes, 2..2 next to REFEREE", then say the cost. |
+| Exactly two referees per game | CANNOT be drawn. The course notation only allows minimum 0 or 1 and maximum 1 or N (slide 18, professor's Week 4 session), so there is no 2..2. Best you can draw is 1..N next to REFEREE; the "exactly two" goes in a written note. (Corrected 2026-10-21; this row used to say 2..2 was legal.) | Say "no, min is 0 or 1 and max is 1 or N", then document the rule. |
 | A team cannot play itself | HOSTS and PLAYS AWAY IN are two separate relationship types; nothing in EER stops the same team appearing in both for one game. | Document; OCL `self.homeTeam <> self.awayTeam`. |
 | Domain / value constraints (rent > 0, status in {open, closed}) | EER has no domains. | Document. |
 | Derived attribute formulas | EER marks Age as derived but not how. | Document. |

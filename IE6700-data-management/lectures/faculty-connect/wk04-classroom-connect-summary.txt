@@ -1,0 +1,62 @@
+--- page 1 ---
+Go Home Help
+ Copy Link
+DADS6700 Classroom Connect Fall 2026
+September 30, 20262:00pm - 3:00pm
+Topics
+Course PlanningLearning RiskLearning StrategyCourse ConceptsInformation Modeling
+Summary
+Concise Detailed Transcript
+ Copy
+Course ConceptsInformation Modeling
+Chinthaka continued the prior Faculty Connect discussion on conceptual data modeling, briefly recapping cardinality as the 
+characterization of relationships using minimum (0 or 1) and maximum (1 or N) values. He revisited examples such as student–
+course enrollment, student–thesis assignment, and employee–project management to show how different combinations of 
+min/max cardinalities imply many-to-many, one-to-one, and one-to-many relationships, and how to read cardinality constraints 
+from an ER diagram.
+Course ConceptsInformation Modeling
+The group then examined relationship attribute types, using an employee–project "works on" relationship with an "hours" attribute 
+to illustrate why some attributes belong to the relationship instead of a single entity. Peng explained that storing hours on the 
+employee entity would be ambiguous when an employee works on multiple projects, and Chinthaka clarified that relationship 
+attributes represent combined properties of participating entities. They explored how changing cardinalities (e.g., from many-to-
+many to one-to-many) can allow, but not require, shifting such attributes onto one entity while noting that it often remains clearer 
+to keep them as relationship attributes for implementation.
+Course ConceptsInformation Modeling
+Next, Chinthaka introduced weak entity types versus strong entity types, defining a strong entity as one with its own key attribute 
+Projects
+Add this meeting to a project so its decisions, risks and tasks
+update the project's status.
+Add to project(s)
+ Add
+Share this meeting
+Give view-only access to this meeting to others. They’ll be
+able to view the meeting details and share with others.
+Share
+People
+Attendees
+TB Tanla Bilir
+t.bilir@northeastern.edu
+Owner Viewed
+SP Sakshi Pawar
+pawar.saks@northeastern.edu
+CP Chinthaka Pathum Dinesh Herath … Viewed
+Email Addresses
+Home
+Notifications 99+
+Projects
+Create Project
+Top People
+V Vancouver Collab …
+Q Qurat-ul-Ain Azim
+V Vancouver Classr…
+S Sakshi Pawar
+J Juwon Park
+Top Organizations
+N northeastern.edu
+E empwr.ai
+P powertrust.com
+Top Meeting Series
+IE 7374 Class 10 (…
+IE7615 Class 10 (2…
+DADS 6700 TA Ch…
+CP Chinthaka Pa…

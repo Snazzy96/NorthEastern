@@ -181,7 +181,7 @@ A "prime attribute" is one that is part of any candidate key. Everything else is
 | Form | Rule, plain English | The test |
 |---|---|---|
 | 1NF | Every cell holds one atomic value. No lists in a cell, no repeating groups of columns (phone1, phone2, phone3). | Can you see a comma-separated list or numbered columns? |
-| 2NF | 1NF, plus no partial dependencies: every non-prime attribute depends on the WHOLE primary key. | Only matters when the PK is composite. Does any column depend on just part of it? |
+| 2NF | 1NF, plus no partial dependencies: every non-prime attribute depends on the WHOLE of every candidate key (usually stated with the primary key; "prime" = part of ANY candidate key). | Only matters when the PK is composite. Does any column depend on just part of it? |
 | 3NF | 2NF, plus no transitive dependencies: non-prime attributes depend on the key, the whole key, and nothing but the key. | Does any non-key column depend on another non-key column? |
 | BCNF | For every FD X -> Y, X is a superkey. Stricter 3NF; the difference shows up only with overlapping candidate keys. | Is every determinant a key? |
 | 4NF | BCNF plus no multi-valued dependencies: do not store two independent lists (a tenant's phones and a tenant's vehicles) in one table, because every combination gets a row. | Are two independent multi-valued facts crossed together? |
@@ -229,7 +229,7 @@ TENANT_PHONE (__tenant_id__ FK, __phone__)
 ```
 Now every non-key column in TICKET depends on ticket_id only. 3NF.
 
-**One step further, because the exam may push:** `{property_addr, unit} -> tenant_id` is still in TICKET, and property_addr + unit is not a key of TICKET. That is a determinant that is not a superkey, so TICKET is 3NF but not BCNF (tenant_id is non-prime, so strictly this also violates 3NF under the textbook definition; either way the fix is the same). Split out the unit:
+**One step further, because the exam may push:** `{property_addr, unit} -> tenant_id` is still in TICKET, and property_addr + unit is not a key of TICKET. tenant_id is non-prime and depends on ticket_id only through property_addr + unit, so this is a transitive dependency and TICKET is NOT actually in 3NF yet. (Corrected 2026-10-21: this used to call it "3NF but not BCNF", which is wrong. The real 3NF-but-not-BCNF case needs overlapping candidate keys, e.g. R(property, trade, vendor) with {property, trade} -> vendor and vendor -> trade: every attribute is prime, so 3NF holds, but vendor is not a superkey, so BCNF fails. See podcast episode 7.) Split out the unit:
 
 ```
 UNIT   (__property_addr__, __unit__, tenant_id FK)

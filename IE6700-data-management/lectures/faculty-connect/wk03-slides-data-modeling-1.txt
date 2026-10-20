@@ -1,0 +1,118 @@
+--- page 1 ---
+1
+Data Management for AnalyticsConceptual Data Modeling (Part 1)Dr. Chinthaka Dinesh
+
+--- page 2 ---
+What is Data Analytics?
+Data Analytics – extracting valuable insight from data
+
+
+--- page 3 ---
+3
+Extracting valuable insights from this?
+
+--- page 4 ---
+4
+Extracting valuable insights from this!
+
+--- page 5 ---
+5
+
+
+--- page 6 ---
+Overview•Phases of Database Design
+•Entity Relationship (ER) model
+6
+
+--- page 7 ---
+Phases of Database Design
+7
+q Designing a database is a multi-step process.
+
+--- page 8 ---
+Entity Relationship (ER) modelqThe entity relationship (ER) model is one of the most popular data model for conceptual data modeling.qThe ER model has an attractive and user-friendly graphical notation. qThe ER model has three building blocks:• entity types• attribute types• relationship types
+8
+
+--- page 9 ---
+Entity TypesqEntity type represents a business concept with an unambiguous meaning to a particular set of users–Examples: supplier, student, product or employeeqEntity is one particular occurrence or instance of an entity type–Examples: Deliwines and Best Wines are entities from the entity type supplierqWhen Building a conceptual data model, we focus on entity types and not on individual entitiesqIn the ER model, entity types are depicted using a rectangle:
+9
+
+
+--- page 10 ---
+Attribute TypesqAttribute type represents a property of an entity type.  –Example: name and address are attribute types of the entity type supplierqAttribute is an instance of an attribute type
+10
+
+
+--- page 11 ---
+Attribute Types
+11
+qThe entity type SUPPLIER with attribute types SUPNR, STATUS, Date OF BIRTH. 
+qIn the ER model, attribute types are represented using ellipses. 
+
+--- page 12 ---
+Attribute TypesqDomainsqKey Attribute TypesqSimple vs. Composite Attribute TypesqSingle-Valued vs. Multi-Valued Attribute TypesqDerived Attribute Type12
+
+--- page 13 ---
+Domains (for attribute types)qA domain specifies the set of values that may be assigned to an attribute for each individual entity–Example: a domain for a blood type: A, B, O, ABqA domain can also contain null values–null value: value is not known, not applicable or not relevant–E.g., a domain for an email address that allows for null values in case the email address is not known. qDomains are not displayed in an ER model13
+
+--- page 14 ---
+Key Attribute TypesqA key attribute type is an attribute type whose values are distinct for each individual entity –Examples: student number, driver’s license number, social insurance number (SIN)qA key attribute type can also be a combination of attribute types–Example: combination of flight number and departure date 
+14
+
+--- page 15 ---
+Key Attribute Typesq Key attribute types are underlined in the ER model
+15
+
+
+--- page 16 ---
+Simple vs. Composite Attribute TypesqA simple or atomic attribute type cannot be further divided into parts–Examples: supplier numberqA composite attribute type is an attribute type that can be decomposed into other meaningful attribute types–Examples: address, name
+16
+
+
+--- page 17 ---
+Single-Valued vs. Multi-Valued Attribute TypesqA single-valued attribute type has only one value for a particular entity–Examples: product number, product nameqA multi-valued attribute type is an attribute type that can have multiple values–Example: email address (a supplier can have multiple emails)
+17
+Multi-valued attribute types are represented using a double ellipse
+
+--- page 18 ---
+Derived Attribute TypeqA derived attribute type is an attribute type which can be derived from another attribute type –Example: age
+18
+derived attribute types are represented using a dashed ellipse
+
+--- page 19 ---
+Relationship TypesqDefinitionqDegree and RolesqCardinalitiesqRelationship Attribute Types19
+
+--- page 20 ---
+DefinitionqA relationship represents an association between two or more entities qA relationship type then defines a set of relationships among instances of one, two or more entity types qIn the ER model, relationship types are  indicated using a rhombus symbolsq The rhombus can be thought of as two  adjacent arrows pointing to each of the entity types specifying both directions in which the relationship type can be interpreted
+20
+
+--- page 21 ---
+DefinitionqThe figure shows the relationship type SUPPLIES Between the entity type SUPPLIER and PRODUCT.q Each relationship instance of the SUPPLLIES relationship type relates one particular supplier instance to one particular product instance.qSimilar to entities and attributes, individual relationship instances are not represented in an ER model. 
+21
+
+
+--- page 22 ---
+Degree and RolesqThe degree of a relationship type corresponds to the number of entity types participating in the relationship type –Unary: degree 1, binary: degree 2, ternary: degree 3qThe roles of a relationship type indicate the various directions that can be used to interpret it
+22
+
+
+--- page 23 ---
+Degree and Roles
+23
+qUnary ER relationship type:
+qThe SUPERVISER relationship type is a unary relationship type, which       models the hierarchical  relationships between employees.q In general, the instances of a unary relationship relate two instances       of the same entity type to one another.
+
+--- page 24 ---
+Degree and Roles
+24
+qAn example of a ternary relationship type BOOKING between the entity types       TOURIST, HOTEL, and TRAVEL AGENCY.
+q Each relationship instance represents the interconnection between one        particular tourist, hotel, and travel agency.
+
+--- page 25 ---
+Cardinalities of Relationship TypeqEvery relationship type can be characterized in terms of its cardinalities, which specify the minimum or maximum number of relationship instances that an individual entity can participate inqMinimum cardinality can be 0 or 1  –If 0: partial participation (some entities may not participate in the relationship)–If 1: total participation or existence dependency (all entities need to participate in the relationship)qMaximum cardinality can be 1 or N•1: an entity can be involved in only one instance of that relationship type•N: an entity can be connected to at most N other entities25
+
+--- page 26 ---
+Cardinalities of Relationship TypeqRelationship types are often characterized by their maximum cardinalities  –4 options for binary relationship types: 1:1, 1:N, N:1 and M:N.  
+26
+ENROLLED FORSTUDENTCOURSE1..M0..NASSIGNED TOSTUDENTMASTER THESIS0..10..1MANAGED BYEMPLOYEEPROJECT0..N1..1
+N:M1:11:N

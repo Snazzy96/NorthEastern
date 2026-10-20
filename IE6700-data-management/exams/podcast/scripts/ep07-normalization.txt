@@ -1,0 +1,132 @@
+# Episode 7: Normalization Without Tears
+# Module 7. Anomalies, informal guidelines, functional dependencies, prime vs non-prime, candidate keys by closure, first normal form through B C N F.
+
+SAM: Okay, so my sister runs the roster for her kid's soccer club. One giant spreadsheet. Every row is a kid, and every row also has the coach's name and the coach's phone number.
+MAYA: Oh no. I know exactly where this goes.
+SAM: Coach gets a new phone. She updates the first ten rows, gets distracted, and the other thirty keep the old number. A week later another parent grabs the coach's number off some random row and blasts it to every family the night before a tournament. Dead number.
+MAYA: [laughs] That is a textbook update anomaly. One fact, stored forty times, and the copies drifted apart. Nobody did anything stupid. The table was built to fail.
+MAYA: That is the whole reason normalization exists. It's a set of rules that tells you how to cut a table so every fact lives in exactly one place. Today we take a messy sheet and turn it into tables that can't contradict themselves.
+SAM: What does the exam want from me on this?
+MAYA: Your professor said in his live session that normalization is very important for the midterm. Expect something like: here's a table and its rules, list the functional dependencies, find the candidate keys, state the highest normal form, and decompose it, showing primary and foreign keys.
+SAM: Alright. Start with the anomalies. There's three?
+MAYA: Three. Insertion, deletion, and update. Your professor's slides use a supplies table. Every row is one supplier supplying one product, and the supplier's name and address and the product's name all ride along on that row. The primary key is supplier number plus product number, together.
+SAM: So the supplier's address repeats on every product they sell.
+MAYA: Right. Insertion anomaly first. You want to add a brand new product that nobody supplies yet. You can't. The key is supplier number plus product number, and no part of a primary key can be null. That's the entity integrity constraint from the relational model, biting you.
+SAM: So the product has nowhere to live until somebody sells it.
+MAYA: Exactly. Deletion is the mirror image. You delete a supplier's rows, and any product facts that only lived on those rows vanish too. You meant to delete one thing and you lost another thing.
+SAM: And update is my sister's coach.
+MAYA: Update is your sister's coach. The supplier's address sits on every row, so one real change means many edits, and if you miss one, the data contradicts itself. The slide says it plainly: multiple updates with the risk of inconsistency.
+SAM: Give me a work version.
+MAYA: Think of a Power Query pipeline feeding a dashboard. You merge the landlord table onto the ticket table so the report has everything flat. Now the landlord's phone number is copied onto every ticket row. Landlord changes his phone, and if anything edits those rows instead of the source, you've got two phone numbers for one guy. Same with a merged target list, where one fact about one record lands in fifty rows. Somebody fixes row twelve. Rows thirteen through fifty still say the old thing.
+SAM: And the dashboard grabs whichever row it hits first.
+MAYA: Same disease as the soccer email.
+SAM: Before the formal rules, any gut check?
+MAYA: Yes, the informal design guidelines. I'd boil them down to four. One, make each table easy to explain in one sentence. A ticket table is about tickets. If you need the words "and also," that's a smell. Two, don't store the same fact redundantly, because redundancy breeds those three anomalies. Three, avoid lots of nulls. Columns that are empty on most rows probably describe some other thing. Four, split tables so that joining them back gives you exactly the original rows and nothing fake.
+SAM: Hold on. How does a join invent fake rows?
+MAYA: Join on the wrong column. Say you split the roster into one table of kid and team color, and another of coach and team color. Two teams both wear blue. Join on color, and every blue kid gets matched to both blue coaches. Rows that never existed. Those fake rows are called spurious tuples. The fix is to split along a real determinant and keep that column in both tables, so the join snaps back exactly. A split that loses nothing and invents nothing is called a lossless decomposition.
+SAM: Functional dependency. I see arrows and my brain shuts off.
+MAYA: Intuition first. X determines Y means: once you know X, there's only one possible Y. If two rows have the same X, they must have the same Y. Always. Ticket number determines the ticket's date. Vendor number determines the vendor's phone.
+SAM: How do I say it out loud?
+MAYA: Left side, then right side. "Vendor number determines vendor phone." Or flip the sentence: "vendor phone is functionally dependent on vendor number." Same fact, two phrasings. The thing on the left is called the determinant.
+SAM: And it works backwards, right? Phone determines vendor number.
+MAYA: Not automatically. Direction matters. Student number determines advisor. Advisor does not determine student number, because one advisor has lots of students. You write the arrow the way the business rule runs.
+SAM: Business rule. So I can't just look at the data and see it?
+MAYA: This is the one I want burned in. A functional dependency is a rule about every valid version of the table, not a pattern in today's rows. Your export might happen to show one phone per vendor. That proves nothing. Data can disprove a dependency, one counterexample kills it, but data can never prove one. Dependencies come from how the business works, or the exam just hands them to you.
+SAM: That's the Power Query trap. Group by, everything's unique, ship it.
+MAYA: Then next month a vendor has two phones and your merge explodes. Yes.
+MAYA: Now three flavors of dependency you have to label. I'll use a grade sheet. Columns: student number, course number, grade, advisor, and the advisor's office. Three rules. Student plus course determines grade. Student determines advisor. Advisor determines office.
+SAM: Key's student plus course.
+MAYA: We'll prove that in a minute. Flavor one, full dependency. Grade depends on student plus course, and if you remove either half, it breaks. Student alone doesn't give you a grade. Course alone doesn't either. Full means you need the entire left side, nothing removable.
+SAM: Flavor two.
+MAYA: Partial dependency. Advisor depends on the student only, which is just part of the key. Course is dead weight for advisor. So advisor is partially dependent on the key.
+SAM: And office depends on advisor, and advisor depends on student, so office is like, second hand.
+MAYA: Flavor three, transitive. The key reaches office by hopping through advisor, and advisor is not a key. Key to middle, middle to end, and the middle stop isn't a key. Office is a fact about the advisor, sitting in a grade table.
+SAM: And prime versus non-prime?
+MAYA: A prime attribute is one that is part of some candidate key. Any candidate key, not just the one you picked as primary. Everything else is non-prime. Here, student and course are prime. Grade, advisor, and office are non-prime. Remember this: second and third normal form only police the non-prime columns. That detail decides the hardest question here.
+SAM: So how did you know the key? Because I guessed.
+MAYA: Guessing is how people lose points. The method is called attribute closure. The closure of a set of columns is everything they determine, directly or by chaining arrows together. If the closure covers every column, that set is a superkey. If it's also minimal, meaning you can't drop anything, it's a candidate key.
+SAM: Walk me through it slow. I'm driving.
+MAYA: [chuckles] Slow. Step one. Look for columns that never appear on the right side of any arrow. Nothing determines them, so they have to be in every key. In the grade sheet, the right sides are grade, advisor, and office. Never on the right: student and course.
+SAM: So student and course are in every key, no matter what.
+MAYA: Step two. Start with those and chain. Begin with student and course. Student determines advisor, so add advisor. Advisor determines office, so add office. Student plus course determines grade, so add grade. Now you're holding all five columns. Student plus course is a superkey.
+SAM: Step three is the minimal thing.
+MAYA: Step three, try dropping each one. Student alone gets you student, advisor, office. No course, no grade. Course alone gets you just course. Neither half works alone, so student plus course is a candidate key. And since every key must contain both of them, it's the only candidate key.
+SAM: What if every column shows up on the right somewhere?
+MAYA: Then try single columns, then pairs, and keep every minimal one that covers everything. Same test: does the closure reach every column, and can you drop anything.
+SAM: Give me homework for tonight.
+MAYA: On paper, with letters, because textbook problems love letters. I'll say them in the radio alphabet so they survive the car speakers. Five columns: Alpha, Bravo, Charlie, Delta, Echo. Three dependencies. Alpha determines Bravo. Bravo determines Charlie. Alpha and Delta together determine Echo. Find the key by closure, then label each dependency full, partial, or transitive. Spoiler, it's the grade sheet in disguise, and the key is Alpha and Delta together.
+SAM: Okay. Now the ladder.
+MAYA: Four rungs. First normal form: every cell holds one atomic, single value. No list of phone numbers in one cell, no composite blob you'd have to pick apart, and no repeating groups like phone one, phone two, phone three. The fix is to pull the repeating thing into its own table, along with the key it belongs to.
+SAM: Grade sheet passes that one.
+MAYA: Passes. Second normal form: it's in first normal form, and no non-prime attribute is partially dependent on any candidate key. Put differently, every non-prime column needs the whole key, not a piece of it.
+SAM: Advisor fails. It only needs student.
+MAYA: Right, so decompose. Pull the determinant, student, out into its own table along with everything hanging off it: student, advisor, office, keyed on student. Leave student, course, and grade behind, keyed on student plus course, and student in that table is now also a foreign key to the student table.
+SAM: But office is still hitchhiking in the student table.
+MAYA: Which is the third rung. Third normal form: it's in second normal form, and no non-prime attribute is transitively dependent on a candidate key. The old line is, every column depends on the key, the whole key, and nothing but the key. Office depends on advisor, which isn't a key. So split again. Student and advisor, keyed on student. Advisor and office, keyed on advisor.
+SAM: Grades, students, advisors. That's what I would've drawn anyway.
+MAYA: That's the point. A solid ER model usually maps straight to third normal form. Normalization is the safety net for when data shows up as a spreadsheet.
+SAM: Then do the ugly one. The HomeRelay sheet.
+MAYA: [excited] My favorite. A landlord's tracking sheet, one row per ticket. Columns: ticket number, date, property, unit, tenant name, tenant phones, landlord name, landlord phone, vendor number, vendor name, vendor phone, and cost. And the tenant phones cell holds two numbers with a comma between them.
+SAM: That comma's illegal.
+MAYA: That's unnormalized, or zero normal form. Fix it with a tenant phone table: tenant number and phone, the two together as the key, since one tenant can have several phones. We also give tenants a number, because names aren't safe keys. Every cell is atomic now. First normal form.
+SAM: Second normal form next.
+MAYA: Find the candidate keys first. Ticket number determines everything on its row, and it's the only candidate key, a single column. If no candidate key has more than one column, there's no piece of a key to depend on. Second normal form comes free.
+SAM: So we're done.
+MAYA: [sighs] No. Write the other dependencies. Vendor number determines vendor name and vendor phone. Tenant number determines tenant name. Property determines landlord, and landlord determines landlord phone. And for this exercise, property plus unit determines the tenant, one tenant per unit.
+SAM: So the ticket reaches the vendor's phone through vendor number. Transitive.
+MAYA: Transitive. And landlord phone is a double hop. Ticket to property, property to landlord, landlord to phone. Every one of those is a fact about something else, squatting in the ticket table.
+SAM: So each of those determinants gets its own table.
+MAYA: Exactly. Vendor, keyed on vendor number. Tenant, keyed on tenant number. Landlord, keyed on landlord. Property, carrying landlord as a foreign key. Unit, keyed on property plus unit, carrying tenant as a foreign key. And the ticket table shrinks to ticket number, date, property and unit as a foreign key to unit, vendor number as a foreign key, and cost.
+SAM: And the landlord's phone lives in one row now.
+MAYA: One row. Change it once, and every ticket sees the new number through the join. Last check, B C N F. In every table, is every determinant a superkey? Vendor number in vendor, yes. Property plus unit in unit, yes. Ticket number in ticket, yes. So this set is in B C N F too.
+SAM: Then why does B C N F exist, if third normal form gets you there?
+MAYA: Because of one sneaky case. B C N F says: for every non-trivial functional dependency, the left side is a superkey. Every determinant is a key, or contains one. Third normal form is softer. It lets a non-key determine something as long as what's being determined is prime. So the gap is a non-key pointing at a prime attribute.
+SAM: English, please.
+MAYA: HomeRelay again. A preferred vendor table with three columns: property, trade, vendor. Rule one, each property has one go-to vendor per trade, so property plus trade determines vendor. Rule two, each vendor works exactly one trade, so vendor determines trade.
+SAM: Key's property plus trade.
+MAYA: That's one key. Now run the closure on property plus vendor. Vendor gives you trade, so you're holding all three. Drop either one and it fails. So property plus vendor is also a candidate key. Two candidate keys, overlapping on property.
+SAM: Wait, so every column is in some key.
+MAYA: Every column is prime. No non-prime attributes, so second and third normal form have nothing to complain about. It's in third normal form. But vendor determines trade, and vendor alone is not a superkey. That's a B C N F violation.
+SAM: Does that actually hurt?
+MAYA: Hank the handyman's trade repeats on every property he's assigned to. Change it, edit many rows. Plain old update anomaly. The fix: one table of vendor and trade, keyed on vendor, and one of property and vendor, keyed on both.
+MAYA: The catch is that the rule "one vendor per trade per property" now spans two tables, and neither table can check it alone. That's called losing dependency preservation, and it's why designers sometimes stop at third normal form on purpose. Say it twice: every B C N F table is in third normal form, but not every third normal form table is in B C N F.
+SAM: Okay, exam traps. Let me take swings and you fix me.
+SAM: Prime means part of the primary key.
+MAYA: Wrong. Part of any candidate key. In the preferred vendor table, vendor is prime even if you picked property plus trade as the primary key. Same with second normal form. It's about partial dependency on any candidate key, not just the primary one.
+SAM: Single-column key, so it's in third normal form.
+MAYA: If every candidate key is a single column, that only buys you second normal form. The ticket sheet had one and was riddled with transitive dependencies.
+SAM: A deletion anomaly is when the database won't let you delete something.
+MAYA: No. Deletion anomaly means deleting one fact accidentally destroys a different fact. Hank's last ticket gets purged and his phone number goes with it. The anomaly that blocks you is insertion. You can't add a new vendor until he has a ticket.
+SAM: Third normal form just means no transitive dependencies, period.
+MAYA: Careful. No transitive dependency of a non-prime attribute on a candidate key. If what's being determined is prime, third normal form doesn't care. That's the exact gap B C N F closes.
+SAM: Normalize everything to B C N F, always. More is better.
+MAYA: On the exam, do what's asked. If it says third normal form, stop there. In the real world, reporting tables get denormalized on purpose, flattened for fast reads, which is basically what a Power Query dashboard output is. Fine for reading. But you keep the truth in the normalized source, and you edit it there.
+SAM: Okay, cheat sheet. What goes on the two pages?
+MAYA: Five lines. One: X determines Y means same X, same Y, and prime means part of any candidate key. Two: to find keys, take columns never on the right side, compute the closure, add columns until it covers everything, then check you can't drop any. Three: second normal form, no non-prime attribute depends on part of a candidate key. Third, no non-prime attribute depends on a key through a non-key. B C N F, every determinant is a superkey.
+SAM: That's three. Two more.
+MAYA: Four: the answer template. State the key, list the dependencies, name each violation as partial or transitive and through what, decompose with primary and foreign keys, and say which anomaly you removed. Five: third normal form but not B C N F means overlapping candidate keys and a non-key determining a prime column. And if a column can be calculated, like hours times rate, drop it.
+SAM: Quiz time.
+MAYA: Five questions, exam style. Question one. A landlord can't add a new vendor to the system until that vendor has been assigned to a ticket. Which anomaly is that?
+[PAUSE]
+SAM: Deletion?
+MAYA: Insertion. The vendor's facts only live on ticket rows, so without a ticket there's no row to put him in.
+MAYA: Question two. Relation with columns Alpha, Bravo, Charlie. Alpha determines Bravo, and Bravo determines Charlie. What's the candidate key, and what's the highest normal form?
+[PAUSE]
+SAM: Closure of Alpha gets Bravo, then Charlie. So the key is Alpha. Single column, so second normal form for free. But Bravo determines Charlie, and Bravo isn't a key, so it's transitive. Not third.
+MAYA: Correct. Highest is second normal form, because Charlie, a non-prime attribute, depends on the key through Bravo, which is not a key.
+MAYA: Question three. True or false, and explain why. If a table is in first normal form and every attribute is prime, the table is automatically in third normal form.
+[PAUSE]
+SAM: False? Because of the B C N F thing?
+MAYA: True. Second and third normal form only restrict non-prime attributes, so if there are none, nothing can violate them. It can still fail B C N F, like the preferred vendor table.
+MAYA: Question four. Which of these defines B C N F? One, every non-prime attribute is fully dependent on every candidate key. Two, for every non-trivial dependency, the left side is a superkey. Three, no cell holds a list.
+[PAUSE]
+SAM: Two.
+MAYA: Two. Option one is second normal form, and option three is first.
+MAYA: Question five. A sheet has student, course, grade, and advisor. Student plus course determines grade. Student determines advisor. Name the violation and decompose it.
+[PAUSE]
+SAM: Advisor depends on just the student, part of the key, so that's partial. Split into student and advisor, keyed on student, and student, course, grade, keyed on both, with student as a foreign key.
+MAYA: That's full marks if you add one sentence: it's a second normal form violation, and now an advisor change updates exactly one row instead of every course row.
+SAM: Alright, wrap me up.
+MAYA: Normalization is the rulebook for storing each fact once. Anomalies are the symptoms, functional dependencies are the diagnosis, closure finds your keys, and the ladder tells you where to cut. First, atomic cells. Second, no partial dependencies. Third, no transitive ones. B C N F, every determinant is a superkey. Do the letter homework on paper tonight.
+SAM: The soccer roster's getting split this weekend. My sister's gonna hate me.
+MAYA: [laughs] She'll thank you at the next tournament. That's episode 7 of 8.

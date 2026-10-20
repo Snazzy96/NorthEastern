@@ -1,0 +1,132 @@
+--- page 1 ---
+2026-10-10, 12: 03 PMDADS6700 Classroom Connect Fall 2026 - northeastern.edu ·  Empwr.ai
+Page 1 of 5https://app.empwr.ai/o/10854/meeting/199445 ?utm_medium=meeting _chat&utm _source=teams _chat&utm _content=meeting _url
+Empwr.ai meeting outcome: https://app.empwr.ai/o/10854/meeting/199445
+DADS6700 Classroom Connect Fall 2026
+October 7, 2026 2:00pm - 3:00pm
+Topics
+Next Steps Assessment Strategy Course Planning Learning Risk Course Support
+Meeting Logistics Learning Strategy Course Resources Engagement Risk
+Information Modeling Database Design Classification Strategy Schema Design
+Document Sharing
+Summary
+ Concise Detailed Transcript
+Course Planning Meeting Logistics
+Chinthaka Herath Gedara opened the weekly Faculty Connect session, explaining that it would focus 
+on important EER (Enhanced ER) diagram concepts that will help with the upcoming midterm exam. He 
+planned to walk through key concepts, then share additional practice exercises on ER diagrams for 
+students to complete on their own, with solutions to be shared a few days later.
+Database Design Schema Design
+Chinthaka introduced the EER model as an extension of the ER model that includes entity types, 
+attribute types, and relationship types, plus three additional semantic modeling concepts: 
+specialization/generalization, categorization, and aggregation. He noted that specialization and 
+generalization are the most commonly used, and the session focused on these along with 
+categorization.
+Information Modeling Database Design
+Specialization was defined as the top-down process of defining subclasses of a given entity type (e.g., 
+Vehicle into Car, Van, Motorcycle; Artist into Singer, Actor, Songwriter). Chinthaka asked why 
+
+--- page 2 ---
+2026-10-10, 12: 03 PMDADS6700 Classroom Connect Fall 2026 - northeastern.edu ·  Empwr.ai
+Page 2 of 5https://app.empwr.ai/o/10854/meeting/199445 ?utm_medium=meeting _chat&utm _source=teams _chat&utm _content=meeting _url
+specialization is useful. With input from Meghna Banerjee, he explained that subclasses can hold their 
+own specific attributes (e.g., music style only for singers) and their own relationships (e.g., only actors 
+act in movies), which would otherwise be ambiguous if attached to the generic Artist superclass. 
+Subclasses inherit all attributes of the superclass, so Actor has artist number and artist name (key: 
+artist number), and Singer has artist number, artist name, and music style. Generalization was 
+explained as the reverse, bottom-up process of combining subclasses (singers and actors) into a 
+superclass (artist).
+Database Design Classification Strategy
+Chinthaka explained the four constraint types on specialization: disjoint (an entity belongs to at most 
+one subclass) versus overlapping (an entity can belong to multiple subclasses), and total (every 
+superclass entity belongs to a subclass) versus partial (some entities do not). Using a drawn example 
+with artists A1-A4 and singer/actor groups, he illustrated each type, represented by d/o and t/p 
+notation. Meghna correctly identified an example as disjoint and partial. He also showed the Person 
+example (professor/student: disjoint, total) and the Artist example (overlapping, partial), and 
+encouraged students to look for specialization opportunities in their project proposals based on 
+business requirements.
+Database Design Schema Design
+He covered multiple levels of specialization (e.g., Person into Professor and Student, with Student 
+further specialized into Bachelor's, Master's, and PhD students) and subclasses with multiple 
+superclasses (e.g., Trike as a specialization of both Motorcycle and Car, and Amphicar as a 
+specialization of both Car and Boat), where the subclass inherits attributes from all of its superclasses.
+Information Modeling Database Design
+Categorization (union types) was explained as a subclass with several possible superclasses 
+representing different entity types, built from a subset of the union of those superclasses. Using the 
+example of an Account Holder category formed from persons and companies that have accounts, 
+Chinthaka showed that categorization uses selective inheritance (a person account holder inherits 
+person attributes; a company account holder inherits company attributes), unlike specialization with 
+multiple superclasses where all attributes are inherited. Meghna articulated the difference. He also 
+showed that a total categorization can be re-represented as a total, disjoint specialization with Account 
+Holder as the superclass and Person and Company as subclasses, whereas a partial categorization 
+cannot.
+Next Steps Course Support Course Resources
+
+--- page 3 ---
+2026-10-10, 12: 03 PMDADS6700 Classroom Connect Fall 2026 - northeastern.edu ·  Empwr.ai
+Page 3 of 5https://app.empwr.ai/o/10854/meeting/199445 ?utm_medium=meeting _chat&utm _source=teams _chat&utm _content=meeting _url
+Chinthaka said he would share the PPT slides and a PDF activity sheet (normally used in his on-ground 
+class) covering all ER/EER concepts as practice for the midterm. He asked students to complete it 
+independently without generative AI tools such as Claude or ChatGPT, using only the slides, course 
+videos, and resources. He will share solutions after a few days and encouraged attendance at his or 
+any TA office hours for further explanation. Meghna thanked him and the session ended.
+Decisions 1
+Action Items3
+Risks 1
+Issues 3
+Students will complete the ER/EER practice exercises independently without generative AI tools, using the 
+course slides, videos, and other provided resources; the instructor will share the solutions after a few 
+days.
+Share the PPT slide deck from the session with students.
+CP
+Send the PDF ER/EER activity sheet to students for independent practice before the midterm exam.
+CP
+Share the solutions to the practice exercise sheet with students after giving them a few days to work on it.
+CP
+Students may rely on generative AI tools such as Claude or ChatGPT to complete the practice exercises 
+instead of working independently, which could reduce their preparedness for the midterm exam.
+The transcript explains EER concepts, but it repeatedly says 'ER diagram is an extension of the ER 
+model,' which is imprecise. The intended statement appears to be that EER extends the ER 
+model/diagram with specialization, generalization, categorization, and aggregation.
+
+--- page 4 ---
+2026-10-10, 12: 03 PMDADS6700 Classroom Connect Fall 2026 - northeastern.edu ·  Empwr.ai
+Page 4 of 5https://app.empwr.ai/o/10854/meeting/199445 ?utm_medium=meeting _chat&utm _source=teams _chat&utm _content=meeting _url
+Open Questions2
+People
+Attendees
+TB
+Tanla Bilir
+t.bilir@northeastern.edu
+Owner Viewed
+SP
+Sakshi Pawar
+pawar.saks@northeastern.edu
+CP
+Chinthaka Pathum Dinesh Herath …
+c.herathgedara@northeastern.edu
+Viewed
+AV
+Aditi Vivek Kulkarni
+kulkarni.aditiv@northeastern.edu
+AD
+AJ Dalal
+a.dalal@northeastern.edu
+Meeting Chat
+The comparison between categorization and specialization is broadly accurate, but the discussion 
+is somewhat muddled. It states that categorization uses multiple superclasses and selective 
+inheritance, while specialization is top-down with a single superclass and multiple subclasses; 
+however, the distinction could be clearer and more formally stated.
+The explanation of disjoint vs. overlapping specialization is conceptually correct overall, but some 
+wording is inconsistent, such as saying an entity is specialized into 'at most one subclass' while 
+also describing examples without clearly stating whether the specialization is complete or partial in 
+every case.
+northeastern.edu
+Empwr.ai
+
+--- page 5 ---
+2026-10-10, 12: 03 PMDADS6700 Classroom Connect Fall 2026 - northeastern.edu ·  Empwr.ai
+Page 5 of 5https://app.empwr.ai/o/10854/meeting/199445 ?utm_medium=meeting _chat&utm _source=teams _chat&utm _content=meeting _url
+H
+Hajar Almansour 2:02 PM
+Yes
