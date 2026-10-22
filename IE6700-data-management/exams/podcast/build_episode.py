@@ -19,6 +19,7 @@ Usage:
   python build_episode.py scripts/ep01.txt out.mp3 --go actually generate (spends credits)
 Options: --model eleven_v4   --tempo 0.95 (slow the final mix slightly)
 """
+import hashlib
 import os
 import random
 import re
@@ -43,6 +44,7 @@ GAP_AFTER_QUESTION_MS = (800, 1000)
 PAUSE_SECONDS = 4
 SAMPLE_RATE = 44100
 FALLBACK_ENV = Path(r"C:\Users\alexa\code\Landlord-Relay\.env")
+CACHE = Path(__file__).parent / "cache"  # paid chunks survive a failed run (gitignored)
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 TRIM = ("silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
         "silenceremove=start_periods=1:start_threshold=-50dB,areverse")
@@ -161,9 +163,16 @@ def render(turns, dst, ids, key, model=MODEL, tempo=None, label=""):
                 silence(p, PAUSE_SECONDS * 1000)
                 parts.append(p)
                 continue
-            raw = tmp / f"c{i:03d}.mp3"
-            raw.write_bytes(dialogue(key, ids, c, model, seed=1000 + i))
-            sent += sum(len(t) for _, t in c)
+            # Keyed on everything that changes the audio, so a rerun only pays
+            # for chunks it doesn't already have.
+            sig = repr((model, STABILITY, 1000 + i, [(ids[s], breathe(t)) for s, t in c]))
+            raw = CACHE / f"{hashlib.sha1(sig.encode()).hexdigest()}.mp3"
+            if not raw.exists():
+                CACHE.mkdir(exist_ok=True)
+                audio = dialogue(key, ids, c, model, seed=1000 + i)
+                raw.with_suffix(".part").write_bytes(audio)
+                raw.with_suffix(".part").replace(raw)
+                sent += sum(len(t) for _, t in c)
             wav = tmp / f"c{i:03d}.wav"
             ff("-i", str(raw), "-af", TRIM, "-ar", str(SAMPLE_RATE), "-ac", "1", str(wav))
             parts.append(wav)
