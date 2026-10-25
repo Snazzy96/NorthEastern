@@ -52,7 +52,7 @@ RELS = [
 ]
 
 UML = [
-    "Figure 2 is the same model as a UML class diagram. Attributes get data types and multiplicities, so a nullable attribute shows as [0..1]. Association multiplicities sit at the far end of the line, the same spot the look-across EER numbers use, so the two diagrams agree number for number. The weak entity types become compositions with a qualifier (unitNumber, attemptNo), because a unit can't outlive its property and an attempt can't outlive its ticket. The two many-to-many relationships with attributes become association classes, and the specialization becomes a generalization marked {complete, overlapping}. Rules the EER diagram can't draw are written as Object Constraint Language (OCL) invariants in the note (" + L3 + ").",
+    "Figure 2 is the same model as a UML class diagram. Attributes get data types and multiplicities, so a nullable attribute shows as [0..1]. Association multiplicities sit at the far end of the line, the same spot the look-across EER numbers use, so the two diagrams line up. The weak entity types become compositions with a qualifier (unitNumber, attemptNo), because a unit can't outlive its property and an attempt can't outlive its ticket. The qualified ends read 0..1, since a property plus one unit number points to at most one unit. The two many-to-many relationships with attributes become association classes, and the specialization becomes a generalization marked {total; overlap}. UML has no key attributes, so uniqueness (like the QR code) and the rules the EER diagram can't draw are written as Object Constraint Language (OCL) invariants in the note (" + L3 + ").",
 ]
 
 MAPPING = [
@@ -61,7 +61,7 @@ MAPPING = [
 ]
 
 NORMAL = [
-    "Normalization checks for redundancy that causes insertion, deletion, and update anomalies (" + L6 + "). The clearest way to show it is the landlord's spreadsheet from Milestone 1, one row per ticket with the unit, address, tenant, vendor phone, photo links, and quote lines. That sheet isn't in first normal form (1NF), because the photo and line item cells hold lists. Moving them into rows keyed on ticket and line number fixes 1NF, but then the ticket's description and status depend on TicketID alone, only part of the key, so second normal form (2NF) splits ticket facts from line facts. The ticket table still isn't in third normal form (3NF), because TicketID determines VendorID and VendorID determines the vendor's phone, a transitive dependency. That's the update anomaly from Milestone 1, a vendor's new number has to be fixed on every ticket row. Splitting out each determinant with its dependents gives Table 1.",
+    "Normalization checks for redundancy that causes insertion, deletion, and update anomalies (" + L6 + "). The clearest way to show it is the landlord's spreadsheet from Milestone 1, one row per ticket with the unit, address, tenant, vendor phone, photo links, and quote lines. That sheet isn't in first normal form (1NF), because the photo and quote line cells hold lists. Following the chapter's 1NF step, each list moves into its own relation with TicketID as a foreign key, photos as (TicketID, PhotoURL) and quote lines as (TicketID, VendorID, LineNo, VendorPhone, ItemDescription, LineAmount). The quote line relation isn't in second normal form (2NF), because VendorPhone depends on VendorID alone, only part of the key, so vendor facts move out. The ticket relation still isn't in third normal form (3NF), because TicketID determines the assigned VendorID and VendorID determines the vendor's phone, a transitive dependency. That's the update anomaly from Milestone 1. Splitting out each determinant with its dependents, and giving each quote its own key, gives Table 1.",
     "I also checked each relation in Table 1 against its functional dependencies, and the only determinants are candidate keys, so they're in Boyce-Codd normal form (BCNF). Two cases look like violations but aren't. In UNIT, QRCode determines the property and unit number, but QRCode is itself a candidate key. In LANDLORD_VENDOR, {LandlordID, CallOrder} determines VendorID, but that pair is a second candidate key, since one landlord can't have two vendors in the same spot. TICKET.Trade isn't a transitive dependency through the vendor either, it's the job's category, and a handyman can take a plumbing job.",
 ]
 
@@ -98,17 +98,17 @@ T1_NOTE = ("Primary key columns are underlined and foreign keys are in italics. 
            "The derived FinalCost is computed from INVOICE when it's queried, not stored.")
 
 T2 = [
-    ("1", "Each landlord owns at least one property, each property has at least one unit, each vendor works for at least one landlord", "A minimum of one on the many side. Foreign keys only enforce the one side", "Create a landlord with their first property and unit in one transaction. Vendors are only added from a landlord's list"),
+    ("1", "At least one property per landlord, one unit per property, and one landlord per vendor", "A minimum of one on the many side. Foreign keys only enforce the one side", "Create a landlord with a first property and unit in one transaction, add vendors only from a landlord's list"),
     ("2", "Every user is a landlord, tenant, or vendor (total specialization)", "Nothing forces an APP_USER row to have a subclass row", "Create the user and the role row in one transaction"),
     ("3", "A reporting tenant must live in the ticket's unit", "Compares two paths, TICKET to UNIT and TENANT to UNIT", "Trigger on TICKET insert (OCL tenantLivesThere)"),
-    ("4", "A ticket is only offered to vendors on that landlord's list", "Compares DISPATCH_ATTEMPT to LANDLORD_VENDOR through UNIT and PROPERTY", "Trigger on DISPATCH_ATTEMPT insert (OCL onLandlordList)"),
+    ("4", "A ticket is only offered to vendors on that landlord's list", "Path from DISPATCH_ATTEMPT to LANDLORD_VENDOR runs through UNIT and PROPERTY", "Trigger on DISPATCH_ATTEMPT insert (OCL onLandlordList)"),
     ("5", "The assigned vendor must have accepted an attempt, and only one attempt per ticket can be accepted", "Crosses TICKET and DISPATCH_ATTEMPT rows", "Trigger on update of AssignedVendorID and Response (OCL assignedAccepted)"),
     ("6", "An invoice must come from the ticket's assigned vendor", "INVOICE relates to TICKET and VENDOR separately", "Trigger on INVOICE insert (OCL billedByAssigned)"),
-    ("7", "Amounts above zero, rating 1 to 5, EstLow no more than EstHigh, ResolvedAt after ReportedAt, RespondedAt after OfferedAt", "Rules on values, not structure, EER has no place for them", "CHECK constraints"),
+    ("7", "Amounts above zero, rating 1 to 5, EstLow up to EstHigh, times in order", "Rules on values, not structure, EER has no place for them", "CHECK constraints"),
     ("8", "Urgency, status, response, and invoice status come from fixed lists", "Domain rule", "CHECK ... IN (list) constraints"),
     ("9", "Quote line items add up to the quote amount", "A sum across rows", "Checked when the quote is saved, and reported in a query"),
-    ("10", "Attempt numbers run 1, 2, 3 within a ticket, and a vendor who passes or doesn't reply in time is replaced by the next one on the list", "Sequence and timing across rows", "Dispatch logic assigns the next number and the next vendor"),
-    ("11", "Emergencies go out without approval if the landlord doesn't answer in time, gas, fire, and carbon monoxide never go to a vendor, and costs over the spending limit need approval", "Business process and time rules from Milestone 1", "Dispatch logic in the application"),
+    ("10", "Attempts numbered 1, 2, 3 per ticket, and a vendor who passes or times out is replaced by the next one", "Sequence and timing across rows", "Dispatch logic assigns the next number and the next vendor"),
+    ("11", "Emergencies skip approval if the landlord doesn't answer in time, gas, fire, and carbon monoxide never go to a vendor, costs over the limit need approval", "Business process and time rules from Milestone 1", "Dispatch logic in the application"),
 ]
 
 REFS = [
@@ -247,7 +247,7 @@ def figure(num, title, img, note_text):
     p = para(title, italic=True, indent=False, keep_next=True, single=True)
     p.paragraph_format.space_after = Pt(4)
     pic = para(indent=False, single=True, align=CENTER, keep_next=True)
-    pic.add_run().add_picture(img, width=Inches(6.3))
+    pic.add_run().add_picture(img, width=Inches(6.0))
     n = note(note_text)
     n.paragraph_format.keep_together = True
     n.paragraph_format.space_after = Pt(12)
@@ -291,7 +291,7 @@ h1("Logical (Relational) Model")
 h2("Mapping Steps")
 body(MAPPING)
 figure(2, "HomeRelay UML Class Diagram", "m2_uml.png",
-                 "Multiplicities sit at the far end of each association and match the EER cardinalities in Figure 1. Filled diamonds are compositions, "
+                 "Multiplicities sit at the far end of each association and match Figure 1, except the qualified ends, which read 0..1 because one owner plus one qualifier value gives at most one part. Filled diamonds are compositions, "
                  "and the boxes beside them are qualifiers. WorksWith and PreferredAt are association classes. The note lists OCL invariants for rules the diagram can't draw.")
 
 

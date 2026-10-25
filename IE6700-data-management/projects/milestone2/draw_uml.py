@@ -27,25 +27,25 @@ def poly(pts, dashed=False):
 
 
 # ---------- classes ----------
-u.uml_class("AppUser", 17, 27.4, ["- userID: Integer {id}", "- name: String", "- phone: String", "- email: String"])
+u.uml_class("AppUser", 17, 27.4, ["- userID: Integer", "- name: String", "- phone: String", "- email: String"])
 u.uml_class("Tenant", 4, 21, ["- isActive: Boolean"])
 u.uml_class("Landlord", 16, 21, ["- subscriptionStatus: String", "- spendingLimit: Decimal [0..1]", "- approvalRequired: Boolean"])
 u.uml_class("Vendor", 31.9, 21, ["- trade: String", "- afterHours: Boolean"], min_w=4.6)
-u.generalization("AppUser", ["Tenant", "Landlord", "Vendor"], "{complete, overlapping}", bus_y=24.0)
+u.generalization("AppUser", ["Tenant", "Landlord", "Vendor"], "{total; overlap}", bus_y=24.0)
 
 u.uml_class("WorksWith", 24.3, 18.6, ["- callOrder: Integer"])
-u.uml_class("Property", 16, 13.4, ["- propertyID: Integer {id}", "- propertyName: String [0..1]", "- street: String", "- city: String",
+u.uml_class("Property", 16, 13.4, ["- propertyID: Integer", "- propertyName: String [0..1]", "- street: String", "- city: String",
                                    "- state: String", "- zip: String"])
 u.uml_class("PreferredAt", 26.0, 13.4, ["- priority: Integer"])
-u.uml_class("Unit", 4, 13.4, ["- unitNumber: String", "- qrCode: String {unique}", "- occupied: Boolean"])
-u.uml_class("Ticket", 6, 2.4, ["- ticketID: Integer {id}", "- description: String", "- photos: String [0..*]", "- trade: String",
+u.uml_class("Unit", 4, 13.4, ["- unitNumber: String", "- qrCode: String", "- occupied: Boolean"])
+u.uml_class("Ticket", 6, 2.4, ["- ticketID: Integer", "- description: String", "- photos: String [0..*]", "- trade: String",
                                "- urgency: String", "- status: String", "- estLow: Decimal [0..1]", "- estHigh: Decimal [0..1]",
                                "- /finalCost: Decimal [0..1]", "- reportedAt: DateTime", "- resolvedAt: DateTime [0..1]", "- rating: Integer [0..1]"])
 u.uml_class("DispatchAttempt", 18, 5.0, ["- attemptNo: Integer", "- offeredAt: DateTime", "- response: String [0..1]",
                                          "- respondedAt: DateTime [0..1]", "- showedUp: Boolean [0..1]"])
-u.uml_class("Quote", 18, -0.2, ["- quoteID: Integer {id}", "- quoteAmount: Decimal", "- quoteStatus: String",
+u.uml_class("Quote", 18, -0.2, ["- quoteID: Integer", "- quoteAmount: Decimal", "- quoteStatus: String",
                                 "- expiresOn: Date [0..1]", "- lineItems: LineItem [0..*]"])
-u.uml_class("Invoice", 18, -5.0, ["- invoiceID: Integer {id}", "- invoiceAmount: Decimal", "- invoiceDate: Date", "- invoiceStatus: String"])
+u.uml_class("Invoice", 18, -5.0, ["- invoiceID: Integer", "- invoiceAmount: Decimal", "- invoiceDate: Date", "- invoiceStatus: String"])
 
 T, L, V, P, U = box("Tenant"), box("Landlord"), box("Vendor"), box("Property"), box("Unit")
 K, D, Q, I = box("Ticket"), box("DispatchAttempt"), box("Quote"), box("Invoice")
@@ -66,7 +66,7 @@ mult(P["r"] + 0.35, 14.95, "*"); mult(30.3, V["b"] - 0.35, "*"); label(23.0, 14.
 poly([(26.0, 14.6), (26.0, PA["t"])], dashed=True)
 
 # property <>-- unit, qualified by unitNumber
-u.assoc("Property", "Unit", "1", "1..*", compose_at="Property", qualifier=("Property", "unitNumber"),
+u.assoc("Property", "Unit", "1", "0..1", compose_at="Property", qualifier=("Property", "unitNumber"),
         start=(P["l"], 13.4), end=(U["r"], 13.4), side=-1)
 
 # tenant lives in unit
@@ -82,7 +82,7 @@ poly([(T["l"], 20.6), (0.2, 20.6), (0.2, 3.6), (K["l"], 3.6)])
 mult(T["l"] - 0.45, 20.95, "0..1"); mult(K["l"] - 0.35, 3.95, "*"); label(0.2, 9.0, "reports")
 
 # ticket <>-- dispatch attempt, qualified by attemptNo
-u.assoc("Ticket", "DispatchAttempt", "1", "*", compose_at="Ticket", qualifier=("Ticket", "attemptNo"),
+u.assoc("Ticket", "DispatchAttempt", "1", "0..1", compose_at="Ticket", qualifier=("Ticket", "attemptNo"),
         start=(K["r"], 4.6), end=(D["l"], 4.6))
 
 # ticket -- quote, ticket -- invoice
@@ -107,6 +107,7 @@ u.note(23.2, 29.7, "OCL constraints\n"
                    "  self.dispatchAttempt->exists(a | a.vendor = self.vendor and a.response = 'accept')\n"
                    "context DispatchAttempt inv onLandlordList:\n  self.ticket.unit.property.landlord.vendor->includes(self.vendor)\n"
                    "context Invoice inv billedByAssigned: self.vendor = self.ticket.vendor\n"
-                   "context Ticket inv estRange: self.estLow <= self.estHigh")
+                   "context Ticket inv estRange: self.estLow <= self.estHigh\n"
+                   "context Unit inv uniqueQR: Unit.allInstances()->isUnique(qrCode)", w=15.6)
 u.save("m2_uml.png")
 print("uml done")
