@@ -1,0 +1,328 @@
+# Part 4: Building an Entity Relationship Model From a Story
+# v2 beginner rewrite of episode 3. Weak entities, weak versus existence dependent, relationship attributes, recursive, ternary versus three binaries, the four limits, the build method.
+
+MAYA: Picture a small coffee chain in Busan. Three branches. It's made up, so let's call it Harbor Roast.
+SAM: Okay. I like coffee. I'm in.
+MAYA: The owner buys beans from two roasters. She tracks it all in a spreadsheet with three tabs.
+SAM: Three tabs. Sounds organized.
+MAYA: It looks organized. Tab one says which roaster sells which bean. Tab two says which bean goes to which branch. Tab three says which roaster delivers to which branch.
+SAM: Okay, three lists. Got it.
+MAYA: Then one Monday, the Seomyeon branch gets a bad batch of Ethiopian beans. She opens the spreadsheet to find out who shipped it.
+SAM: And?
+MAYA: Both roasters sell Ethiopian. Both roasters deliver to Seomyeon. So the spreadsheet can't tell her which one sent Ethiopian to Seomyeon.
+SAM: Damn. So she's calling both roasters like, hey, was it you?
+MAYA: Exactly. And here's the thing. Every line in that spreadsheet is true. The one fact she needs is just gone.
+SAM: So what went wrong?
+MAYA: It's not a spreadsheet problem. It's a modeling problem. She had a fact about three things, roaster, bean, and branch. And she stored it as three facts about two things.
+SAM: Okay. I don't fully get that yet, but I can feel it.
+MAYA: Good, because we'll come back to it slowly. Today is part four. We're building an entity relationship model, the E R model, from a story.
+SAM: Remind me what the entity relationship model, the E R model, is. In one line.
+MAYA: It's the boxes and diamonds picture of a business. Boxes are things, like customer or branch. Diamonds are how those things connect.
+SAM: Okay. So what does the exam want from this part?
+MAYA: Practice Set one tells us. You'll get a business story, and you'll build the entity relationship model, the E R model, from it. You'll also take positions, like one three way relationship versus three two way ones. And every choice needs a reason. No reason, no marks.
+SAM: Alright. Where do we start?
+MAYA: With something called a weak entity.
+SAM: Weak entity. Sounds like an insult.
+MAYA: It kind of is. Let me start with mail. Say you write a letter to apartment two B. No building name, no street. Just two B.
+SAM: That letter goes nowhere. Every building in Korea has a two B.
+MAYA: Right. Two B, by itself, points at nothing. It only means something once you know which building.
+SAM: Okay, that makes sense.
+MAYA: That's the whole idea. A weak entity is a thing that can't be identified by itself. It needs a parent thing to finish its name.
+SAM: So the apartment is weak, and the building is the parent.
+MAYA: Yes. Now the textbook term. The book says a strong entity type has a key attribute type of its own. A key is the thing that picks out exactly one of them, like a student I D. A weak entity type has no key of its own.
+SAM: So a strong one has its own I D. A weak one doesn't.
+MAYA: That's it. Strong, own key. Weak, no key of its own.
+SAM: So what does the weak one do instead?
+MAYA: It borrows. It borrows part of its key from the parent. The book calls that parent the owner entity type.
+SAM: Owner. So the building is the owner of the apartment.
+MAYA: Right. Next word. Partial key.
+SAM: Hold on. Slower. I'm already juggling owner.
+MAYA: Fair. Think of a movie theater. Your ticket says seat F twelve. Every theater in the building has a seat F twelve.
+SAM: Sure.
+MAYA: So F twelve picks out one seat, but only inside one theater. That's a partial key. It identifies the thing only inside its owner.
+SAM: So two B is the partial key. It works, but only inside one building.
+MAYA: Exactly. Now the full key. The full key is the owner's key plus the partial key. Building I D plus two B. Theater number plus F twelve.
+SAM: Owner's key plus the partial key. That's the full name.
+MAYA: Right. And one last word. The line that ties the apartment to its building is a relationship. The book calls it the identifying relationship. Because it's the relationship that gives the weak thing its identity.
+SAM: Okay. Let me say all of it back. The weak entity has no key of its own. It has an owner. It has a partial key that only works inside the owner. The full key is owner key plus partial key. And the identifying relationship connects them.
+MAYA: Perfect. That's the core of weak entities.
+SAM: How do I draw it?
+MAYA: Two things get doubled. The weak entity gets a double rectangle, a box inside a box. And the identifying relationship gets a double diamond.
+SAM: Double box, double diamond.
+MAYA: Then the underlines. In this course's notation, the partial key gets a solid underline. And the owner's key, copied onto the weak entity, gets a dashed underline.
+SAM: Wait, say that again. Which one's dashed?
+MAYA: The borrowed one is dashed. Think of dashed as a dotted line on a form. That's the part you copied from somewhere else. The partial key is the weak entity's own piece, so it's solid.
+SAM: Borrowed is dashed. Own piece is solid.
+MAYA: That's the one to remember. People swap them on exams.
+SAM: So far, then. Weak means no key of its own. It borrows from an owner. Double box, double diamond, dashed underline on the borrowed key.
+MAYA: That's the recap. Now the numbers on the lines, because this is where homework one went sideways.
+SAM: Yeah. Cardinality. I got that backwards.
+MAYA: Here's the rule for this course. You read cardinality by looking across. The min to max written next to an entity counts that entity. It counts it for one instance on the other side.
+SAM: Say that like I'm five.
+MAYA: The number sits next to the thing being counted. So the spoken sentence is always, each other thing has min to max of this thing.
+SAM: Give me the hotel one. I know it's coming.
+MAYA: It's the textbook slide. Room, belongs to, hotel. Next to hotel, it says exactly one, written one dot dot one. Next to room, it says zero to N.
+SAM: Okay.
+MAYA: The exactly one sits next to hotel. So it counts hotels. Each room has exactly one hotel.
+SAM: And the zero to N sits next to room, so it counts rooms. Each hotel has zero to N rooms.
+MAYA: Perfect. So now for a weak entity. Where does the exactly one go?
+SAM: Next to the room. Because the room is the one that needs exactly one owner.
+MAYA: No. That's the trap, and it's exactly the homework habit. Ask yourself what you're counting. You're counting owners. So the exactly one sits next to the owner.
+SAM: Oh. Because the number sits next to the thing being counted.
+MAYA: Right. Each room has exactly one hotel. Each apartment has exactly one building. The N goes next to the weak entity, because one owner can have many of them.
+SAM: Exactly one next to the owner, because I'm counting owners.
+MAYA: Write that sentence on the exam word for word. Look across. The number sits next to the thing being counted.
+SAM: So far, then. Weak entity, double box, double diamond. Dashed line on the borrowed key. And the exactly one goes next to the owner.
+MAYA: You've got it. Now a trap that catches almost everybody.
+SAM: Go.
+MAYA: Here's your one HomeRelay moment. In your app, a tenant files a repair request for their apartment. Can that repair request exist without the apartment?
+SAM: No. A repair for nothing makes no sense. So the repair request is weak, right?
+MAYA: That is the most common wrong answer in this whole chapter. Does the repair request have its own request number?
+SAM: Yeah. Every request gets a number.
+MAYA: Then it's strong. It can't exist without its apartment, sure. But it can be identified on its own.
+SAM: So there's two different ideas hiding in there.
+MAYA: Yes. Let me split them with a gym analogy. Your gym membership can't exist without the gym. If the gym closes, the membership dies. But your membership card has its own number. So nobody needs the gym's name to find you.
+SAM: So the membership depends on the gym to live, but not to be found.
+MAYA: Beautiful. The book's term for depends on it to live is existence dependent. It means the thing can't exist without the other thing.
+SAM: Existence dependent. Can't live alone.
+MAYA: Right. And weak is about being found. No key of its own. The professor's slide says it like this. A weak entity type is always existence dependent on its owner. But not the other way around.
+SAM: Give me his example.
+MAYA: A purchase order. It can't exist without its supplier. But it has its own purchase order number. So it's existence dependent, and it is not weak.
+SAM: So the test is, does it have its own key. Not, can it live alone.
+MAYA: Exactly. Weak is about identification. Existence dependency is about survival. Every weak entity is dependent. Plenty of dependent entities are not weak.
+SAM: You know where I see this at work? Target records get updated over time. Update one, update two, update three.
+MAYA: Good one, and keep it at that level. This is how you'd explain it in an interview. If updates are numbered within each record, then update three means nothing alone. Update three of which record?
+SAM: So the update is weak. The record is the owner.
+MAYA: Right. The full key is record I D plus update number. And each update has exactly one record, so the exactly one sits next to the record.
+SAM: And if every update got its own global I D?
+MAYA: Then it's strong, but still existence dependent. Either design works. In an interview, or on the exam, say which one you picked and why. That shows you know the difference.
+SAM: So far. Weak means no key of its own. Existence dependent means can't live alone. Weak is always dependent, but dependent isn't always weak.
+MAYA: That's the recap. Next idea. Facts that live on the diamond.
+SAM: The diamond is the relationship. So a fact on the diamond is a fact about the connection?
+MAYA: Exactly. Think about school. Your grade in statistics. Is that a fact about you?
+SAM: Kind of. It's my grade.
+MAYA: But you take five classes. Which grade do we store on you?
+SAM: Oh. None of them, really.
+MAYA: Right. Is it a fact about the statistics class? No, thirty students take it. The grade belongs to you in that class. The pair.
+SAM: So the grade lives on the connection between me and the class.
+MAYA: Yes. The book calls that an attribute of a relationship type. A fact that describes the pair, not either side alone.
+SAM: Give me the textbook one.
+MAYA: Employee works on project. The attribute is hours. Is hours a fact about the employee?
+SAM: Sure. How many hours she works.
+MAYA: Wrong. Same as the grade. If she works on three projects, which hours do you store? Hours belongs to this employee on this project. The professor called it a combined property of the participants. So it goes on the diamond.
+SAM: Okay. Same move as my grade.
+MAYA: Now one more rule, straight off the professor's slide. Sometimes the fact can move off the diamond onto a box.
+SAM: When?
+MAYA: Say the relationship is one to one, or one to many. Then the attribute can be migrated onto one of the entities. If it's many to many, it has to stay on the relationship.
+SAM: Why can it move in the one to many case? Slower.
+MAYA: Picture a barista who works at exactly one branch. Her start date at that branch. How many values does she have?
+SAM: One. She only has one branch.
+MAYA: Right. The entity on the many side takes part in at most one instance. So her start date has one value per barista, and it could sit on barista. The professor added that keeping it on the relationship is often clearer anyway.
+SAM: And many to many, no choice.
+MAYA: No choice. My grade, many students, many classes. It stays on the diamond.
+SAM: So far. A fact about the pair goes on the diamond. One to one or one to many, it can move. Many to many, it stays.
+MAYA: Perfect. Next. Recursive relationships.
+SAM: That's employee supervises employee?
+MAYA: Right. Think of your phone contacts. Some of those contacts are your family. Your mom is a contact. You're a contact in her phone. Same kind of thing on both ends.
+SAM: Person related to person.
+MAYA: Exactly. In a diagram, that's one box with a relationship that loops back to itself. The book calls it a recursive relationship. It's also called unary, degree one, because only one entity type takes part.
+SAM: Recursive. Loops back to the same box.
+MAYA: Right. And here's the problem. Both lines hit the same box. So which end is the boss?
+SAM: You can't tell.
+MAYA: So you must label the roles. The textbook writes them in the two halves of the diamond. Supervisor on one side, supervised on the other.
+SAM: Roles. The name tags for each end.
+MAYA: Good way to say it. Without roles, nobody can read it.
+SAM: And the numbers? Same look across rule?
+MAYA: Same rule, read by role. The number on the supervisor line counts supervisors. So each employee has zero to one supervisor.
+SAM: Why zero?
+MAYA: Because the top boss reports to nobody. Then the number on the supervised line counts subordinates. So each employee supervises zero to N people.
+SAM: So the trap is putting exactly one on the supervisor line.
+MAYA: Yes. That forgets the boss. Scenarios love the phrase, except the head of department. That phrase is the zero.
+SAM: So the except is the whole question.
+MAYA: Usually, yes. Read the exceptions twice.
+SAM: So far. Recursive means one box looping back. You label the roles. And the except in the story gives you the zero.
+MAYA: That's the recap. Now the big one. The coffee spreadsheet.
+SAM: Finally.
+MAYA: First, one word. The book calls a relationship between three entity types a ternary relationship. Ternary means three. One diamond, three lines.
+SAM: Ternary. Three things in one diamond.
+MAYA: Right. Now the textbook story. Two projects. Project one uses a pencil and a pen. Project two uses a pen.
+SAM: Okay.
+MAYA: Supplier Peters supplies the pencil for project one, and the pen for project two. Supplier Johnson supplies the pen for project one.
+SAM: Hold on. Slower. Names, pens, projects, I'm lost.
+MAYA: Fair. Here are just the three true facts. One, Peters, pencil, project one. Two, Peters, pen, project two. Three, Johnson, pen, project one.
+SAM: Okay. Three facts. Each one has a supplier, a product, and a project.
+MAYA: Right. Now I'll split them into pairs, like the coffee owner did. First pair, supplier and product. Peters does pencils and pens. Johnson does pens.
+SAM: Okay.
+MAYA: Second pair, product and project. Project one uses pencils and pens. Project two uses pens.
+SAM: Okay.
+MAYA: Third pair, supplier and project. Peters works with both projects. Johnson works with project one.
+SAM: Okay, three pair lists.
+MAYA: Now. Who supplied the pen for project one?
+SAM: Pen suppliers, Peters and Johnson. Project one suppliers, Peters and Johnson. So, I can't tell. Shit.
+MAYA: That's the answer. The slide calls it loss of semantics. Every pair is true, and the triple is gone.
+SAM: That's the coffee thing exactly.
+MAYA: And it happens in real life. In November twenty eighteen, right before Thanksgiving, American health officials told people to throw out all romaine lettuce. There was an E coli outbreak, and they couldn't quickly trace which farms the bad lettuce came from.
+SAM: All of it? Every head of romaine in the country?
+MAYA: All of it. Tracing food means keeping one fact about three things. This farm, this batch, this store. Lose the link between them, and you throw out everything.
+SAM: That's the bad batch at Seomyeon, but national.
+MAYA: Right. Now, your work brain is going to object.
+SAM: Yeah. In Power Query I'd just merge the three tables back together.
+MAYA: Run that merge in your head. Supplier with product, then with project. Who does it say supplied the pen for project one?
+SAM: Peters, pen, project one. And Johnson, pen, project one.
+MAYA: Peters, pen, project one. A row that never happened.
+SAM: Oh, that's nasty. It looks totally real.
+MAYA: This is a great interview talking point, by the way. You built a big Power Query pipeline pulling from many sources. You can say, if you flatten a three way fact into pair lookups, the merge invents rows. That's why you keep the three way fact together.
+SAM: Yeah, I'd say that in an interview.
+MAYA: And it's also the written exam move. List the real rows. Build the three pair tables. Then show the question you can't answer, and the fake row the join creates. The location manager question in Practice Set one is exactly this shape.
+SAM: So when are three pairs fine?
+MAYA: When each fact really is about two things. The textbook's two way version has a relationship called can supply, between supplier and product. That's a genuine pair fact. Peters is able to sell pens, no project needed.
+SAM: So the test is?
+MAYA: Ask, does this fact need all three to be true? If yes, ternary. If each piece stands on its own, use the pairs. The book calls those binary relationships, two things each.
+SAM: Okay. Now numbers. How do I read cardinality on a ternary? There's three numbers.
+MAYA: The professor's trick from office hours. Fix two, count the third.
+SAM: Meaning what?
+MAYA: Cover two boxes with your hands. Then ask, how many of the third? The number next to supplier answers this. For one product and one project, how many suppliers?
+SAM: So it's the same look across rule. The other side is just a pair now.
+MAYA: Exactly. His example is instructor, course, semester. For one instructor and one course, zero to N semesters.
+SAM: Okay.
+MAYA: For one course in one semester, one to N instructors. And for one instructor in one semester, zero to N courses.
+SAM: Cover two, count the third.
+MAYA: Right. And attributes, like quantity and due date in the pen story, go on the ternary diamond. Quantity is for this supplier, this product, this project. A fact about the triple lives on the triple.
+SAM: Same as my grade. Just three things instead of two.
+MAYA: Exactly. One last piece. Some database tools can't draw a ternary.
+SAM: Then what?
+MAYA: Then you turn it into a weak entity. Call it SUPPLY. Its key combines the keys of all three. Supplier number, product number, project number.
+SAM: So it's weak with three owners.
+MAYA: Yes. It's existence dependent on all three owners. Same information, nothing lost.
+SAM: So far. A ternary is one fact about three things. Three pairs lose it, and the merge invents fake rows. Fix two, count the third. And facts about the triple go on the triple.
+MAYA: That's the recap. Next, what the diagram can't say.
+SAM: There's stuff it can't say?
+MAYA: Four families of rules, straight off the professor's slides. We'll take them one at a time.
+SAM: One at a time. Thank you.
+MAYA: Family one, temporal constraints. Think of a photo of a parking lot. You can see which cars are parked. You can't see who arrived first.
+SAM: Because it's a photo.
+MAYA: Right. The professor's line is that the entity relationship model, the E R model, is a snapshot. It has no clock. So rules about time can't be drawn.
+SAM: Give me an example.
+MAYA: A project must be assigned to a department after one month. Or an employee can't return to a department they used to manage. Both are about time.
+SAM: Temporal, time rules. Got it. Two?
+MAYA: Family two, consistency across multiple relationship types. Think of your car insurance and your car registration. Two separate papers. Nothing forces them to list the same address.
+SAM: Yeah, mine probably don't match.
+MAYA: The diagram version. An employee should work in the department they manage. Works in is one diamond. Manages is another diamond. Nothing forces them to agree.
+SAM: So two diamonds can't check each other.
+MAYA: Right. Cardinality counts. It never compares.
+SAM: Okay. Three?
+MAYA: Family three, domains. A domain is the list of allowed values. Like a gym form where age must be a number above zero.
+SAM: Domains. Allowed values.
+MAYA: Right. Hours must be positive. Wine type must be red, white, or sparkling. Domains aren't drawn.
+SAM: And four?
+MAYA: Family four, functions. A function is a calculation. Average number of projects per employee. Which supplier charges the most.
+SAM: So math isn't structure.
+MAYA: Exactly. That's a calculation, not structure.
+SAM: So what do I do with these four? Shrug?
+MAYA: You write them as notes under the diagram. Business rules, one line each, with why the diagram can't hold it.
+SAM: What about end date after start date?
+MAYA: Good catch. A rule like end date on or after start date goes in that list too. And the book files it under temporal. Not domain.
+SAM: So far. Four families. Temporal, time rules. Consistency across relationships, two diamonds can't compare. Domains, allowed values. Functions, calculations. All four become notes.
+MAYA: Perfect recap. Now the method.
+SAM: Good. Because somebody hands me a paragraph and I freeze.
+MAYA: The textbook has a nine step list. I'll squeeze it into four moves. Move one. Nouns are entity candidates. Underline them.
+SAM: Nouns, boxes.
+MAYA: Move two. Verbs are relationships. Supplies, trains, works at. For each verb, ask the degree. Two things, or three?
+SAM: Verbs, diamonds. Two or three.
+MAYA: Move three. Details become attributes. For each one ask, does this describe one entity, or the pair? Then mark the keys.
+SAM: Details, attributes. One thing or the pair.
+MAYA: Move four, the checks. Cardinality both directions. One or many, and can it be zero? Then the weak check. Does anything lack a key of its own? Last, write the notes, the rules the diagram can't show.
+SAM: Nouns, verbs, details, checks.
+MAYA: That's it. Now we do it live. I read, you build.
+SAM: Oh no. Okay.
+MAYA: Harbor Roast has three branches. Each branch has a branch number, a name, and an address. Each barista works at exactly one branch.
+SAM: Okay.
+MAYA: Every barista is trained by a more senior barista, except the head barista.
+SAM: There's an except. I heard it.
+MAYA: Each branch has espresso machines, numbered machine one, machine two, within the branch.
+SAM: Within. Got it.
+MAYA: The chain buys beans from roasters. For each bean, each branch buys from exactly one roaster. And the price per kilo is agreed for that branch.
+SAM: Okay. Nouns. Branch, barista, machine, bean, roaster.
+MAYA: Any of those weak?
+SAM: Machine. Machine one exists at every branch. So machine number is the partial key. Branch is the owner. The full key is branch number plus machine number. Double box, double diamond.
+MAYA: Cardinality on that. Look across.
+SAM: Exactly one next to branch, because each machine has exactly one branch. And next to machine, one to N. Every coffee shop has at least one espresso machine.
+MAYA: A coffee shop with no espresso machine is a bakery. One to N is defensible, and you say why. Verbs.
+SAM: Works at. Barista and branch. Each barista has exactly one branch, so exactly one next to branch. Each branch has one to N baristas, so one to N next to barista.
+MAYA: Good. Trains?
+SAM: Recursive on barista. Roles, trainer and trainee. Each barista has zero to one trainer. Zero, because of the head barista. And each barista trains zero to N people.
+MAYA: You caught the except. Now the beans.
+SAM: Roaster supplies bean to branch. That's three things. And the price per kilo is for that branch, so it's about all three at once. Ternary, price on the diamond.
+MAYA: Which number enforces, each branch buys each bean from exactly one roaster?
+SAM: Fix two, count the third. One bean, one branch, how many roasters? Exactly one. So exactly one next to roaster.
+MAYA: That's it. Zero to N next to the other two. And that fixes the bad batch from the cold open. Now the notes.
+SAM: The price can't be negative.
+MAYA: Domain, good. Give me a cross relationship one.
+SAM: A trainer should work at the same branch as the trainee. That's trains and works at. Two diamonds. Can't compare. Note.
+MAYA: Beautiful. Add a temporal one. A new barista can't work alone for two weeks. And a function, which roaster is cheapest. All four families, all notes.
+SAM: That was actually kind of fun.
+MAYA: One quick speed round, everyday stuff. A courier company sends one of its drivers to deliver an order, on a date.
+SAM: Order, courier company, driver. Three things in one fact. Ternary, with the date on the diamond.
+MAYA: And a note?
+SAM: The driver has to work for that courier company. That's two different paths. Can't compare. Note.
+MAYA: You've got the method. Let's do the full recap of the whole part before the traps.
+SAM: Okay. One, weak entity. No key of its own, borrows from an owner. Double box, double diamond, dashed underline on the borrowed key, exactly one next to the owner.
+MAYA: Two.
+SAM: Weak isn't the same as existence dependent. Own key means not weak, however dependent it is.
+MAYA: Three.
+SAM: A fact about the pair goes on the diamond. It can move for one to one and one to many. Never for many to many.
+MAYA: Four.
+SAM: Recursive needs roles. The except gives the zero.
+MAYA: Five.
+SAM: Ternary, one fact about three things. Pairs lose it. Fix two, count the third.
+MAYA: And six.
+SAM: Four things the diagram can't say. Temporal, consistency across relationships, domains, functions. Those become notes.
+MAYA: That's the whole part. Now, exam traps. I'm going to let you walk into them.
+SAM: Trap one. A permit can't exist without a production, so a permit is weak.
+MAYA: Wrong. Does it have its own permit number? Then it's strong. It's existence dependent, not weak. Weak means no key of its own.
+SAM: Trap two. On a weak entity, the exactly one goes next to the weak entity.
+MAYA: Wrong spot. You're counting owners, so it sits next to the owner. Each room has exactly one hotel.
+SAM: Trap three. You can always rebuild a ternary by joining the three pairs back together.
+MAYA: Wrong. The join returns every combination the pairs allow, including rows that never happened. Peters, pen, project one. Information is lost, and you prove it with rows.
+SAM: Trap four. Employee works on project is many to many, but I'll put hours on employee to keep it simple.
+MAYA: Wrong. Many to many, it stays on the relationship. Only one to one or one to many lets you migrate it.
+SAM: Trap five. If a rule's tricky, put it in the notes. Safer.
+MAYA: Wrong, and that's what cost points on Discussion four. If it can be drawn, draw it.
+SAM: Like what?
+MAYA: Every building has at least one apartment? That's a minimum of one. Draw it. A comment can't exist without its post, and it's numbered within the post? Weak entity. Draw it. Notes are only for what truly can't be drawn. Temporal rules, cross relationship consistency, domains, and functions.
+SAM: Okay. Cheat sheet. What goes on the two pages from today?
+MAYA: Five lines. Line one. Weak means no key of its own. Double box, double diamond, dashed underline on the borrowed owner key, exactly one next to the owner.
+SAM: Line two.
+MAYA: Weak is always existence dependent, not the reverse. Purchase order has its own number, so it's not weak.
+SAM: Line three.
+MAYA: Ternary test. Does the fact need all three? Three binaries lose it. Show the rows and the fake join row. Fix two, count the third.
+SAM: Line four.
+MAYA: Relationship attributes can migrate in one to one and one to many. Never in many to many.
+SAM: Line five.
+MAYA: Entity relationship modeling, E R modeling, can't say temporal, cross relationship consistency, domains, or functions. Note those, draw the rest.
+SAM: And the look across sentence.
+MAYA: Top of page one, big letters. Each other thing has min to max of this thing.
+SAM: Alright. Quiz me.
+MAYA: Question one. A gym chain numbers its lockers within each location. Locker twelve exists at every location. What kind of entity type is locker, and what is its full key?
+[PAUSE]
+SAM: Weak entity. Owner is location. Locker number is the partial key. And the full key is location I D plus locker number.
+MAYA: Correct. Locker number can't identify a locker alone. So it borrows the owner's key through an identifying relationship.
+MAYA: Question two. Location, has, locker. Exactly one is written next to location. One to N is written next to locker. Say both sentences out loud.
+[PAUSE]
+SAM: Each location has exactly one locker, and each locker has one to N locations.
+MAYA: Backwards. Each locker has exactly one location, and each location has one to N lockers. The number sits next to the thing being counted. So exactly one next to location counts locations.
+MAYA: Question three. Explain why. At the gym, a member books a trainer for a class. A teammate proposes three pairs. Member with trainer, trainer with class, member with class. What goes wrong?
+[PAUSE]
+SAM: Say she takes two classes, and both trainers teach both classes. Then the pairs can't say who taught her which one. The booking is gone.
+MAYA: Right. A booking is a fact about all three at once, so it needs a ternary. And joining the pairs back can invent bookings that never happened.
+MAYA: Question four. Which of these can an entity relationship diagram, an E R diagram, express? One, every class has at least one trainer. Two, a membership's end date must be after its start date. Three, a member can't rejoin within thirty days of cancelling. Four, each locker belongs to exactly one location.
+[PAUSE]
+SAM: One and four. Two and three go in the notes.
+MAYA: Correct. One and four are cardinalities. Two and three are both temporal, since the book files date order rules there. The model is a snapshot with no clock.
+MAYA: Question five. Trainers mentor other trainers. Why must you write roles on that relationship? And what does a zero minimum on the mentor role tell you?
+[PAUSE]
+SAM: Roles, because both lines go to the same box, so you can't tell mentor from mentee. And zero means some trainer has nobody mentoring them.
+MAYA: Exactly. Recursive means roles are the only way to read it. And the zero means a trainer can have no mentor at all, like the most senior people.
+SAM: Wrap it up for me.
+MAYA: Weak entities borrow a key, and the exactly one sits next to the owner. Own key means not weak, however dependent it is. Ternaries hold facts about three things, and three pairs throw that away. Recursive needs roles. Relationship attributes describe the pair. And what the diagram can't say becomes a note, after you've drawn everything it can.
+SAM: Nouns, verbs, details, checks. Read the exceptions twice. That's part 4 of 12. Drive safe.

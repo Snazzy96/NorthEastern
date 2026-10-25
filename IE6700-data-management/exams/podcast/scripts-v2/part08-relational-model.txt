@@ -1,0 +1,219 @@
+# Part 8: Tables, Keys, and the Rules That Guard Them
+# Module 6, first half: the relational model vocabulary, every kind of key, and the integrity constraints. No SQL.
+
+SAM: Maya, before we start, I want to talk about the worst kind of bug. The quiet kind.
+MAYA: Oh, I love the quiet kind. Go.
+SAM: Picture an analyst with a big Power Query pipeline. Records come in from a bunch of source systems. They get merged together, and they feed a dashboard the bosses read every morning.
+SAM: One day, somebody upstream changes an I D column from a number to text. Leading zeros show up. Zero one one nine, instead of one nineteen.
+MAYA: And the merge stops matching.
+SAM: No error. Nothing turns red. The merge just quietly drops every row that didn't find a partner. The dashboard shows fewer records, and nobody notices for a week.
+MAYA: That's the whole show today. A merge is a match on a key. In a real database, a row that points at nothing gets refused at the door. Power Query just shrugs.
+MAYA: What that analyst was doing by hand, eyeballing row counts, has a name. It's called referential integrity. By the end of this part, you'll know exactly what it means.
+SAM: And what's the exam piece?
+MAYA: Two things. First, the vocabulary and the kinds of keys. Definitions are free points, so we want them cold. Second, the four integrity constraints, the rules a database uses to guard its tables. Next part, we use all of this to turn diagrams into tables.
+SAM: Okay. Start me at zero. Slow.
+MAYA: Slow it is. Think of a spreadsheet tab. One tab for students. Each row is one student. Each column header is one thing you know about them, like name or phone.
+MAYA: In the relational model, that tab has a fancy name. It's called a relation. A relation is a table.
+SAM: A relation is a table. Why not just call it a table?
+MAYA: Because the math people got there first. The professor's line is, a database is a collection of relations. So when you hear relation, picture one spreadsheet tab.
+MAYA: Now the rows. One row is called a tuple. Rhymes with couple. A tuple is one row, one actual student.
+SAM: Tuple. One row. One student.
+MAYA: And the column headers are called attribute types. Name is an attribute type. Phone is an attribute type.
+SAM: Hold on. Relation, tuple, attribute type. That's three words already and I'm in a car.
+MAYA: Fair. Try it this way. Think of your phone contacts. The whole contacts list is the relation. One person in it is a tuple. The field labels, like mobile and email, are the attribute types.
+SAM: Okay, that I can see. The list, one person, the field labels.
+MAYA: Exactly. And the professor gave a four part translation from the diagrams you already know. The entity relationship diagram, the E R diagram, was the whiteboard sketch. This is the real build.
+SAM: Give me the four parts. One at a time.
+MAYA: One. An entity type becomes a relation. The kind of thing becomes a table.
+MAYA: Two. One entity becomes a tuple. One actual student becomes one row.
+MAYA: Three. An attribute type becomes a column name.
+MAYA: Four. One attribute value becomes a cell. So one student's actual phone number sits in one cell.
+SAM: Let me say it back. Kind of thing, table. One thing, row. Kind of fact, column. One fact, cell.
+MAYA: Good. Now, how do you write a relation down on paper? You write the relation name, then the attribute types in brackets. Student, then student number, name, home phone, address.
+SAM: And what's that line called?
+MAYA: That line is the relational schema. The schema is the shape. Think of a blank paper form at a doctor's office. Name, date of birth, insurance. Nobody's filled it in yet.
+SAM: The blank form is the schema.
+MAYA: Right. And the rows sitting in the table right now are the instance. The book also calls it the relation state. That's the stack of filled in forms.
+SAM: So the instance changes every time somebody new walks in.
+MAYA: Exactly. Every insert changes the instance.
+SAM: Okay. Two more words I already know from the diagram episodes. Degree and cardinality.
+MAYA: And this is trap number one. Pay attention to this one. In the relational model, the degree of a relation is its number of columns.
+SAM: Degree is columns.
+MAYA: Degree is columns. And the cardinality of a relation is its number of rows.
+SAM: Wait. I'm lost. In the entity relationship, the E R, episodes, degree was how many entity types sit in a relationship. Binary, ternary.
+MAYA: Yes. Same word, different meaning. Let me put it another way. Picture a grocery receipt. Count the columns across the top, item, price, quantity. That's degree. Count the lines going down, one per item you bought. That's cardinality.
+SAM: Across is degree. Down is cardinality.
+MAYA: Right. And in entity relationship modeling, the E R modeling, cardinality meant the min and max on a relationship line. In this course you read those look-across. The number next to an entity says how many of that entity one instance on the other side has.
+SAM: So if the exam hands me a table and asks its cardinality, it wants a row count. Not one to many.
+MAYA: Exactly that. A row count.
+SAM: That's evil.
+MAYA: One more rule about relations. A relation is a set. And a set has two quirks. No two rows can be identical. And row order means nothing.
+SAM: So far, then. Schema is the blank form. Instance, or relation state, is the stack of filled in forms. Degree is columns, cardinality is rows. No duplicate rows, and order doesn't matter.
+MAYA: Beautiful. Next idea. What values are allowed in a column? Think of a dropdown menu on a website form. You can't type whatever you want. You can only pick from the list.
+SAM: Like picking your country from a list.
+MAYA: Right. In the relational model, that list of allowed values is called a domain. A domain is the range of admissible values for an attribute type.
+SAM: Domain. The menu of allowed values.
+MAYA: The professor's example. Supplier number is an integer from one to nine thousand nine hundred ninety nine. So the letters A B C are out. Zero point five is out.
+SAM: Okay. And there's a rule attached?
+MAYA: There is. The domain constraint. Every value in a cell must be atomic, meaning single, and it must come from that domain.
+SAM: Atomic meaning what, exactly?
+MAYA: One value per cell. Not a list. The professor's wrong example was a course row where the course name cell held two course names jammed together.
+SAM: Like two phone numbers in one Excel cell with a slash.
+MAYA: That exact sin. Hang onto it for next part.
+SAM: So far. A domain is the menu of allowed values. The domain constraint says one value per cell, from the menu.
+MAYA: Good. Now keys.
+SAM: Keys. I've used that word my whole life, and I'm about to find out I've been using it wrong.
+MAYA: A little. Let's start with an everyday picture. You're at a party, and you need to point out one person to a friend. You say, the guy in the red hat with glasses and a beard.
+SAM: Sure.
+MAYA: If nobody else at that party matches all three, that description works. It picks out exactly one person. In the relational model, a set of columns that always picks out exactly one row is called a superkey.
+SAM: Superkey. A combination nobody else shares.
+MAYA: Right. The book says no two tuples can share the same combination of values. A superkey guarantees uniqueness. But it's allowed to carry baggage.
+SAM: Baggage meaning what?
+MAYA: Back to the party. Maybe the red hat alone already does the job. Nobody else wore one. The glasses and the beard are extra. Still true, still unique, just more than you needed.
+SAM: Got it. Extra stuff tacked on.
+MAYA: Now the student table. Student number alone is a superkey. Student number plus name is also a superkey, because adding a name to something unique stays unique.
+SAM: And the whole row?
+MAYA: The set of all columns is always a superkey, since duplicate rows aren't allowed. Now, is name plus home phone plus address a superkey?
+SAM: Seems like it. That's a lot of stuff.
+MAYA: Nope. A father and son with the same name can share a home phone and an address. All three values identical. Two rows, same combination. Not unique, so not a superkey.
+MAYA: Next term. A key is a minimal superkey. Minimal means no baggage. Remove any one column and it stops being unique.
+SAM: Say that again slower.
+MAYA: Sure. Different picture. Think of a house key. You don't carry ten keys to open one door. You carry the one that works. A key in the relational model is the smallest set of columns that still picks out exactly one row.
+SAM: So student number is a key. Student number plus name is a superkey, but not a key, because name is dead weight.
+MAYA: Exactly right. Two words to tattoo. Uniqueness and minimality. A superkey has uniqueness. A key has uniqueness and minimality.
+SAM: And is there a rule about keys too?
+MAYA: There is. The key constraint. Every relation has at least one key.
+SAM: Can I check a key by just looking at the rows? If no two rows match, it's a key?
+MAYA: No, and that's a trap. A key has to hold in every possible state, not just today's rows. Sample rows can prove something is not a key. They can never prove that it is.
+SAM: Give me a story.
+MAYA: Here's a real one. It's 1938, in the United States. A wallet maker puts a sample Social Security card in its wallets, to show how a card fits. The number on it is a real one, belonging to a secretary at the wallet company.
+SAM: Oh no.
+MAYA: Thousands of people who bought the wallet thought it was their own number, and started using it. The Social Security Administration has written about it for years. That number became one of the most misused ever.
+SAM: So a number that was supposed to be unique suddenly wasn't.
+MAYA: Right. If you'd looked at the rows before 1938, it looked perfectly unique. The real world changed the state. A key is a promise about every state, not a lucky look at today.
+SAM: So far. A superkey is unique and can carry baggage. A key is unique and minimal. Every relation has at least one key, that's the key constraint. And you can't prove a key from sample rows.
+MAYA: Perfect. Now, some tables have more than one key. A student might have a student number and also a social security number. Both work alone. Both are minimal.
+SAM: So which one's the key?
+MAYA: Both are. Every key a relation has is called a candidate key. They're the candidates for the top job.
+SAM: Candidate key. Every key that could do the job.
+MAYA: Think of your wallet. Driver's license, passport, student I D. Every one of them proves who you are. Those are your candidates.
+SAM: And then I pick one.
+MAYA: You pick one, based on how the business uses it. The one you pick is the primary key. Usually something short and stable that won't change.
+SAM: And the leftovers?
+MAYA: The professor's slides call them alternative keys. Plenty of books say alternate key. Same thing, but on his exam, use his word. Alternative.
+SAM: Candidate is everyone who could. Primary is the one you chose. Alternative is the rest.
+MAYA: That's the line.
+SAM: Say you pull records from a bunch of source systems, and every system has its own I D for the same thing.
+MAYA: That's a great interview talking point. Something like, every source system had its own identifier, so I had several candidate keys. I had to pick one as the primary key, and keep the others as alternative keys for matching. Duplicate and conflicting records usually start there.
+SAM: So far. Candidate keys are all the keys. Primary key is the chosen one. Alternative keys are the rest.
+MAYA: Good. Now one weird little word before the next rule. NULL. NULL means missing, unknown, or not applicable.
+SAM: Is NULL zero?
+MAYA: No. Not zero, not an empty string, not a space. It means there's no value there at all. Think of a blank on a form, versus writing the number zero on it. Those mean very different things.
+MAYA: Example. A landlord's repair request where nobody's picked a repair company yet. The repair company cell is NULL. Not company number zero. There's just nobody yet.
+MAYA: Here's a real story about mixing those up. A security researcher in California got a vanity license plate that said NULL, as a joke. He told the story at a hacker conference in 2019. Parking tickets with no plate recorded had started landing on him. Somewhere a system treated missing as the word NULL, and matched it to his car.
+SAM: Ha. So the system treated blank as a real value.
+MAYA: Exactly the mistake. NULL is the absence of a value. It should never match anything like a real one.
+SAM: Okay. So what's the rule about NULL and keys?
+MAYA: The entity integrity constraint. The attribute types in the primary key can never be NULL. Not any part of it.
+SAM: Not any part. So if the primary key is two columns?
+MAYA: Neither one can be blank. Think of a coat check. Every hook has a number. A hook with no number is useless, because nobody can ever claim from it.
+SAM: The primary key is the hook number.
+MAYA: Right. The primary key is how other tables point at a row, and you can't point at a blank.
+SAM: So far. NULL means missing, unknown, or not applicable, not zero. Entity integrity says no part of the primary key can be NULL.
+MAYA: Good. Now stay with the coat check. You hand over your coat, you get a ticket. That ticket is useless by itself. It only matters because it points at a hook.
+SAM: The ticket points at the hook.
+MAYA: That ticket is a foreign key. A foreign key is a column, or set of columns, in one relation that refers to the primary key of another relation.
+SAM: Say that again slower.
+MAYA: Sure. One table holds a column. That column's values are the primary key values of some other table. That column is the foreign key. It's how tables connect.
+SAM: Example.
+MAYA: The professor's. Department I D is the primary key of the Department table. And it also sits in the Employee table, as a foreign key. Each employee row carries the I D of the department they belong to.
+SAM: And it's the column I pick in the Power Query merge dialog.
+MAYA: Literally that. And one bonus fact. A foreign key can even point back at its own table. An employee's supervisor is also an employee. We'll use that next part.
+SAM: So far. A foreign key is a column that holds another table's primary key values. Like a coat check ticket.
+MAYA: Now the big rule. Referential integrity. It has two parts.
+SAM: One at a time.
+MAYA: Part one. The foreign key has the same domain, the same data type, as the primary key it points at. Number points at number. Text points at text.
+SAM: Wait. Part one is the leading zero bug.
+MAYA: Yes. Text on one side, number on the other, nothing matches. Same domain is part one.
+MAYA: Part two. Every foreign key value must match a primary key value that actually exists. Or it can be NULL.
+SAM: So the ticket has to match a real hook.
+MAYA: Right. If an employee says department one oh six, and there is no department one oh six, a database rejects that row at the door. Power Query lets it in, then silently loses it in the merge.
+SAM: That's the cold open. The dropped rows.
+MAYA: That's the cold open. And here's your interview line. A Power Query merge is a match on a key. A database enforces referential integrity for you. Power Query doesn't. So in a pipeline, you have to check it yourself, like comparing row counts before and after a merge.
+SAM: I like that. And when the lookup side has duplicates, my rows double.
+MAYA: Because what you merged on wasn't a key on that side. No uniqueness. One row matched two partners.
+SAM: Hold on. You said a foreign key can be NULL. So an employee can have no department?
+MAYA: That's the professor's exact example. An employee who isn't assigned yet. Referential integrity allows NULL.
+SAM: But what if the business says every employee must have a department?
+MAYA: Then you add a separate rule on top, called NOT NULL. That's a declaration on the column. It's not part of referential integrity itself.
+SAM: So referential integrity says match or blank. NOT NULL takes away the blank.
+SAM: So far. Referential integrity has two parts. Same data type as the key it points at. And every value matches a real primary key, or is NULL. NOT NULL is an extra rule.
+MAYA: And that completes the set. The professor's slide lists four constraints. Let's count them on fingers.
+SAM: One, the domain constraint. One value per cell, from the menu.
+MAYA: Two, the key constraint. Every relation has at least one key.
+SAM: Three, entity integrity. The primary key is never NULL.
+MAYA: Four, referential integrity. The foreign key matches a real primary key, or it's NULL.
+SAM: Domain, key, entity integrity, referential integrity. Four.
+MAYA: One more piece, then the traps. What happens if you delete a department that still has employees pointing at it?
+SAM: The tickets point at an empty hook.
+MAYA: Right. So the database needs a policy. These aren't in the professor's slides yet. They're from chapter 7, the structured query language, the S Q L, chapter. So final exam material. Know the names and the logic.
+MAYA: Option one, restrict. The database refuses the delete while anything still points at it. Like a library refusing to close your card while you still have books out.
+MAYA: Option two, cascade. Delete the parent, and the children go with it. Delete an online order, and its order lines go too. They mean nothing alone.
+MAYA: Option three, set NULL. The children stay, but their foreign key gets blanked out. That only works if the column allows NULL. Option four, set default. The children get pointed at a default parent.
+SAM: Restrict, cascade, set NULL, set default.
+MAYA: And the same four apply when a referenced key value gets updated. One judgment call. Cascade order lines with their order, sure. But a customer with years of history? Restrict. You never want a cascade wiping out history because someone cleaned up an account.
+SAM: Okay. Give me the full recap before the traps. I need it.
+MAYA: You do it. I'll correct you.
+SAM: A relation is a table. A tuple is a row. Attribute types are columns. The schema is the blank form, the instance is the filled in stack.
+MAYA: Good. Keep going.
+SAM: Degree is columns. Cardinality is rows. No duplicate rows, no meaningful order. A domain is the menu of allowed values, one value per cell.
+MAYA: Yes.
+SAM: A superkey is unique. A key is unique and minimal. Candidate keys are all the keys, primary is the chosen one, alternative keys are the rest.
+MAYA: Yes.
+SAM: NULL means missing, not zero. A foreign key holds another table's primary key values. And there are four constraints. Domain, key, entity integrity, referential integrity.
+MAYA: That's the whole part. Now let's break it. Exam traps. Be wrong for me.
+SAM: The cardinality of the employee table is one to many.
+MAYA: No. Cardinality of a relation is its number of rows. Degree is its number of columns. One to many is entity relationship language, E R language, from the diagrams.
+SAM: Student number plus name is a candidate key, because it's unique.
+MAYA: Unique, so it's a superkey. But it's not minimal, because student number alone works. Candidate keys are keys, so they must be minimal.
+SAM: Referential integrity means a foreign key can never be NULL.
+MAYA: Wrong. It must match an existing primary key value, or be NULL. NOT NULL is an extra rule you add when the business says every row needs a partner.
+SAM: So an employee row with a blank department violates referential integrity.
+MAYA: Also wrong, same trap from the other side. A NULL foreign key does not break referential integrity. Only a declared NOT NULL would reject it.
+SAM: In my sample data, first name plus phone has no duplicates. So it's a key.
+MAYA: No. Rows can disprove a key, never prove one. A key has to hold in every possible state. Remember the wallet card.
+SAM: The primary key is two columns, so one of them can be blank as long as the other's filled in.
+MAYA: No. Entity integrity says no part of the primary key can be NULL. Both columns must be filled.
+SAM: Okay. Cheat sheet. What goes on the two pages from this part?
+MAYA: Four lines. Line one. Relation is a table, tuple is a row, degree is columns, cardinality is rows, no duplicate rows.
+SAM: Line two.
+MAYA: Superkey is unique. Key is unique and minimal. Candidate keys are all the keys. Primary is the chosen one. Alternative keys are the rest.
+SAM: Line three.
+MAYA: Four constraints. Domain, one atomic value from the domain. Key, at least one key. Entity integrity, primary key never NULL. Referential integrity, same domain, and match or NULL.
+SAM: Line four.
+MAYA: NOT NULL is an extra rule, not part of referential integrity. And the four delete options, restrict, cascade, set NULL, set default.
+SAM: Rapid fire. Hit me.
+MAYA: Question one. A relation has six columns and two hundred rows. What are its degree and its cardinality?
+[PAUSE]
+SAM: Degree six, cardinality two hundred.
+MAYA: Correct. Degree counts attribute types, the columns. Cardinality counts tuples, the rows.
+MAYA: Question two. Student has student number, name, home phone, and address. Is student number plus home phone a key? Explain why.
+[PAUSE]
+SAM: It's unique, so yes.
+MAYA: No. It's a superkey, but not a key. Drop home phone, and student number alone is still unique. So it isn't minimal.
+MAYA: Question three. Someone inserts an employee row with department one oh six, and no department one oh six exists. Which constraint is violated?
+[PAUSE]
+SAM: The domain constraint, because it's a bad value.
+MAYA: No. One oh six is a perfectly fine number, so the domain is happy. It points at a department that doesn't exist. That's referential integrity.
+MAYA: Question four. Name the four constraints of the relational model, and say what entity integrity means.
+[PAUSE]
+SAM: Domain, key, entity integrity, referential integrity. Entity integrity means no part of the primary key can be NULL.
+MAYA: Correct. All four, and the right definition.
+MAYA: Question five. An employee row has NULL in its department column, and the column has no NOT NULL rule. Does that break referential integrity? Explain.
+[PAUSE]
+SAM: No. Referential integrity says match a real department or be NULL. NULL is allowed unless you declare NOT NULL.
+MAYA: Correct. And that's the exact distinction the exam loves.
+SAM: Okay, final recap for the drive. Tables have rows and columns. Keys are the smallest thing that makes a row unique. Foreign keys are coat check tickets. And four rules keep the tickets honest.
+MAYA: And next time a merge comes back with a weird row count, you're watching referential integrity fail. Now you know its name. Next part, we take a diagram and turn it into tables, step by step.
+SAM: That's part 8 of 12. See you on the next drive.
+MAYA: Drive safe.

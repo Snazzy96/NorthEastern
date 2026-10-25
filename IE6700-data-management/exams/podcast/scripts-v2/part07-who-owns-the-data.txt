@@ -1,0 +1,264 @@
+# Part 7: Who Owns the Data
+# Module 5, organizational aspects. Catalog and metadata, data quality, data governance, roles. Beginner pace rewrite of v1 episode 5.
+
+MAYA: September 1999. A spacecraft called the Mars Climate Orbiter has been flying for about nine months. It fires its engine to slip into orbit around Mars. And then it's just gone. Nobody ever hears from it again.
+SAM: Okay. What killed it? Bad engine?
+MAYA: A unit. One team's software reported thruster numbers in English units, pound-force seconds. The navigation team's software expected metric units, newton seconds. The numbers themselves were fine. What the numbers meant was never agreed on. So the spacecraft came in way too low.
+SAM: Hold on. A NASA mission died because two teams never wrote down whether it was pounds or newtons?
+MAYA: That's this whole part in one story. The data wasn't wrong. The data about the data was missing. And nobody whose job it was to catch that caught it.
+SAM: Damn. Okay, welcome back to the commute. This is part seven.
+MAYA: Today is Module 5. The book calls it the organizational aspects of data management. Basically, the people and the paperwork side of databases.
+SAM: How many pieces?
+MAYA: Four pieces, and we'll take them one at a time. First, the catalog and metadata. Second, data quality. Third, data governance. Fourth, the roles, meaning who does what.
+SAM: And what's on the exam from this?
+MAYA: Expect at least one written question where you sort data problems into the right quality category. Or say which role is responsible for something. Plus one catalog trap that shows up in two different modules.
+SAM: Alright. Start me at the very beginning. Slow.
+MAYA: Slow it is. Before the catalog, one word. Metadata. Metadata means data about data.
+SAM: That sounds like a riddle.
+MAYA: Think about the contacts on your phone. The number itself, that's data. The little label that says mobile, or work, or home, that's metadata. It tells you what the number is.
+SAM: Okay. The number is the data. The label explaining the number is the metadata.
+MAYA: Exactly. Now in a database. Your rows are data. One customer's name, one customer's address. The description of the table those rows live in is metadata. The column names, the data types, the rules.
+SAM: So in my Power Query world, the rows in the preview are data. The column headers and the types I set on each column, that's metadata.
+MAYA: That's exactly it. And on Mars, the missing piece of metadata was one label. This number is in newton seconds.
+SAM: So far, metadata is data about data. The label, not the number.
+MAYA: Good. Now the catalog. The database catalog is the place where the database keeps all its metadata. Think of an owner's manual that lives inside the car, and rewrites itself when the car changes. It's where the database describes itself. The textbook calls the catalog the heart of the database system.
+SAM: The heart. Okay, so it matters.
+MAYA: It matters. And the catalog has two other names. Data dictionary. And data repository. Catalog, data dictionary, data repository. Three names, one thing.
+SAM: Catalog, dictionary, repository. One thing, three name tags.
+MAYA: Perfect. Next, what models does the catalog store? Remember back to the database layers from the early modules. I'll take them one at a time.
+SAM: Yeah, please. The layers are where I got lost before.
+MAYA: Picture a restaurant. The first layer is the menu each customer sees. Different customers might get different menus, like a kids menu. In a database, that's the external model. The views. What each user sees.
+SAM: External equals the menu. What each person sees.
+MAYA: Right. The second layer is the kitchen's master list of every dish and every ingredient. That's the logical model. The tables.
+SAM: Logical equals the master list. The tables.
+MAYA: And the third layer is the actual pantry and freezer. Where things physically sit on the shelves. That's the internal model. The physical storage.
+SAM: Internal equals the pantry. Where it physically lives.
+MAYA: So the catalog stores the definitions of all three. External, logical, internal. And here's the important part. It keeps those three in sync with each other.
+SAM: Okay. Menu, master list, pantry. All in the catalog. So the conceptual model, the entity relationship diagram, the E R diagram, that's in there too, right?
+MAYA: No. And that's the trap. The conceptual model is typically not stored in the catalog.
+SAM: Wait, I'm lost. Why not? It's the most important drawing.
+MAYA: Think of the conceptual model as the chef's sketch on the whiteboard, before the restaurant even opened. It's independent of any database product. The catalog only holds what the database actually runs on. Views, tables, storage.
+SAM: So the whiteboard drawing stays on the wall. The catalog only holds what the kitchen actually uses.
+MAYA: That's the line. Whiteboard stays on the wall.
+SAM: So far. Metadata is data about data. The catalog holds it. Three names for the catalog. It stores external, logical, internal, but not conceptual.
+MAYA: That's a clean recap. Now, what's actually inside the catalog? I'll do it in two small groups. Group one. Where the data physically lives. Who the data owner is. Who has access privileges.
+SAM: Where it lives, who owns it, who can touch it.
+MAYA: Group two. The data definitions themselves. The integrity rules. Replication information, meaning copies kept elsewhere. And which data items each transaction touches. And one more that people forget. Statistics. How big each table is, and how the data is used.
+SAM: Why would the catalog care how big a table is?
+MAYA: Because the database itself reads the catalog. Think of a map app on your phone. It knows the traffic numbers, so it picks the fastest route for you. The database uses those statistics the same way, to pick the fastest way to get your data.
+SAM: Okay, so the stats are like traffic data for the database.
+MAYA: Good. Now who writes into the catalog and who reads from it. The writer is the data definition language compiler, the D D L compiler. Data definition language is the set of commands that creates tables. That compiler writes those definitions into the catalog.
+SAM: The data definition language compiler, the D D L compiler, writes. Okay.
+MAYA: Now the readers. The data manipulation language compiler, the D M L compiler, reads the catalog. Data manipulation language is the commands that look up and change the rows. The query processor reads the catalog too, including those statistics.
+SAM: Hold on, say that slower.
+MAYA: Sure. Two kinds of commands. One kind builds the shelves. That's data definition language, the D D L. Its compiler writes the shelf plans into the catalog. The other kind puts stuff on the shelves and takes stuff off. That's data manipulation language, the D M L. Its compiler, and the query processor, read the plans so they know where everything is.
+SAM: Oh. Builder writes the plan. Everybody else reads the plan.
+MAYA: Writes versus reads. That's it. And one more reader. The database administrator, the D B A, uses those statistics to tune performance.
+SAM: Okay. Who else uses the catalog?
+MAYA: The course lists three users. End users. Application developers. And the database system itself. And one more point. Metadata has to be modeled and managed just like the raw data.
+SAM: So Mars was basically a missing data dictionary entry.
+MAYA: As an illustration, yes. One shared definition that says newton seconds. That's exactly what a data dictionary pins down. Next, two kinds of catalog. Think about contacts again. One kind syncs automatically across your phone and your laptop. The other is a paper address book you update by hand.
+SAM: And the paper one is always out of date.
+MAYA: Always. An integrated catalog is part of the database system and updates automatically. That's the syncing one.
+SAM: Integrated equals auto sync. And the other one?
+MAYA: A standalone catalog lives outside the database. Someone updates it by hand. That's the paper address book. Integrated is preferred, because manual updates drift.
+SAM: Because people forget.
+MAYA: People forget. Here's a story about definitions drifting out of sync. Knight Capital, a big stock trading firm, August 1, 2012. They rolled out new trading software to eight servers. One server didn't get the new code. The new code reused an old flag, a little on and off switch. That flag used to turn on some old dormant logic. On that one server, the flag still meant the old thing. In about forty-five minutes, they lost around four hundred forty million dollars.
+SAM: Holy shit. Forty-five minutes.
+MAYA: To be fair, Knight was a deployment failure, not a textbook catalog problem. But look at the shape of it. Same flag, two meanings, depending on where you looked. Keeping definitions in sync automatically is exactly the catalog's job.
+MAYA: One last catalog fact. Pure recall, easy points. Oracle calls it the data dictionary. Microsoft SQL Server calls it the system catalog. MySQL calls it the information schema.
+SAM: Oracle, data dictionary. SQL Server, system catalog. MySQL, information schema.
+MAYA: Perfect.
+SAM: Let me recap the whole catalog piece. Metadata is data about data. The catalog, also called data dictionary or data repository, is where the database describes itself. It stores external, logical, internal, not the conceptual whiteboard. It holds stats, ownership and access. The data definition language compiler, the D D L compiler, writes it. The query side reads it. Integrated beats standalone.
+MAYA: That's a full recap. Piece two. Data quality.
+SAM: This one I feel like I know. Good data is correct data.
+MAYA: That's the trap right there. The course definition is fitness for use. Data quality is relative to what you're using the data for.
+SAM: Wait. Say that in normal words.
+MAYA: Think about a bathroom scale. If it's off by half a pound, that's fine for you checking your weight. That same scale is useless for a pharmacist measuring medicine. Same scale. Different job. Different verdict.
+SAM: So the scale isn't good or bad by itself. It depends on the job.
+MAYA: Exactly. The course example. Some data can be good enough for financial reporting, and not good enough for stock trading.
+SAM: So quality isn't a property of the data alone. It's the data plus the job.
+MAYA: Right. Fitness for use. Quality depends on the intended use.
+SAM: And why does anybody care? Besides spacecraft.
+MAYA: Garbage in, garbage out. Great technology on top of bad data still gives you bad decisions. The course example is stale customer addresses. Bills go to the wrong place, they don't get paid, you lose revenue. It hurts operations, like costs and customer satisfaction. It hurts strategic decisions too. And it gets worse as databases grow.
+SAM: So how do you break quality down? Accuracy, I'm guessing.
+MAYA: Accuracy is one. The course uses a framework from Wang and colleagues, from nineteen ninety-six. It has four categories, and each category holds several dimensions. A dimension is just one specific way data can be good or bad.
+SAM: Four categories. Name them, then go one at a time.
+MAYA: Intrinsic. Contextual. Representation. Access. Memorize those four words in that order.
+SAM: Intrinsic, contextual, representation, access.
+MAYA: Category one, intrinsic. Intrinsic means the quality the data has on its own, no matter what job you use it for. Think of a piece of fruit. Is it rotten or not? That doesn't depend on whether you're baking or snacking.
+SAM: Intrinsic equals quality on its own. The fruit is rotten or it isn't.
+MAYA: Good. Intrinsic has three dimensions. Accuracy, is it correct. Objectivity, is it unbiased. And reputation, do people trust where it came from.
+SAM: Reputation is a data quality thing? Like a Yelp rating for data?
+MAYA: Kind of, yeah. Reputation of the source. And remember, it's intrinsic.
+SAM: So far, intrinsic. Accuracy, objectivity, reputation.
+MAYA: Category two, contextual. Contextual means it depends on the task. This is fitness for use in its purest form. It's also the biggest bucket.
+SAM: How big?
+MAYA: Six dimensions, in two groups of three. First group. Completeness, timeliness, relevance. Second group. Appropriate amount of data, value added, and actionable.
+SAM: Wait. Completeness is contextual? I'd have said missing data is just bad, period.
+MAYA: Think fitness for use. Whether a missing field matters depends on what you need. A missing fax number is fine for almost every task. A missing shipping address on an online order is a disaster. Same kind of gap, different job.
+SAM: Okay. And timeliness?
+MAYA: Same logic. Think of a weather forecast from yesterday. Fine for a scrapbook. Useless for deciding on an umbrella today. Week-old data is fresh for a quarterly report and stale for sending a plumber out tonight.
+SAM: So completeness and timeliness both depend on the job. That's why they're contextual.
+MAYA: That's why. Both contextual.
+SAM: Recap so far. Intrinsic is the fruit on its own. Contextual depends on the job, and it has completeness and timeliness in it.
+MAYA: Good. Category three, representation. Is the data presented in a way people can actually use? Think of a recipe written in someone's messy handwriting, in a language you don't read. The recipe might be perfect. You still can't use it.
+SAM: Representation equals can I read and use it.
+MAYA: Right. Five dimensions here. Interpretable. Easily understandable. Consistency. Concisely represented. And alignment. The one that gets tested is consistency. Same supplier spelled two different ways in two tables. Or dates written two different ways. That's a consistency problem, representation category.
+SAM: And the Mars units, is that representation?
+MAYA: That's a fair way to think about it. The values were accurate in their own units. The failure was in how they were represented and interpreted.
+MAYA: Category four, access. Think of a bank vault. Can the right people get in? Are the wrong people kept out? Is there a log of who opened it?
+SAM: Vault. Get in, keep out, log.
+MAYA: Those map to the three access dimensions. Accessibility, can the right people get to it. Security, is it protected from the wrong people. Traceability, can you trace where it came from and who touched it.
+SAM: Security is a data quality dimension? That feels like a tech department thing.
+MAYA: In this course, yes, security is quality, in the access category. Here's why it belongs. Equifax, 2017. The credit bureau had a known vulnerability in its web software. A fix had been available for months and wasn't applied. Attackers got in and took personal data on about a hundred forty-seven million people.
+SAM: That's like half of America.
+MAYA: Close to it. Data that can be stolen isn't fit to hold. So security is part of quality.
+SAM: Let me do all four. Intrinsic, quality on its own, accuracy, objectivity, reputation. Contextual, depends on the job, completeness, timeliness, relevance and three more. Representation, can I use it, consistency lives there. Access, the vault, accessibility, security, traceability.
+MAYA: That's the whole framework. Here's a shortcut for sorting problems on the exam. Wrong value is accuracy. Missing value is completeness. Two spellings is consistency. Too old for the job is timeliness.
+SAM: Wrong, accuracy. Missing, completeness. Two spellings, consistency. Too old, timeliness.
+MAYA: Good. Now, why does data go bad in the first place? The course gives six causes. Two groups of three.
+SAM: Group one.
+MAYA: First, multiple data sources. That causes inconsistency. Second, subjective judgment when data is produced. That causes bias, an objectivity problem. Third, limited computing resources. Those force you to aggregate, to roll things up, and you lose detail. The book files that one under accessibility.
+SAM: Multiple sources, inconsistency. Judgment, bias. Limited computing, lost detail. Group two.
+MAYA: Fourth, large volumes, which hurt accessibility. Fifth, changing data needs, which hurt relevance. The course example is COVID, when what everyone needed to know changed fast. Sixth, different processes updating the same data. That gives you duplicates and inconsistency.
+SAM: Multiple sources. That's my whole day job.
+MAYA: It is. And this is a great interview story. Here's how you'd say it. I maintain target records. I built a Power Query pipeline, about fifty queries. It pulls from several source systems into one dashboard. When two sources disagree about the same record, that's a consistency problem. The cause is multiple data sources.
+SAM: Oh, that sounds good out loud.
+MAYA: Because you're naming the problem, the category, and the cause. That's what an interviewer wants to hear.
+SAM: And deciding which source is right, that's me.
+MAYA: Hold that thought. It comes back in the roles piece.
+SAM: Recap of quality. Fitness for use. Four categories. The sorting shortcut. And six causes, with multiple sources first.
+MAYA: Exactly. Piece three. Data governance.
+SAM: Governance sounds like a committee that meets on Tuesdays and doesn't do anything.
+MAYA: At a lot of companies, that's not wrong. But the definition is specific. Think of a gym. The equipment is the data. Governance is the house rules, plus the staff who check the machines on a schedule.
+SAM: So governance is the rules and the checking. Not the equipment.
+MAYA: Right. The textbook version. Data governance is about managing and safeguarding data quality. You do it by measuring, monitoring, and improving the quality dimensions.
+SAM: Measure, monitor, improve.
+MAYA: And two more things. It needs clearly assigned roles. And it treats data as an asset, not a liability.
+SAM: Measure, monitor, improve. Asset not liability. Roles. Okay, I have it.
+MAYA: Good. The course lists several frameworks for doing this. You only need to recognize the names in a which of these question. Group one. Total data quality management, the T D Q M. Total quality management. Six Sigma. And ISO nine thousand.
+SAM: Okay. Group two.
+MAYA: Capability maturity model integration. A framework called Cobit, short for control objectives for information and related technology. The data management body of knowledge. And the information technology infrastructure library.
+SAM: I'm not memorizing eight frameworks.
+MAYA: You don't need to explain them. Recognize the names. But one of them you need cold. Total data quality management, the T D Q M. It's a cycle with four steps. Define, measure, analyze, improve.
+SAM: Define, measure, analyze, improve. Walk me through it, one step at a time.
+MAYA: Think of getting healthier. First you decide what matters. Weight, sleep, blood pressure. That's define. Define is picking which quality dimensions matter for you.
+SAM: Define equals pick what matters.
+MAYA: Second, you step on the scale and write down numbers. That's measure. Measure is putting numbers on those dimensions. The course examples. Percent of records with a wrong address, that measures accuracy. Percent of records missing a birth date, that measures completeness. A last-updated date on each record, that measures timeliness.
+SAM: Measure equals put a number on it. Wrong address, missing birth date, last-updated date.
+MAYA: Third, analyze. You ask why your sleep is bad. Too much coffee late at night? Analyze is finding the root cause. Why are the addresses wrong?
+SAM: Analyze equals find out why.
+MAYA: Fourth, improve. You cut the late coffee. Improve is the fix. The course fixes line up with the measures. Verify addresses periodically. Make birth date a mandatory field. Send an alert when a record hasn't been updated in six months.
+SAM: Improve equals fix it. And then it's a cycle, so you go around again.
+MAYA: Exactly. Around again. Define, measure, analyze, improve.
+SAM: So the fixes are mostly process. Not some fancy algorithm.
+MAYA: Mostly process. And here's the honest part the course says out loud. Many companies are reactive and ad hoc about data quality. They don't see the added value until something breaks.
+SAM: Give me the something breaks story.
+MAYA: The British Post Office Horizon scandal. Starting around 1999, the Post Office rolled out an accounting system called Horizon to its branches. Fujitsu built it. Horizon showed cash shortfalls at branches. The Post Office treated the system as reliable. And it went after the subpostmasters, the people running those branches. Hundreds were prosecuted over roughly fifteen years.
+SAM: For missing cash the computer said was missing.
+MAYA: Right. In 2019, the High Court found that Horizon had bugs that could cause shortfalls. In 2024, Parliament passed a law overturning the convictions.
+SAM: Jesus. People went to prison over a software bug.
+MAYA: Some did. Now map it to the course. One, the data had a reputation it didn't deserve. Reputation is intrinsic. Two, nobody did the analyze step, the root cause, when shortfalls started showing up everywhere.
+SAM: And three?
+MAYA: Three, nobody seriously asked if this data was fit for that use. Fit for branch accounting, maybe. Fit as criminal evidence, no.
+SAM: Fitness for use again. Okay, recap governance. It's managing and safeguarding quality by measuring, monitoring, improving. It needs roles. Data is an asset. Recognize the framework names. And total data quality management, the T D Q M, is define, measure, analyze, improve, in a loop.
+MAYA: That's it. And that brings us to the people. Piece four. Roles.
+SAM: Who does what.
+MAYA: Who does what. Six roles come up in Module 5, and the exam loves the pairs that sound alike. Quick note on book order. Module 1 listed information architect, then database designer, then database administrator. After those come application developers and business users.
+SAM: Okay. Take them one at a time.
+MAYA: Role one, the information architect. Also called the information analyst. Think of the person who interviews a family before a house is designed. What rooms do you need, how do you live.
+SAM: So they talk to the customer first.
+MAYA: Exactly. The information architect designs the conceptual model. They bridge the business side and the tech side. They talk to business users about requirements. Then they turn that into the drawing. The enhanced entity relationship diagram, the E E R. Or a unified modeling language diagram, the U M L.
+SAM: So the architect owns the whiteboard. The conceptual model.
+MAYA: Right. Role two, the database designer. Back to the house. The designer takes the family's sketch and turns it into real construction plans.
+SAM: Construction plans equals tables?
+MAYA: Yes. The database designer translates the conceptual model into the logical and internal models. Tables and storage. They help the developers define the external views. And they set the naming conventions.
+SAM: So architect is conceptual. Designer is logical and internal, plus naming rules.
+MAYA: Exactly. Role three, the database administrator, the D B A. That's the building manager after the house is built. The database administrator, the D B A, implements and monitors the database. Keeps it running. Tunes it. Works with the network and system managers, and with the designers.
+SAM: So the designer draws the tables. The database administrator, the D B A, actually builds them and babysits them.
+MAYA: That's a fair way to say it. Now the two that get mixed up most. The data owner and the data steward.
+SAM: Let me guess. The owner owns the data and the steward cleans it.
+MAYA: Close, but the exam wants it precise. Role four, the data owner. Think of a landlord who owns an apartment building. The landlord decides who gets a key. Who's allowed in, who isn't.
+SAM: Owner decides who gets a key.
+MAYA: Right. The data owner has the final authority on access to and usage of the data. They decide who gets to see it and use it.
+SAM: Final authority on access and usage. Got it.
+MAYA: And the owner can fill in or update the value. They know what the field means and where the correct value is. A data steward can ask the owner to check or complete a field. That's how a quality issue actually gets corrected.
+SAM: So the owner is the one who fixes the value.
+MAYA: Yes. And one more fact. The owner can be the producer of the data, a consumer of it, or even a third party.
+SAM: Producer, consumer, or third party. Okay. Now the steward.
+MAYA: Role five, the data steward. Back to the building. The steward is like the inspector who walks the building every month. Finds the leak, figures out why it keeps leaking. But the inspector doesn't hand out keys. And doesn't fix the pipe personally.
+SAM: Wait, I'm lost. If the steward finds the problem, why doesn't the steward fix it?
+MAYA: Different analogy. Think of a referee. The referee spots the foul and stops play. The referee doesn't kick the ball for the team. In the book, the data steward is the data quality expert. They run regular quality checks. When something's wrong, they start corrective measures and dig for the root cause. And they help design preventive measures, so it doesn't happen again.
+SAM: But the actual correcting?
+MAYA: The book says stewards are not in charge of correcting the data themselves. That's typically the owner. The steward measures. The owner fixes.
+SAM: The steward measures, the owner fixes. And the owner decides access.
+MAYA: That's it. One more angle. The steward watches quality for the business data and for the metadata too.
+SAM: Okay. So back to my day job. When two sources disagree on a target record, I'm the one who checks it and figures out why. So I'm the steward?
+MAYA: The checking and the root cause are steward work, yes. Here's how you'd say it in an interview. I run quality checks on target records, find conflicts between source systems, and trace the root cause. The correction goes to whoever owns the record. The authority over who can access and use those records sits higher up.
+SAM: Steward is quality. Owner is authority.
+MAYA: That's the sentence. Quick everyday example. A tenant's phone number. The tenant produced it. The landlord uses it. The question is who gets to say a repair person can see it. Whoever has that final say is acting as the owner.
+SAM: And if somebody runs a weekly check for dead phone numbers and flags them?
+MAYA: That's steward behavior.
+SAM: Okay. Last role.
+MAYA: Role six, the data scientist. The data scientist analyzes data with advanced techniques to find new insights. The course stresses it's multidisciplinary.
+SAM: Meaning they need a lot of skills.
+MAYA: Right. Information and communication technology skills. Quantitative skills, the math. Business understanding. And then communication and creativity.
+SAM: So basically what this degree is trying to make me.
+MAYA: Pretty much.
+SAM: Let me recap the roles. Information architect, also called information analyst, conceptual model, talks to the business. Database designer, logical and internal, naming conventions. Database administrator, the D B A, implements and monitors. Data owner, final authority on access and usage, and fixes values. Data steward, quality checks and root cause, doesn't fix it personally. Data scientist, insights, many skills.
+MAYA: That's all six. Okay. Exam traps. You say it wrong, I fix it.
+SAM: The catalog stores all the data models. Conceptual, logical, everything.
+MAYA: Wrong. External, logical, and internal. The conceptual model is typically not in the catalog. Whiteboard stays on the wall.
+SAM: Timeliness is intrinsic, because old data is just bad data.
+MAYA: Wrong. Timeliness is contextual. Whether it's too old depends on the task. Same for completeness. Both contextual.
+SAM: Consistency is intrinsic, because it's about the data being right.
+MAYA: Nope. Consistency is representation. Two spellings of one supplier, two date formats. Accuracy is the intrinsic one. Wrong is accuracy. Missing is completeness. Two spellings is consistency. Stale is timeliness.
+SAM: Security is a separate tech thing, not a quality dimension.
+MAYA: In this course it's quality, access category, alongside accessibility and traceability. And reputation is intrinsic, not access. People flip those two.
+SAM: The data steward decides who gets access to the data.
+MAYA: That's the big one. The data owner has final authority on access and usage. The steward is the quality expert. And watch out, I've seen practice questions that put access rules on the steward. Go with the course. Owner equals authority. Steward equals quality. The database administrator, the D B A, equals running the system.
+SAM: The data steward corrects the wrong values.
+MAYA: No. The steward measures and starts the corrective measures. The owner does the correcting.
+SAM: The database designer does the conceptual model.
+MAYA: No, that's the information architect. The designer translates the conceptual model into logical and internal, and sets naming conventions. And the database administrator, the D B A, doesn't design. That role implements and monitors.
+SAM: The query optimizer writes the definitions into the catalog.
+MAYA: No. The data definition language compiler, the D D L compiler, writes them. The data manipulation language compiler, the D M L compiler, and the query processor read them.
+SAM: A standalone catalog is better, because it's independent.
+MAYA: Wrong. Integrated is preferred. A standalone catalog gets updated by hand, and that drifts.
+SAM: Okay. Cheat sheet. What goes on my two pages?
+MAYA: Five lines. Line one. Catalog equals data dictionary equals data repository. Stores external, logical, internal. Not conceptual. The data definition language compiler, the D D L compiler, writes it. The query processor reads it.
+SAM: Line two.
+MAYA: Fitness for use, then Wang's four categories with their dimensions. Intrinsic. Accuracy, objectivity, reputation. Contextual. Completeness, timeliness, relevance, and the other three. Representation. Interpretable, understandable, consistency, concise, alignment. Access. Accessibility, security, traceability.
+SAM: That's a long line.
+MAYA: Most valuable line on the page. Line three. Total data quality management, the T D Q M. Define, measure, analyze, improve, with one example measure each.
+SAM: Line four.
+MAYA: Roles. Architect, conceptual. Designer, logical and internal. Database administrator, the D B A, implements and monitors. Owner decides access and corrects. Steward checks quality.
+SAM: And five.
+MAYA: Line five. The six causes of bad quality, as short keywords. Sources, judgment, computing, volume, changing needs, many processes.
+SAM: Got it. Quiz me.
+MAYA: Five questions. Question one. Name the three data models the catalog stores, and the one it typically doesn't.
+[PAUSE]
+SAM: It stores external, logical, internal. It doesn't store conceptual.
+MAYA: Correct. The conceptual model is independent of any database product, so it stays out.
+MAYA: Question two. An online store has an order with no created date. A supplier is spelled two different ways in two tables. And the driver list used to send deliveries out tonight was last refreshed a week ago. Name the dimension and the category for each.
+[PAUSE]
+SAM: Missing date is completeness, contextual. Two spellings is consistency, representation. And the week-old list is accuracy, intrinsic, because it's wrong.
+MAYA: First two are right. The week-old list is timeliness, contextual. It was correct when it was pulled. It's just too old for tonight's job.
+MAYA: Question three. Explain why data quality is called relative.
+[PAUSE]
+SAM: Because it's fitness for use. The same data can be good enough for one job and not for another.
+MAYA: Right. Fine for a financial report, not good enough for trading. Quality is judged against the intended use.
+MAYA: Question four. Which of these is the correct order for total data quality management, the T D Q M? A, measure, define, improve, analyze. B, define, measure, analyze, improve. C, define, analyze, measure, improve.
+[PAUSE]
+SAM: B. Define, measure, analyze, improve.
+MAYA: Correct. You can't measure until you've defined which dimensions matter. And you can't fix what you haven't traced to a root cause.
+MAYA: Question five. An analyst runs weekly checks on target records. They find conflicting entries from two source systems and trace why they conflict. A manager decides which teams may see those records. Name both roles and explain the difference.
+[PAUSE]
+SAM: The analyst is the data owner, since they maintain the records. The manager is the steward.
+MAYA: Flipped. The analyst is the data steward, because checks, corrective measures, and root cause are quality work. The manager is the data owner, because final authority on access and usage is what defines an owner.
+SAM: Damn, I walked right into that one.
+MAYA: Better here than on November first. Full recap. The catalog is where the database describes itself, with three names, and it typically doesn't hold the conceptual model. Quality is fitness for use, in four categories, intrinsic, contextual, representation, access.
+SAM: Governance runs on define, measure, analyze, improve.
+MAYA: And the roles. The owner decides and corrects. The steward checks. The database administrator, the D B A, runs it.
+SAM: And next time somebody asks whether it's pounds or newtons, there's a data dictionary for that. That's part 7 of 12. Drive safe.

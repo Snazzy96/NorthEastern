@@ -1,0 +1,322 @@
+# Part 2: Inside the Database Management System
+# Modules 1 and 2. The three-layer architecture, physical and logical data independence, the catalog, users and languages, the components inside the D B M S, and how to categorize one.
+
+SAM: October 2013. The United States government launches Healthcare dot gov. The website where millions of people are supposed to sign up for health insurance.
+MAYA: And huge crowds show up on day one.
+SAM: And the site buckles.
+MAYA: It buckled hard. Only a handful of people managed to enroll on day one.
+MAYA: Now, plenty of things went wrong there. So I'm not blaming one piece of software. But there's a lesson for us. A system built for many people at once has to handle many people at once.
+SAM: Sounds obvious when you say it.
+MAYA: It's easy to say and hard to build. Every database management system, every D B M S, has parts built for exactly that. Their job is keeping the data right when a crowd shows up. Today we meet them.
+SAM: I'm Sam, here with Maya. And Maya, our listener told us this is the stretch where he got lost last time.
+MAYA: So this time we go slowest right here. One layer at a time. One component at a time. Lots of recaps.
+SAM: Before we start, remind me what we did last part. Plain words.
+MAYA: Last part was one question. Why do databases exist? Before databases, every program kept its own file, and carried its own map of that file. That caused five problems. Duplication, inconsistency, concurrency control problems, strong coupling, and hard integration.
+SAM: And the fix was one shared copy with a gatekeeper.
+MAYA: Right. The database approach. Data stored once, managed by the database management system, the D B M S. And the map, meaning the definitions, kept in one place called the catalog.
+SAM: And the vocabulary. Database is the stuff. The database management system, the D B M S, is the software. Database system is both.
+MAYA: And four data models, like four drawings of the same house. Conceptual, the business sketch. Logical, tables for a kind of system. Internal, storage and indexes. External, the views, each user's window.
+SAM: Okay. I'm with you. So what's on the exam from today?
+MAYA: Modules one and two. The three layers and the two kinds of data independence. The catalog. What each piece inside the software does. And how to categorize a database management system, a D B M S. The professor tests understanding, not memorization. So we're going for the why.
+SAM: Where do we start?
+MAYA: With the three-layer architecture. Some sources call it the three-schema architecture. Same idea.
+SAM: Layers of what, though? That's exactly where I got lost last time.
+MAYA: Fair. Layers of description. Remember the four drawings of the house? The three-layer architecture stacks those drawings, top to bottom, and shows how they relate to each other.
+SAM: Okay. Show me.
+MAYA: Let's use your phone contacts. Your phone has one contact list. Lots of apps use it. Your messages app, your maps app, your email.
+SAM: Sure.
+MAYA: We'll go one layer at a time. The book starts in the middle, so we will too.
+SAM: Middle layer.
+MAYA: The middle layer is called the conceptual and logical layer. One layer with a double name, because it holds two of our drawings. The conceptual model and the logical model.
+SAM: Both drawings in the same layer?
+MAYA: Both. Together they're the whole design of the data. What things exist, what details they have, and how they connect.
+SAM: In phone terms?
+MAYA: The design of the contact list itself. Every contact has a name, a phone number, and an email. That's the middle layer. It's the full picture, for everybody.
+SAM: So the middle layer is the full design. Conceptual and logical, living together.
+MAYA: Yes. The book's example is a company that buys and sells things. Its middle layer has products, customers, invoices, and deliveries.
+SAM: Got it. Now go up?
+MAYA: Now go up one. The top layer is the external layer. It holds the external model, which means the views.
+SAM: The windows from last time.
+MAYA: Right. A view is a window on a carefully selected part of the logical model. It shows what one application or user group needs, and it hides the rest.
+SAM: Phone version.
+MAYA: Your maps app sees your contacts' addresses. Your messages app sees names and phone numbers. Neither one needs everything.
+SAM: And the book's company?
+MAYA: Three views, for three departments. Finance gets one. Customer service gets one. Logistics gets one. Same data underneath, three windows on top.
+SAM: Why hide stuff, though?
+MAYA: Because hiding is security. Views control data access. If a view doesn't include salaries, the person using it can't see salaries. So security comes built in.
+SAM: Okay. And the bottom?
+MAYA: The bottom layer is the internal layer. It holds the internal model. That's how the data is physically stored and organized.
+SAM: The plumbing behind the walls, from last part.
+MAYA: Exactly. Which disk, which files, which indexes. On your phone, it's how the contact list is actually saved on the memory chip. You never see it, and you never want to.
+SAM: Wait. Hold on, I'm getting lost again. Say all three a different way.
+MAYA: Sure. Picture a big grocery store. The shop floor is the top. Each shopper sees the aisles they walk down. That's the external layer.
+SAM: Okay.
+MAYA: The store's master inventory list is the middle. Every product the store carries, with its price and its category. That's the conceptual and logical layer.
+SAM: And the bottom?
+MAYA: The warehouse out back. Which shelf, which pallet, which corner. That's the internal layer. Shoppers never go back there.
+SAM: Okay, that landed. Top is what each person sees. Middle is the full design. Bottom is where it physically sits.
+MAYA: That's the three-layer architecture. Top to bottom. External, conceptual and logical, internal.
+SAM: And four drawings fit into three layers, because the middle holds two.
+MAYA: Exactly. One more word trap here. Don't call it three-tier. Three-tier is about how servers are set up, which is a different idea. The book's name is three-layer.
+SAM: Three-layer. Got it. So why bother with layers at all?
+MAYA: Two reasons. The first one you already have. Views control access, so security comes built in.
+SAM: And the second?
+MAYA: The big one. Data independence. The idea is, a change in one layer should have minimal impact on the layers above it.
+SAM: Say it plain.
+MAYA: You can redo the plumbing in the basement without making everyone upstairs move out.
+SAM: Data independence. Change one layer, and the others barely notice.
+MAYA: Right. And there are two kinds. One at a time.
+SAM: First kind.
+MAYA: First, physical data independence. You can reorganize the physical storage without touching the logical model, the views, or the applications.
+SAM: So the change happens down in the warehouse.
+MAYA: Yes. Move the data to a faster disk. Add an index so searches run faster. The shoppers don't notice anything, except the store got quicker.
+SAM: Phone version.
+MAYA: You get a new phone, and your contacts get saved a new way on a new chip. Your messages app still finds your mom's number. Nothing upstairs changed.
+SAM: Physical data independence. The bottom layer changes, and nobody above it has to.
+MAYA: Exactly. And for the exam, one more detail. To make that work, the software provides an interface. It sits between the logical and internal models.
+SAM: An interface. Like a translator between the middle and the bottom.
+MAYA: Good word for it. The translator absorbs the change.
+SAM: Second kind.
+MAYA: Second, logical data independence. You can change the logical model with minimal impact on the views and the applications.
+SAM: So this time it's the middle that changes.
+MAYA: Right. Say you add a new detail, like a birthday field on every contact. Your messages app never asked for birthdays. So it keeps working exactly as before.
+SAM: Because it's looking through its own window.
+MAYA: Exactly. The book says the views act as a protective shield. And here, the software provides an interface between the conceptual and logical layer and the external layer.
+SAM: Wait, slower. Which translator goes with which?
+MAYA: Physical independence, the translator sits between the middle and the bottom. Logical independence, the translator sits between the middle and the top. And the views are the shield.
+SAM: Okay. So physical means the disk. Logical means the design.
+MAYA: Yes. Burn this in. Physical is storage. Logical is schema. And the views are the shield.
+SAM: Let me recap the layers. Three layers. External on top, the views. Conceptual and logical in the middle, the full design. Internal on the bottom, storage. Physical independence, change the storage, nothing above changes. Logical independence, change the design, the views shield the apps.
+MAYA: Perfect. That's the hardest stretch of the whole part, and you just said it clean.
+SAM: Now this catalog. Last part you said it's where the map lives.
+MAYA: Right. The course calls it the heart of the database management system, the D B M S. It stores the metadata. Meaning, the definitions of the external, logical, and internal models. And it keeps those three consistent with each other.
+SAM: So it's a library card catalog that also makes sure the cards don't contradict each other.
+MAYA: Good. Now here's the classic trap. Count the models I just listed.
+SAM: External, logical, internal. Three. Wait. Where's conceptual?
+MAYA: The conceptual model is typically not stored in the catalog.
+SAM: Why not? It's the most important one.
+MAYA: Because the conceptual model is independent of any database management system, any D B M S. It's the whiteboard sketch. The software only stores what it actually runs. The whiteboard never goes in the catalog.
+SAM: Catalog holds three. External, logical, internal. Never conceptual.
+MAYA: That one line is probably worth points.
+SAM: Who actually builds all this?
+MAYA: Five roles, in the order the book lists them. Think of building a house again. First, the information architect. They design the conceptual model from the business requirements.
+SAM: The architect who sits with the family and asks what they need.
+MAYA: Exactly. Second, the database designer. They turn the conceptual model into the logical and internal models.
+SAM: The engineer who turns the sketch into real plans.
+MAYA: Right. Third, the database administrator. They implement it in a database management system, a D B M S, and they monitor it.
+SAM: The builder who also keeps an eye on the house afterward.
+MAYA: Close enough. Fourth, application developers write programs on top. Fifth, business users run those programs.
+SAM: Architect, designer, administrator, developers, users.
+MAYA: Nice. Now the languages. There are two. First, data definition language, the D D L. It defines structure. The database administrator uses it to express the external, logical, and internal models.
+SAM: So data definition language, the D D L, is building the shelves.
+MAYA: Perfect. Second, data manipulation language, the D M L. It works with the data itself. Retrieve, insert, update, delete.
+SAM: And data manipulation language, the D M L, is putting stuff on the shelves and taking it off.
+MAYA: Yes. And structured query language, S Q L, does both jobs.
+SAM: Recap. The catalog is the heart, and it holds three models, not conceptual. Five roles, architect down to business user. Data definition language, the D D L, builds the shelves. Data manipulation language, the D M L, moves the stuff. Structured query language, S Q L, does both.
+MAYA: Great. Take a breath, because now we open the hood.
+SAM: Module two. What's inside the database management system, the D B M S?
+MAYA: Think of a restaurant with three zones. The front door, where you get checked in. The kitchen, where your order gets planned and cooked. And the pantry, where the actual food is stored and protected.
+SAM: Front door, kitchen, pantry.
+MAYA: We'll walk through them in that order, one worker at a time.
+SAM: Front door.
+MAYA: First, the connection manager. It sets up your connection to the database. And it checks your login credentials, like your user name and password.
+SAM: The host at the door, checking your reservation.
+MAYA: Yes. And when you pass, it hands you a connection handle. Think of the little buzzer a busy restaurant gives you. That's your ticket for the rest of the visit.
+SAM: Next.
+MAYA: Next, the security manager. It checks your privileges. What you're allowed to read, and what you're allowed to change.
+SAM: So the wristband at a concert. General admission or backstage.
+MAYA: Exactly. Some users get read access, others get write access. And the security manager looks up those privileges in the catalog.
+SAM: So connection manager is, can you get in. Security manager is, what can you touch.
+MAYA: That's the split. Next, the data definition language compiler, the D D L compiler. When someone defines new structure, this piece handles it.
+SAM: In restaurant terms?
+MAYA: It's the person who adds a new dish to the official recipe book. First they check the recipe is written correctly. Then they rewrite it in the house format. Then they file it in the book.
+SAM: And the real version?
+MAYA: It parses the definitions and checks the syntax. It translates them into an internal format. And it registers them in the catalog. That's the piece that writes the catalog.
+SAM: So the data definition language compiler, the D D L compiler, is the catalog's librarian.
+MAYA: Good. Recap of the front door. Connection manager, can you get in. Security manager, what can you touch. The data definition language compiler, the D D L compiler, files new definitions into the catalog.
+SAM: Now the kitchen.
+MAYA: The kitchen is the query processor. It handles your requests. Getting data, adding it, changing it, removing it. It has five parts, in the order a request flows through them.
+SAM: Five. Okay, slowly.
+MAYA: In kitchen words first. Take the order. Check the order. Tidy the order. Plan the cooking. Cook it. Now the real names, one at a time.
+SAM: Part one.
+MAYA: Part one is the data manipulation language compiler, the D M L compiler. Programs usually have database requests tucked inside them. This piece pulls those requests out and compiles them.
+SAM: Hold on, back up. Compiling what, exactly?
+MAYA: Your request. And here's a split the exam loves. There are two styles of data manipulation language. Let's do them with a taxi.
+SAM: A taxi?
+MAYA: Style one. You get in and give turn-by-turn directions. Left here, right at the light, stop at the third house. That's procedural data manipulation language, procedural D M L.
+SAM: You tell it how.
+MAYA: Right. It's record at a time. The program walks from one record to the next, step by step.
+SAM: And style two.
+MAYA: Style two. You just say the address, and the driver figures out the route. That's declarative data manipulation language, declarative D M L.
+SAM: You tell it what.
+MAYA: Yes. It's set at a time. You describe what you want, and the software figures out how to get it. Structured query language, S Q L, is declarative.
+SAM: Wait, I'm lost. Why does this matter for the kitchen?
+MAYA: Because the kitchen only exists for style two. The old hierarchical and network systems used procedural data manipulation language, procedural D M L. And they had no query processor at all.
+SAM: No kitchen?
+MAYA: No kitchen. The developer had to cook it themselves. They had to know every detail of the storage to write a fast request.
+SAM: So procedural is turn-by-turn, record at a time, no query processor. Declarative is just give the address, set at a time, like structured query language, S Q L.
+MAYA: Exactly right.
+SAM: Part two.
+MAYA: Part two is the query parser. It checks your request for syntax and meaning. It uses the catalog to make sure the things you're asking about actually exist.
+SAM: The waiter checking the dish is on the menu.
+MAYA: Exactly. Order something the kitchen doesn't make, and the waiter stops you right there.
+SAM: Part three.
+MAYA: Part three is the query rewriter. It simplifies the request using built-in rules. And here's the key. It does that independent of the current database state. It never looks at indexes, or at what's in the data right now.
+SAM: So it just tidies up the wording.
+MAYA: Right. Like a waiter turning, no onions, extra cheese, actually no onions, into one clean ticket. They don't need to open the fridge for that.
+SAM: Part four.
+MAYA: Part four is the query optimizer. This one works based on the current database state.
+SAM: So this one opens the fridge.
+MAYA: Exactly. Think of a map app with live traffic. The optimizer knows what indexes exist, and what the data looks like right now. It builds several execution plans, like several routes. Then it costs each one on input output, processing, and time.
+SAM: And picks the fastest route.
+MAYA: The cheapest plan, yes. The textbook calls the optimizer a key competitive asset. A better optimizer makes a better product.
+SAM: So the rewriter and the optimizer do the same job. They both make the query better.
+MAYA: Not quite, and that's the trap. The rewriter tidies, and ignores the current state. The optimizer plans, and uses the current state. Tidy without the fridge. Plan with the fridge.
+SAM: Part five.
+MAYA: Part five is the query executor. It takes the winning plan and runs it, by calling the storage manager.
+SAM: The cook who actually sends someone to the pantry.
+MAYA: Right.
+SAM: Let me recap the kitchen. The data manipulation language compiler, the D M L compiler, takes the order. The parser checks it against the menu. The rewriter tidies, no fridge. The optimizer plans, with the fridge. The executor cooks, by calling the pantry.
+MAYA: All five, in order. Beautiful.
+SAM: Pantry time.
+MAYA: The pantry is the storage manager. It controls access to the physical files, and makes sure data is stored correctly and efficiently. There are four managers inside. One at a time.
+SAM: First.
+MAYA: First, the transaction manager. A transaction is a group of reads and writes that has to happen as one unit.
+SAM: Example.
+MAYA: Moving money between two of your bank accounts. Money leaves one, and arrives in the other. You never want only half of that.
+SAM: Hell no.
+MAYA: So the transaction manager commits a transaction that succeeds, which makes it permanent. And it rolls back a transaction that fails, so no bad, half-finished data sticks around.
+SAM: All or nothing.
+MAYA: All or nothing. It also builds a schedule, so lots of transactions can interleave efficiently. And it guarantees four properties. Atomicity, consistency, isolation, and durability, which spell ACID.
+SAM: So the transaction manager is the all-or-nothing boss. And it guarantees atomicity, consistency, isolation, and durability, the ACID properties.
+MAYA: Exactly.
+SAM: Second.
+MAYA: Second, the buffer manager. It caches data in memory, because memory is much faster than disk.
+SAM: Cache. Like my browser keeping stuff so the page loads faster.
+MAYA: Same idea. Think of a cook keeping salt and oil right next to the stove, instead of in the back. One idea it leans on is data locality. Data that was used recently is likely to be used again.
+SAM: Like how I reorder the same lunch every day.
+MAYA: Exactly. The other idea is the twenty eighty rule. Eighty percent of transactions touch only twenty percent of the data. So keep that busy twenty percent close.
+SAM: Like this week's orders getting looked at way more than last year's.
+MAYA: Right. That's the hot twenty percent.
+SAM: Third.
+MAYA: Third, the lock manager. It handles concurrency control, using read locks and write locks.
+SAM: Concurrency. Two things at once. The referee from last part.
+MAYA: The referee is back. Think of the lock on a bathroom door. One person goes in, everybody else waits. A read lock lets you read something. A write lock lets you change it.
+SAM: Example with data?
+MAYA: Our listener's landlord app. Two repair people tap accept on the same repair request, at the same second. The lock makes one of them wait, so the job doesn't get handed out twice.
+SAM: Fourth.
+MAYA: Fourth, the recovery manager. It keeps a log file of every operation.
+SAM: Like the undo history in a document.
+MAYA: Good. If a transaction gets aborted, the recovery manager uses the log to undo it. And after a crash, it uses the log for crash recovery.
+SAM: So say the power cuts out in the middle of moving my money.
+MAYA: The recovery manager uses the log to undo the half-finished transaction. Two people claiming the same thing is the lock manager and the transaction manager. Watch for that combo on the exam.
+SAM: So this is the Healthcare dot gov stuff.
+MAYA: Same lesson. Again, I won't pin that launch on one component. But a crowd showing up at once is the real test. That's what the lock, transaction, and buffer managers exist for.
+SAM: Recap the pantry. Transaction manager, all or nothing, atomicity, consistency, isolation, durability, ACID. Buffer manager, keeps the hot stuff in memory, twenty eighty. Lock manager, the bathroom door. Recovery manager, the undo log.
+MAYA: And the short version. Lock decides who waits. Transaction decides all or nothing. Buffer is speed. Recovery is safety.
+SAM: Anything else in the building?
+MAYA: The database management system utilities, the D B M S utilities. Think of the restaurant's support staff. Loading data in, reorganizing it, and monitoring performance. Plus user management, and backup and recovery.
+SAM: Big recap of the hood. Front door, connection manager and security manager. Then the data definition language compiler, the D D L compiler, writing the catalog. Kitchen, the query processor, five parts. Pantry, the storage manager, four managers. Plus utilities.
+MAYA: That's the whole building.
+SAM: Last piece. Categorizing a database management system, a D B M S.
+MAYA: Think about how you'd categorize cars. By engine type. By number of seats. By how they're built. By what you use them for. And one car can sit in several categories at once.
+SAM: A gas, five-seat, family car.
+MAYA: Right. The book uses four criteria the same way. Data model, degree of simultaneous access, architecture, and usage. And one database management system, one D B M S, can sit in several categories at once.
+SAM: One at a time.
+MAYA: Criterion one, the data model. That's the engine type. The two old ones first. Hierarchical, shaped like a tree, and network. Both are old, procedural, with no query processor.
+SAM: The turn-by-turn crowd.
+MAYA: Exactly. Then relational, which means tables. It's the most popular, and it uses structured query language, S Q L.
+SAM: Next.
+MAYA: Object-oriented. It has no impedance mismatch with object-oriented programming languages. But it's niche.
+SAM: Wait. Impedance mismatch. Say that slower.
+MAYA: Programming languages like Java hold data as objects. Relational databases hold data as tables. Translating between the two shapes is a pain, and that pain is called the impedance mismatch. Object-oriented databases store objects directly, so there's no translation.
+SAM: Like a plug adapter. If the plug already fits, you don't need one.
+MAYA: Perfect. Next, object-relational. That's relational plus object-oriented extensions, and it still uses structured query language, S Q L. Postgres has some of those extensions, but the book lists it as relational.
+SAM: More?
+MAYA: Two more. Extensible markup language databases, the X M L databases. And the not only structured query language databases, called No S Q L.
+SAM: That last one has flavors, right?
+MAYA: Four flavors. Key-value, document, column-oriented, and graph. You'll meet MongoDB and Neo four J later in the course.
+SAM: Criterion two.
+MAYA: Degree of simultaneous access. That's the number of seats. And the Coursera reading never explains it, which is sneaky.
+SAM: So what is it?
+MAYA: Single-user versus multi-user. One person at a time, or many at once. That's the answer.
+SAM: Criterion three.
+MAYA: Architecture, meaning how it's built and where it runs. First, client-server. Clients send requests to a server.
+SAM: Like ordering at a counter.
+MAYA: Right. Its extension is N tier, with separate application, database, and web servers. Then there's cloud.
+SAM: Okay.
+MAYA: Then federated. A federated system gives you one uniform interface over several underlying databases and file systems.
+SAM: One front door over lots of buildings.
+MAYA: Exactly. And last, in-memory. All the data lives in memory instead of on disk.
+SAM: Federated. That sounds like his Power Query thing again. One front end over a bunch of sources.
+MAYA: It has the same shape, yes. And this makes a great interview answer. He can say, my pipeline gave people one view over many sources, the way a federated system does.
+SAM: But?
+MAYA: But a federated database management system, a federated D B M S, is still the real thing. It has the catalog and transactions behind it. A pile of queries doesn't. Knowing that difference is what makes him sound senior.
+SAM: Honest, and it shows he gets it. Criterion four.
+MAYA: Usage, meaning what you use it for. The big pair first, one at a time. Online transaction processing, O L T P. That's lots of small, real-time transactions from many users.
+SAM: Example.
+MAYA: A coffee shop register. Every sale is a tiny transaction, all day long, from many registers.
+SAM: And the other half of the pair.
+MAYA: Online analytical processing, O L A P. That's heavy queries over history, to support decisions.
+SAM: The monthly report on which drinks sold best.
+MAYA: Exactly. Online transaction processing, O L T P, is the live register. Online analytical processing, O L A P, is the report.
+SAM: Any other usage types?
+MAYA: A few smaller ones. Multimedia, spatial, and sensor. Then mobile, and open-source.
+SAM: Spatial. That's the imagery world.
+MAYA: Yep. Two and three dimensional objects.
+SAM: Recap the categories. Four criteria. Data model, like relational, or not only structured query language, No S Q L. Simultaneous access, single-user or multi-user. Architecture, like client-server, cloud, federated, in-memory. Usage, like online transaction processing, O L T P, or online analytical processing, O L A P. And one system can be in several.
+MAYA: Perfect.
+SAM: Okay. Exam traps. I'll get some wrong. Mostly on purpose.
+MAYA: Go.
+SAM: Adding an index to speed up a slow query, with no application changes. That's logical data independence.
+MAYA: No. An index is storage. That's physical data independence. Logical is when the design changes, like adding a column, and the views keep working.
+SAM: The catalog stores all four data models.
+MAYA: Three of them. External, logical, internal. The conceptual model is typically not in the catalog. It's independent of any database management system, any D B M S.
+SAM: The query optimizer simplifies the query without looking at the database.
+MAYA: That's the rewriter. The optimizer depends on the current state, indexes and statistics included.
+SAM: The buffer manager keeps the log file for crash recovery.
+MAYA: No. The buffer manager is about speed, caching in memory. The recovery manager keeps the log, and undoes aborted transactions. Buffer is speed, recovery is safety.
+SAM: And the lock manager guarantees atomicity, consistency, isolation, and durability, the ACID properties.
+MAYA: Careful. The transaction manager guarantees atomicity, consistency, isolation, and durability, the ACID properties. It's the one that commits and rolls back. The lock manager handles read and write locks for concurrency. Lock decides who waits. Transaction decides all or nothing.
+SAM: Cheat sheet time. What goes on from today?
+MAYA: Four lines. Line one. Layers top to bottom, external, conceptual and logical, internal. Physical independence is storage. Logical independence is schema, and the views are the shield. The catalog holds external, logical, internal, never conceptual.
+SAM: Line two.
+MAYA: The query processor in order. Data manipulation language compiler, the D M L compiler, then parser, rewriter, optimizer, executor. The rewriter ignores the state. The optimizer uses it.
+SAM: Line three.
+MAYA: The storage manager. Transaction is all or nothing, atomicity, consistency, isolation, durability, ACID. Buffer is cache and twenty eighty. Lock is concurrency. Recovery is the log.
+SAM: And four.
+MAYA: Four criteria to categorize. Data model, simultaneous access, architecture, usage. Online transaction processing, O L T P, is the live register. Online analytical processing, O L A P, is the report.
+SAM: Rapid-fire quiz. Five questions. Swing with me.
+MAYA: Question one. A database administrator moves the sales table to faster storage, and adds an index. No application or view changes. Which kind of data independence is that, and which layer changed?
+[PAUSE]
+SAM: Logical data independence. The logical layer changed.
+MAYA: No. Physical data independence, and the internal layer changed. The storage moved. The schema didn't.
+MAYA: Question two. Which component registers new data definitions in the catalog? The query optimizer, the data definition language compiler, the recovery manager, or the connection manager.
+[PAUSE]
+SAM: The data definition language compiler, the D D L compiler.
+MAYA: Right. It parses the definitions, translates them to an internal format, and writes them into the catalog.
+MAYA: Question three. Explain the difference between the query rewriter and the query optimizer.
+[PAUSE]
+SAM: The rewriter cleans up the query without caring what's in the database. The optimizer looks at the current state, like indexes, builds a few plans, and picks the cheapest.
+MAYA: Nailed it. The rewriter is state-independent. The optimizer is state-dependent, and costs plans on input output, processing, and time.
+MAYA: Question four. Why did the old hierarchical and network systems have no query processor?
+[PAUSE]
+SAM: Because they used procedural data manipulation language, procedural D M L. Record at a time. The program walked through the data itself, so the developer had to know every storage detail.
+MAYA: Exactly. Turn-by-turn directions don't need a driver who plans the route.
+MAYA: Question five. A coffee shop's checkout system records thousands of small sales every day, from many registers at once. Name two categories this database management system, this D B M S, falls into, using two different criteria.
+[PAUSE]
+SAM: Online analytical processing, O L A P, and multi-user.
+MAYA: Half right. Multi-user is correct for simultaneous access. But many small, real-time transactions is online transaction processing, O L T P. Online analytical processing, O L A P, is the analysis you'd run on those sales later.
+SAM: The P's got me.
+MAYA: Transaction versus analytical. Live register versus report.
+SAM: Alright, wrap it up. Full recap, slow.
+MAYA: Here's today in plain words. The three-layer architecture stacks the data models. External on top, the views. Conceptual and logical in the middle, the full design. Internal on the bottom, storage.
+SAM: And why layers.
+MAYA: Views give you security. And layers give you data independence. Physical is storage. Logical is schema, with the views as the shield.
+SAM: Then the catalog.
+MAYA: The heart of the system. It holds the external, logical, and internal definitions, never the conceptual one.
+SAM: And the hood.
+MAYA: Front door, the connection and security managers. The data definition language compiler, the D D L compiler, writes the catalog. The kitchen is the query processor. Take the order, check it, tidy it, plan it, cook it. The pantry is the storage manager. Transaction, buffer, lock, recovery. And four ways to categorize the whole thing.
+SAM: And Healthcare dot gov is the reminder. A crowd at once is the real test.
+MAYA: Everything after this builds on these words. So make them automatic.
+SAM: That's part 2 of 12. Drive safe.

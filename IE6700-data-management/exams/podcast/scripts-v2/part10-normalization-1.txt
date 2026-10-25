@@ -1,0 +1,275 @@
+# Part 10: Normalization, One Fact in One Place
+# Module 7, first half. Anomalies, informal guidelines, functional dependencies, prime vs non-prime, finding candidate keys, first and second normal form. Beginner pace rewrite of v1 episode 7.
+
+SAM: Okay, so my sister runs the roster for her kid's soccer club. One giant spreadsheet.
+SAM: Every row is a kid. And every row also has the coach's name and the coach's phone number.
+MAYA: Oh no. I know exactly where this goes.
+SAM: Coach gets a new phone. She updates the first ten rows, gets distracted, and the other thirty rows keep the old number.
+SAM: A week later, another parent grabs the coach's number off some random row. Blasts it to every family, the night before a tournament. Dead number.
+MAYA: That has a name. It's called an update anomaly. One fact, stored forty times, and the copies drifted apart.
+MAYA: And here's the part I want you to hear. Nobody did anything stupid. The table was built to fail.
+SAM: Built to fail. Okay. So what fixes it?
+MAYA: Normalization. It's a set of rules for cutting a table into smaller tables. The goal is that every fact lives in exactly one place.
+MAYA: Think of the contacts app on your phone. Your mom's number is stored once. Your texts, your calls, your maps, they all look it up there. You change it once, and everything sees the new number.
+SAM: Versus writing her number on forty sticky notes.
+MAYA: Exactly. The roster was forty sticky notes. Normalization turns it back into one contact card.
+SAM: Welcome back to the commute. This is part ten. What does the exam want from me here?
+MAYA: Your professor said in his live session that normalization is very important for the midterm.
+MAYA: Expect a question like this. Here's a table, and here are its business rules. List the functional dependencies. Find the candidate keys. Say the highest normal form. Then split it up, showing primary keys and foreign keys.
+SAM: That's a lot of words I don't know yet.
+MAYA: That's fine. That's what today is for. This part covers the first half. The problems, the gut-check rules, functional dependencies, how to find keys, and the first two normal forms.
+MAYA: Next part covers the rest of the ladder, and a full worked example out loud.
+SAM: Okay. Start me at zero.
+MAYA: Zero it is. First, why bother? The book says normalization pays off at two levels.
+MAYA: At the logical level, people can understand what the data means, and they can write correct queries. At the implementation level, storage gets used efficiently, and the risk of inconsistent updates goes down.
+SAM: So, easier to read, and fewer contradictions.
+MAYA: That's it in plain words. Now, the problems normalization fixes. There are three of them, and they're all called anomalies.
+SAM: Anomaly. Like a weird thing.
+MAYA: Right. An anomaly is a weird, bad thing that happens when you change the data. There are three kinds. Insertion, deletion, and update. We'll take them one at a time.
+MAYA: Your professor's slides use one table for all three. It's called supplies. Every row is one supplier supplying one product.
+MAYA: On every row, you've got the supplier number, the supplier's name and address, the product number, and the product's name.
+SAM: So if a supplier sells ten products, that's ten rows.
+MAYA: Ten rows. And the supplier's address is written on all ten.
+MAYA: One more thing about this table. The primary key is two columns together. Supplier number plus product number.
+SAM: Why both?
+MAYA: Because one supplier sells many products, and one product comes from many suppliers. So neither one alone is unique. The pair is.
+SAM: Okay. Supplies table. Supplier and product on every row. Key is both numbers together.
+MAYA: Perfect. Anomaly number one. The insertion anomaly.
+MAYA: Say you want to add a brand new product. Nobody supplies it yet. You can't add it.
+SAM: Why not? Just type it in.
+MAYA: Because the key is supplier number plus product number. There's no supplier, so that half of the key would be empty. And no part of a primary key is allowed to be NULL.
+MAYA: That's the entity integrity constraint from the relational model. Remember it from part eight. It bites you right here.
+SAM: Wait, I'm lost. Say that again slower.
+MAYA: Sure. Think of a gym sign-in sheet. Every line needs two things. A member's name, and a class.
+MAYA: Now a new member joins, but hasn't taken a class yet. Where do you write them down? There's no line for them. Every line needs a class.
+SAM: Oh. So the new member just doesn't exist on paper until they show up to a class.
+MAYA: Exactly. And the new product doesn't exist until somebody sells it. An insertion anomaly means you can't add one fact without some other fact that doesn't exist yet.
+SAM: Got it. Can't add the thing until its partner shows up.
+MAYA: Anomaly number two. The deletion anomaly. It's the mirror image.
+MAYA: Say you delete all of one supplier's rows. Maybe they went out of business. Any product facts that only lived on those rows vanish too.
+MAYA: You meant to delete one thing, and you lost a different thing.
+SAM: Like when I delete a text thread and lose the address somebody sent me in it.
+MAYA: That's a great version of it. You wanted the thread gone. You didn't want the address gone. But the address only lived there.
+SAM: Okay. Deletion. Delete one fact, lose another one by accident.
+MAYA: Anomaly number three. The update anomaly. That's your sister's coach.
+MAYA: The supplier's address sits on every one of their rows. So one real-world change means many edits. And if you miss one, the data contradicts itself.
+MAYA: The slide says it plainly. Multiple updates, with the risk of inconsistency.
+SAM: Like a landlord who writes the plumber's number on every single repair request. Plumber changes numbers, and half the requests are wrong.
+MAYA: Same disease. One fact, many copies.
+SAM: Okay, so far. Let me try.
+SAM: Insertion, I can't add a new thing until its partner exists. Deletion, I delete one thing and lose another. Update, one fact sits in many rows, so changing it means many edits and some get missed.
+MAYA: That's a perfect recap. And all three come from the same root. The same fact is stored more than once, or two different things are crammed into one table.
+SAM: Give me a work version. Something I could say in an interview.
+MAYA: Here's how I'd say it in an interview. Imagine you built a big Power Query pipeline. It merges records from many source systems into one target list, and it feeds a dashboard.
+MAYA: When you merge, the output is flat. One fact about one target record can get copied onto fifty rows. Somebody fixes row twelve. Rows thirteen through fifty still say the old thing.
+SAM: And the dashboard grabs whichever row it hits first.
+MAYA: Right. So in the interview, you say something like this. I've seen update anomalies firsthand. Duplicate and conflicting records come from storing one fact in many places. The fix is to keep each fact in one source table, and only flatten for the dashboard at the end.
+SAM: That actually sounds smart.
+MAYA: It is smart. And it's exactly this chapter.
+SAM: Okay. Before the formal rules, is there a gut check?
+MAYA: Yes. These are called the informal design guidelines. Think of them as the smell test before the lab test. I'll give you four, one at a time.
+MAYA: Guideline one. Every table should be easy to explain in one sentence, with a meaningful name.
+MAYA: The book's joke example is a table called my relation one two three. Terrible name. And it mixes supplier facts and product facts together.
+MAYA: So the rule is, don't mix several kinds of things in one table. If you need the words "and also" to explain it, that's a smell.
+SAM: The roster is kids, and also coaches.
+MAYA: Exactly. That's the smell. Guideline two. Don't store the same fact more than once. Redundancy is what breeds those three anomalies.
+SAM: That one I get. Sticky notes.
+MAYA: Guideline three. Avoid lots of NULLs. If a column is empty on most rows, it probably describes some other thing, and it should move.
+MAYA: The book's example is a supplier's Twitter handle. Most suppliers didn't have one. So the book moves it into its own little table, supplier Twitter, with just the supplier number and the handle.
+SAM: So instead of a mostly empty column, you get a small table of only the people who have one.
+MAYA: Right. Guideline four is the tricky one. When you split a table, joining the pieces back together has to give you exactly the original rows. Nothing missing, and nothing fake.
+SAM: Hold on. How does a join invent fake rows?
+MAYA: Join on the wrong column. Say you split the roster into two tables. One has kid and team color. The other has coach and team color.
+MAYA: Now, two teams both wear blue. Join on color, and every blue kid gets matched to both blue coaches.
+SAM: Wait, I'm lost. Why both?
+MAYA: Try it with socks. You've got a pile of socks, and you pair them only by color. You've got two different blue pairs, one wool and one cotton. Matching only on blue, you'll make wool and cotton pairs that never belonged together.
+SAM: Oh. Color isn't enough to know which sock goes with which.
+MAYA: Exactly. Color doesn't pin down one team. So the join makes rows that never existed. Those fake rows have a name. They're called spurious tuples. Spurious means fake, and tuple means row.
+SAM: Spurious tuples. Fake rows from a bad join.
+MAYA: And the fix is to split along a real determinant, like team number, and keep that column in both tables. Then the join snaps back exactly.
+MAYA: A split that loses nothing and invents nothing is called a lossless decomposition.
+SAM: Lossless. Like music. Nothing lost.
+MAYA: Exactly like music.
+SAM: Okay, so far. Four gut checks. One, easy to explain, don't mix things. Two, don't repeat facts. Three, avoid mostly empty columns. Four, a split has to join back with nothing lost and nothing fake.
+MAYA: Perfect. Now we get to the formal tool. Functional dependency.
+SAM: I see arrows and my brain shuts off.
+MAYA: No arrows. Intuition first. Think of a license plate. If you know the plate number, there's only one car it can be.
+MAYA: That's the whole idea. Once you know one thing, there's only one possible answer for another thing.
+SAM: Plate number, one car. Okay.
+MAYA: Now the textbook term. That's called a functional dependency. We say the plate number determines the car.
+MAYA: Said a second way. If two rows have the same plate number, they must have the same car. Always. No exceptions.
+SAM: So a functional dependency means, same left thing, same right thing. Every time.
+MAYA: That's exactly it. Here's a couple more. A ticket number determines the ticket's date. A vendor number determines the vendor's phone.
+SAM: How do I say it out loud on the exam?
+MAYA: Left side first, then right side. "Vendor number determines vendor phone."
+MAYA: Or flip the sentence around. "Vendor phone is functionally dependent on vendor number." Same fact, two phrasings.
+SAM: And the left side has a name?
+MAYA: The left side is called the determinant. It's the thing doing the deciding.
+SAM: Determinant. The decider. Okay. And it works backwards too, right? Phone determines vendor number.
+MAYA: Not automatically. Direction matters. Student number determines advisor.
+MAYA: But advisor does not determine student number. One advisor has lots of students. Knowing the advisor doesn't tell you which student.
+SAM: Hmm. Give me that a different way.
+MAYA: Here's a real one. In 2004, Senator Ted Kennedy said he'd been stopped at airports several times. The reason was that a name like his was on a government watch list.
+MAYA: A person determines their name. You know the person, you know the name. But a name does not determine a person. Lots of people share a name.
+SAM: So the arrow only goes one way. And that's why names make bad keys.
+MAYA: Exactly. The book says the same thing. A social security number determines an employee name. Not the other way, because two employees can share a name.
+SAM: So how do I know which way the arrow goes? Can I just look at the data?
+MAYA: This is the one I want burned in. A functional dependency is a rule about every valid version of the table. It's not a pattern in today's rows.
+MAYA: Your export might happen to show one phone per vendor today. That proves nothing.
+SAM: Wait, why not? It's right there.
+MAYA: Think of a restaurant. Every customer tonight ordered one dessert. Does that mean the rule is one dessert per customer? No. It's just tonight. Tomorrow someone orders two.
+MAYA: So data can disprove a dependency. One counterexample kills it. But data can never prove one. Dependencies come from how the business works. Or the exam just hands them to you.
+SAM: That's the Power Query trap. Group by, everything's unique, ship it.
+MAYA: And then next month a vendor has two phones and your merge explodes. Yes. That's another good interview line. I don't trust uniqueness I saw in a sample. I check the business rule.
+SAM: Okay, so far. A functional dependency means, know the left side, there's one answer on the right. The left side is the determinant. The arrow only goes one way. And it comes from business rules, not from today's data.
+MAYA: That's the whole foundation. Now, three flavors of dependency you have to label. I'll use a grade sheet.
+MAYA: The columns are student number, course number, grade, advisor, and the advisor's office.
+SAM: Five columns. Okay.
+MAYA: And three business rules. Rule one. Student plus course, together, determines grade.
+MAYA: Rule two. Student determines advisor. Each student has one advisor.
+MAYA: Rule three. Advisor determines office. Each advisor has one office.
+SAM: So the key's student plus course.
+MAYA: We'll prove that in a minute. Flavor one, full dependency.
+MAYA: Grade depends on student plus course. And if you remove either half, it breaks. Student alone doesn't give you a grade. Course alone doesn't either.
+MAYA: Full means you need the entire left side. Nothing is removable.
+SAM: Like a bank safe deposit box that needs two keys. Mine and the bank's. Either one alone does nothing.
+MAYA: That's a perfect picture of a full dependency. Flavor two, partial dependency.
+MAYA: Advisor depends only on the student. And student is just part of the key. Course is dead weight for advisor.
+MAYA: So advisor is partially dependent on the key. It only needs a piece of it.
+SAM: Wait, slow down. Partial how?
+MAYA: Think of your gym. It logs your workouts by member number plus date. Your workout on a given day needs both. But your home address only needs your member number. The date is useless for that.
+MAYA: So in a table keyed on member number plus date, your address is partially dependent on the key. It only uses half.
+SAM: Okay. Partial means it leans on just a piece of the key.
+MAYA: Exactly. Flavor three, transitive dependency.
+SAM: Office depends on advisor, and advisor depends on student. So office is like, secondhand.
+MAYA: Secondhand is a great word for it. The key reaches office by hopping through advisor. And advisor is not a key.
+MAYA: Key to the middle, middle to the end, and the middle stop isn't a key. Office is really a fact about the advisor, sitting in a grade table.
+SAM: Like getting the coach's number by asking another parent.
+MAYA: Right. You're getting it secondhand, through someone who isn't the source. We'll go much deeper on transitive next part.
+SAM: Okay, so far. Full means it needs the whole key. Partial means it only needs a piece of the key. Transitive means it gets there secondhand, through something that isn't a key.
+MAYA: That's the three flavors. Now, prime versus non-prime.
+MAYA: Quick refresher from part eight first. A candidate key is a set of columns that pins down exactly one row, with no column you could drop. A table can have more than one candidate key.
+SAM: And one of them gets picked as the primary key.
+MAYA: Right. Now the new term. A prime attribute is a column that is part of some candidate key. Any candidate key, not just the one you picked as primary.
+SAM: Prime. Part of a key. Any key.
+MAYA: And everything else is non-prime. Non-prime columns are the ones that aren't in any candidate key.
+SAM: Give me a picture.
+MAYA: Think of a band. The candidate keys are the core members. Anyone who's a core member of any lineup is prime. The backup dancers and the roadies are non-prime.
+MAYA: In the grade sheet, student and course are prime. Grade, advisor, and office are non-prime.
+MAYA: And remember this, because it decides the hardest question next part. Second and third normal form only police the non-prime columns.
+SAM: Only the roadies get checked.
+MAYA: Only the roadies. Write that down later.
+SAM: Okay. So how did you know the key? Because I guessed.
+MAYA: Guessing is how people lose points. The method is called attribute closure.
+MAYA: Picture a row of dominoes. You push the first one, and it knocks over the next, and that one knocks over the next.
+MAYA: The closure of a set of columns is everything they determine, directly, or by chaining the rules together. Every domino that falls.
+SAM: So I start with some columns, and see how far the dominoes go.
+MAYA: Exactly. If the closure covers every column in the table, that set is called a superkey. It pins down the whole row.
+MAYA: And if it's also minimal, meaning you can't drop any column and still cover everything, it's a candidate key.
+SAM: Walk me through it slow. I'm driving.
+MAYA: Slow. Step one. Look for columns that never appear on the right side of any rule. Nothing determines them. So they have to be in every key.
+MAYA: In the grade sheet, the right sides are grade, advisor, and office. Never on the right side? Student and course.
+SAM: So student and course are in every key, no matter what.
+MAYA: Right. Step two. Start with those, and push the dominoes.
+MAYA: Begin with student and course. Student determines advisor, so add advisor. Advisor determines office, so add office. Student plus course determines grade, so add grade.
+MAYA: Now you're holding all five columns. So student plus course is a superkey.
+SAM: And step three is the minimal thing.
+MAYA: Step three. Try dropping each one. Student alone gets you student, advisor, office. No course, no grade.
+MAYA: Course alone gets you just course. So neither half works alone. That means student plus course is a candidate key.
+MAYA: And since every key has to contain both of them, it's the only candidate key.
+SAM: What if every column shows up on the right side somewhere?
+MAYA: Then try single columns first, then pairs. Keep every minimal one that covers everything. Same test each time. Does the closure reach every column, and can you drop anything.
+SAM: Okay, so far. Step one, columns never on the right are in every key. Step two, push the dominoes and see if you reach everything. Step three, try dropping each one to check it's minimal.
+MAYA: That's the method. Here's homework for tonight. Do it on paper, with letters, because textbook problems love letters. I'll say them in the radio alphabet so they survive the car speakers.
+MAYA: Five columns. Alpha, Bravo, Charlie, Delta, Echo.
+MAYA: Three rules. Alpha determines Bravo. Bravo determines Charlie. Alpha and Delta together determine Echo.
+MAYA: Find the key by closure. Then label each dependency full, partial, or transitive.
+MAYA: Spoiler. It's the grade sheet in disguise, and the key is Alpha and Delta together.
+SAM: Alpha and Delta. Got it. Okay, now the ladder.
+MAYA: The normal forms are a ladder. Each rung is a stricter test. Today we climb two rungs.
+MAYA: Rung one. First normal form. Every cell holds one single value. The book's words are atomic and single-valued.
+SAM: Atomic. Like it can't be split.
+MAYA: Exactly. Think of your phone contacts again. If someone has two numbers, each number gets its own line. You don't type both into one box with a comma.
+MAYA: So three things break first normal form. A list of values in one cell, like two phone numbers. A composite blob you'd have to pick apart, like a full address jammed in one cell. And repeating groups, like columns called phone one, phone two, phone three.
+SAM: I have built that spreadsheet. Phone one, phone two.
+MAYA: Everyone has. The fix is to pull the repeating thing into its own table, along with the key it belongs to.
+MAYA: The book's example is a department with several locations. You make a department location table, with the department number and one location per row. And the key is both of those together.
+SAM: So a department in three cities is three rows in the new table.
+MAYA: Three rows, one value each. And for a composite like an address, you just split it into its parts. Street, city, zip.
+SAM: Does the grade sheet pass?
+MAYA: It passes. Every cell has one value.
+SAM: Okay. First normal form. One value per cell, no lists, no blobs, no phone one phone two.
+MAYA: Rung two. Second normal form.
+MAYA: The table is in second normal form if it's already in first normal form, and no non-prime attribute is partially dependent on any candidate key.
+SAM: Say that again slower.
+MAYA: Every roadie needs the whole key. Not half of it.
+MAYA: Said another way. Every non-prime column has to depend on the entire candidate key, not on a piece of it.
+SAM: So advisor fails. It only needs student.
+MAYA: Advisor fails. So we decompose, which just means split the table.
+MAYA: Pull the determinant, student, out into its own table. Bring along everything that hangs off it. So the student table is student, advisor, and office, keyed on student.
+MAYA: Leave student, course, and grade behind, keyed on student plus course. And student in that table is now also a foreign key, pointing to the student table.
+SAM: So the grade table keeps student, but now it's like a coat check ticket to the student table.
+MAYA: That's exactly it. Student shows up in both tables, so the join snaps back. Lossless.
+SAM: But office is still hitchhiking in the student table.
+MAYA: Great catch. That's the third rung, and that's next part. Hold onto that thought.
+SAM: One question. When is second normal form free?
+MAYA: Good one. A partial dependency means depending on a piece of a key. If no candidate key has more than one column, there's no piece to depend on.
+MAYA: So if every candidate key is a single column, and the table is in first normal form, second normal form comes free.
+SAM: Single-column key, second normal form for free.
+MAYA: For free. But only second. Remember that. It's a trap next part.
+SAM: Okay, so far on the ladder. First normal form, one value per cell. Second normal form, every non-prime column needs the whole key. And if all the keys are one column, second comes free.
+MAYA: Perfect. Okay, exam traps. You take swings, I'll fix you.
+SAM: Prime means part of the primary key.
+MAYA: Wrong. Part of any candidate key. Say a table has two candidate keys. The columns in the second one are prime too, even though you didn't pick it as primary.
+MAYA: Same with second normal form. It's about partial dependency on any candidate key, not just the primary one.
+SAM: Okay. Any key. Next. A deletion anomaly is when the database won't let you delete something.
+MAYA: No. A deletion anomaly means deleting one fact accidentally destroys a different fact. Say a repair shop deletes a mechanic's last job, and his phone number goes with it.
+MAYA: The anomaly that blocks you is insertion. You can't add a new mechanic until he's on a job.
+SAM: So deletion loses stuff. Insertion blocks stuff.
+MAYA: That's the clean way to say it. Next swing.
+SAM: The sample rows show every course has one room, so course determines room.
+MAYA: No. Sample rows can't prove a dependency. They can only disprove one. Get the rule from the story, not the rows.
+MAYA: And watch the direction too. Writing the arrow backwards is a common way to lose points.
+SAM: Okay. Last one. If the key is a single column, the table is fully normalized.
+MAYA: No. A single-column key only buys you second normal form. There can still be secondhand facts inside. That's third normal form, next part.
+SAM: Okay, cheat sheet. What goes on my two pages from today?
+MAYA: Four lines. Line one. X determines Y means same X, same Y. And prime means part of any candidate key.
+SAM: Line two.
+MAYA: To find keys. Columns never on the right side are in every key. Compute the closure. Add columns until it covers everything. Then check you can't drop any.
+SAM: Line three.
+MAYA: The anomalies. Insertion, can't add without a partner. Deletion, lose a second fact. Update, many rows, risk of inconsistency.
+SAM: Line four.
+MAYA: First normal form, atomic and single-valued. Second normal form, no non-prime attribute depends on part of a candidate key. And it's automatic if no candidate key has more than one column.
+SAM: Quiz time.
+MAYA: Five questions, exam style. Question one. A repair shop can't add a new mechanic to the system until that mechanic has been assigned to a job. Which anomaly is that?
+[PAUSE]
+SAM: Deletion?
+MAYA: Insertion. The mechanic's facts only live on job rows, so without a job, there's no row to put him in.
+MAYA: Question two. A table has three columns. Alpha, Bravo, Charlie. Alpha determines Bravo, and Bravo determines Charlie. Find the candidate key, and say whether it's in second normal form.
+[PAUSE]
+SAM: Closure of Alpha gets Bravo, then Charlie. So the key is Alpha. Single column, so second normal form for free.
+MAYA: Correct. Alpha's closure covers everything, and nothing can be dropped from one column. No piece of a key, so no partial dependency. Hold onto this one, we'll finish it next part.
+MAYA: Question three. A table has two candidate keys. Student plus course, and student plus instructor. Is instructor a prime attribute? Explain why.
+[PAUSE]
+SAM: No, because the primary key is student plus course.
+MAYA: Yes, it's prime. Prime means part of any candidate key, not just the one picked as primary. Student plus instructor is a candidate key, so instructor counts.
+MAYA: Question four. Your data export shows every vendor has exactly one phone number. Does that prove vendor number determines phone? Explain.
+[PAUSE]
+SAM: No. Data can disprove a dependency, but it can't prove one. It has to come from the business rule.
+MAYA: Correct. Today's rows are one version of the table. A dependency has to hold for every valid version.
+MAYA: Question five. A sheet has student, course, grade, and advisor. Student plus course determines grade. Student determines advisor. Name the violation, and decompose it.
+[PAUSE]
+SAM: Advisor depends on just the student, which is part of the key. So that's partial. Split into student and advisor, keyed on student. And student, course, grade, keyed on both, with student as a foreign key.
+MAYA: That's full marks if you add one sentence. It's a second normal form violation, and now an advisor change updates exactly one row, instead of every course row.
+SAM: Okay. Full recap for the drive. Let me try the whole thing.
+SAM: Normalization means one fact in one place. Three anomalies. Insertion blocks you, deletion loses stuff, update makes copies drift.
+SAM: Four gut checks. Easy to explain, don't repeat facts, avoid mostly empty columns, and splits have to join back clean.
+MAYA: Keep going.
+SAM: A functional dependency means know the left side, one answer on the right. It comes from business rules, not the data. Three flavors. Full, partial, transitive.
+SAM: Prime means part of any candidate key. Find keys with closure, the dominoes. First normal form, one value per cell. Second normal form, the roadies need the whole key.
+MAYA: That's the whole part. And the letter homework, on paper, tonight. Alpha, Bravo, Charlie, Delta, Echo.
+MAYA: Next part, we climb the rest of the ladder. Third normal form, Boyce Codd normal form, the B C N F, and fourth normal form. Then we do a full messy sheet out loud.
+SAM: And my sister's roster is getting split this weekend. She's gonna hate me.
+MAYA: She'll thank you at the next tournament.
+SAM: That's part 10 of 12. See you on the next drive.
+MAYA: Drive safe.

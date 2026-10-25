@@ -1,0 +1,226 @@
+# Part 1: Why Databases Exist
+# Module 1, first half. The file-based approach and its five problems, the database approach, database versus D B M S versus database system, data versus metadata, model versus state, the four data models.
+
+SAM: Christmas week, 2022. A huge winter storm rolls across the United States. Every airline gets hammered.
+MAYA: And most of them limp back within a few days. Southwest does not.
+SAM: What happened to Southwest?
+MAYA: Southwest kept canceling flights for days after the weather cleared. Thousands of flights, right over the holidays. People were sleeping in terminals.
+SAM: And the part that always got me was the phone calls.
+MAYA: Right. Crews were calling the airline to say, I'm here, I'm available, put me on a plane. And they sat on hold for hours.
+SAM: Why couldn't the airline just look them up?
+MAYA: The crew scheduling technology couldn't keep up with the flood of changes. So the airline lost track of where its own pilots and flight attendants actually were.
+SAM: So the planes existed. The people existed. But the airline's picture of the world didn't match the real world.
+MAYA: That's the whole show in one sentence. When the data says one thing, and reality says another, the business stops.
+SAM: I'm Sam. I'm here with Maya, who actually knows this stuff. And today we're going slow.
+MAYA: Slow on purpose. Today is one question. Why do databases exist at all? Next part, we open the hood and look at the software inside.
+SAM: So what's on the exam from today?
+MAYA: Three things. Why the database approach beats keeping data in separate files. The difference between a database and the software that runs it. And the four kinds of data models.
+SAM: Is this the easy stuff?
+MAYA: The professor called these the easier weeks. But he also said his exams test understanding, not memorization. So we're going for the why, not just the words.
+SAM: Alright. Start me at the very beginning. Before databases. What were people doing?
+MAYA: Picture an old office with three departments. Each department keeps its own paper address book of customers. Nobody shares. Each team writes in its own book, in its own way.
+SAM: Sounds like my family. Everybody has their own version of the story.
+MAYA: Pretty much. The textbook name for that setup is the file-based approach. Each application stores its data in its own dedicated files.
+SAM: The file-based approach. So every program gets its own private file.
+MAYA: Exactly. Now here's the detail people miss. The files hold only the data. The description of the data lives somewhere else.
+SAM: Where?
+MAYA: Inside each program's own code. What the fields are, how long they are, what they mean. All of that is written into the program that reads the file.
+SAM: Wait, say that slower. The file doesn't know what's in it?
+MAYA: Right. Think of a notebook full of numbers with no labels. Only the person who wrote it knows that column one is a phone number. The program is that person. It carries its own map of the file.
+SAM: So the program carries the map, and the file is just the stuff.
+MAYA: That's it. Now let's make it concrete. A company has three departments. Customer relations, billing, and marketing.
+SAM: Okay.
+MAYA: Each one has its own program and its own file. And all three files hold the same customer's name and address.
+SAM: So far so good. Everybody's got what they need.
+MAYA: For now. So far, two ideas. In the file-based approach, every application keeps its own file. And the description of the data lives in the program, not in the file.
+SAM: Got it. Now tell me how it breaks.
+MAYA: There are five problems, and the exam wants all five. We'll take them one at a time.
+SAM: Problem one.
+MAYA: Problem one is duplication. The same customer's name and address are stored three times, once in each department's file.
+SAM: Duplication. Same fact, written down three times.
+MAYA: Yes. And the first cost is simple. It wastes storage. It's like writing your best friend's phone number in three different notebooks. Three times the paper for one number.
+SAM: Annoying, but not a disaster.
+MAYA: Not yet. The disaster is problem two.
+SAM: Go.
+MAYA: Problem two is inconsistency. The customer moves. Customer relations updates their file. Billing never hears about it, and keeps sending invoices to the old address.
+SAM: Hold on. Isn't that just duplication again?
+MAYA: They're linked, but they're not the same. Duplication is the cause. Inconsistency is the result. It's what happens when one copy changes and the other copies don't. Now the copies disagree.
+SAM: So duplication is three notebooks. Inconsistency is when the notebooks stop agreeing.
+MAYA: Perfect. And it's the same flavor as the Southwest story. The data says one thing, and the real world says another.
+SAM: Okay. Two down. Problem three.
+MAYA: Problem three is concurrency control. Concurrency just means things happening at the same time.
+SAM: Concurrent. Like two things running at once.
+MAYA: Right. Here's the problem. Two programs change the same file at the same moment. Neither one knows about the other. So they step on each other, and you end up with conflicting data.
+SAM: Wait, I'm lost. Give me that in normal life.
+MAYA: Sure. You and your roommate share one paper grocery list on the fridge. You both grab it at the same time. You cross off milk. Your roommate adds eggs on an old copy and sticks that one back up. Your change is gone.
+SAM: Oh, yeah. And nobody did anything wrong. There was just no referee.
+MAYA: That's the word. Control means the referee. In the file-based approach, nobody decides who goes first. That's a concurrency control problem.
+SAM: So a concurrency control problem means two people writing at once, and no referee.
+MAYA: Exactly. Quick recap. One, duplication, the same data stored many times. Two, inconsistency, the copies disagree. Three, concurrency control problems, two programs writing at once with no referee.
+SAM: Two more.
+MAYA: Problem four is the sneaky one. Strong coupling. The files are tightly coupled to the applications.
+SAM: Coupling. Like a train car hooked to the engine?
+MAYA: Close, but worse. Think welded, not hooked. Change the layout of the file, and every program that reads it has to change too.
+SAM: Why every program?
+MAYA: Remember the map? Each program carries its own map of the file. Change the file, and every one of those maps is now wrong. So you rewrite every program.
+SAM: Okay, I need a real one.
+MAYA: Y two K. For decades, programs stored the year as two digits to save space. Nine nine meant nineteen ninety-nine.
+SAM: And then the year two thousand shows up.
+MAYA: Right. And zero zero could read as nineteen hundred.
+SAM: So why was that a whole global panic? Just change it to four digits.
+MAYA: Because the two-digit year wasn't defined in one place. It was baked into the layout of countless files. And into every program that read them.
+SAM: So you couldn't fix it once.
+MAYA: No. Organizations had to hunt down every single program that touched a date. That's the real cost of strong coupling. The description of the data is scattered across the programs. So one small change becomes a scavenger hunt.
+SAM: So strong coupling means the file and the programs are welded together. Touch one, you touch them all.
+MAYA: That's it. And now the last one.
+SAM: Problem five.
+MAYA: Problem five is integration. With the file-based approach, integration is hard and expensive.
+SAM: Integration meaning, pulling it all together?
+MAYA: Yes. Combining data from separate files into one picture. Think about merging your phone contacts with your partner's. One of you saved first and last names. The other saved nicknames. Somebody's in there twice, with two different numbers.
+SAM: That's a whole Saturday gone.
+MAYA: Now imagine a company with dozens of files, each in its own format. That's why integration is hard and expensive.
+SAM: Okay, this one hits close to home for our listener. His day job. He built a pipeline in Power Query. Something like fifty queries, pulling target records and other enterprise sources into one dashboard.
+MAYA: And here's how I'd want him to say it in a job interview. That pipeline is a file-based setup, made to work by a smart person. It pulls from several source systems, and each one keeps its own copy of overlapping records.
+SAM: So duplicate records, and conflicting records.
+MAYA: Right. That's duplication and inconsistency. And the transformation steps are welded to how each source is laid out. If one source renames a column, steps break downstream.
+SAM: That's strong coupling.
+MAYA: Yes. And the whole reason the pipeline exists is that integration is hard. So in an interview, he can say, I've lived the file-based problems. I built the integration layer that worked around them. And I know why a real database fixes them.
+SAM: That's a good line. He's been living Module one for years. He just didn't have the words.
+MAYA: Exactly.
+SAM: Okay, let me try all five. Give me a second.
+MAYA: Take your time.
+SAM: Duplication, the same data many times. Inconsistency, the copies disagree. Concurrency control problems, two writers and no referee. Strong coupling, change the file and you rewrite the programs. Hard integration, combining it all is a pain.
+MAYA: All five. If you want a memory hook, think five C's. Copies, contradictions, collisions, coupling, combining. But on the exam, write the real names.
+SAM: Is the file-based approach ever okay?
+MAYA: Yes. Single user, single application, nothing shared. Think of a lone researcher with one data file nobody else touches. The moment several applications share the data, it falls apart.
+SAM: So what's the fix?
+MAYA: Back to the office. Instead of three address books, the office keeps one shared book at the front desk. One person guards it. Everyone asks that person.
+SAM: A gatekeeper.
+MAYA: Right. The textbook name is the database approach. All the data is stored once, centrally. And it's managed by a database management system, the D B M S.
+SAM: The database approach. One copy, plus a gatekeeper. And the gatekeeper is the database management system, the D B M S.
+MAYA: Exactly. Applications don't open files anymore. They ask the gatekeeper, and it hands them the data.
+SAM: So when the customer moves?
+MAYA: You update the address once. Every application sees the new one. Duplication and inconsistency get handled at the root.
+SAM: Okay, and the map. The description of the data. Where does that live now?
+MAYA: Inside the database management system, the D B M S. Not inside each application.
+SAM: Say more.
+MAYA: The database management system, the D B M S, stores two things. The raw data. And the catalog, which holds the data definitions.
+SAM: So the catalog is where the data is stored.
+MAYA: Careful. The catalog holds the definitions, the map. The raw data sits next to it. Think of a library. The books are the data. The card catalog describes the books. The cards aren't the books.
+SAM: Got it. The catalog is the cards.
+MAYA: And because the map lives in one place, applications are decoupled from the data. Change the structure, and the applications don't all have to be rewritten. That's the cure for strong coupling. We'll go deep on the catalog next part.
+SAM: Recap me before we move on.
+MAYA: So far. File-based means every program keeps its own file and its own map. That causes five problems. The database approach stores the data once, under one gatekeeper, with the map kept in a catalog.
+SAM: Now I bet they test the words.
+MAYA: They do. Three terms that sound alike, so one at a time. First, a database. A database is a collection of related data items within a specific business or problem setting.
+SAM: So a database is the stuff. The actual data.
+MAYA: Yes. Think of a music collection. The songs themselves are the database.
+SAM: Okay. Next.
+MAYA: Second, the database management system, the D B M S. That's the software package used to define, create, use, and maintain a database.
+SAM: Say it like I'm five.
+MAYA: It's the music app. It doesn't make the songs. It organizes them, plays them, and keeps them safe.
+SAM: And the third?
+MAYA: Third, a database system. That's the database management system, the D B M S, plus the databases it manages. The app plus the songs.
+SAM: So the stuff, the software that guards the stuff, and both together.
+MAYA: Exactly that. One real example. Our listener's landlord app keeps track of apartments, tenants, and repair requests. That stored information is the database. Postgres is the software running it. So Postgres is the database management system, the D B M S. Put them together, and that's the database system.
+SAM: Here's my test. MySQL is a database.
+MAYA: Wrong, and it's a classic trap. MySQL is a database management system, a D B M S. It's software. The database is the data it manages. Sloppy wording costs points on a written exam.
+SAM: Damn. Okay. MySQL is the app, not the songs.
+MAYA: Perfect.
+SAM: Okay, what's next?
+MAYA: Data versus metadata. Pull out your phone and open any photo.
+SAM: Okay. My dog.
+MAYA: The picture of your dog is data. Now swipe up for the details. Date taken, location, file size.
+SAM: Yeah, it's got all that.
+MAYA: That's metadata. Data about data. It doesn't show you the dog. It describes the picture.
+SAM: Metadata, data about data. Give me the database version.
+MAYA: Data is the raw facts. A customer's name, the amount of a sale. Metadata is the fact that a customer has a name field. Plus what type it is, and what values it can take.
+SAM: So the catalog we talked about holds metadata.
+MAYA: Yes. The catalog is where the metadata lives.
+SAM: Okay. Keep going.
+MAYA: Next idea. Think of a house. There's the blueprint. And there are the people living in it today.
+SAM: Blueprint, and whoever's on the couch right now.
+MAYA: The blueprint is the database model, also called the schema. It's the description of the data. It's set during design, and it doesn't change often.
+SAM: The database model, or schema, is the blueprint. It rarely changes.
+MAYA: Right. Now the people. That's the database state. It's the actual data sitting in the database at one moment. And it changes all the time.
+SAM: So every sale, every new customer, changes the state. But the blueprint stays put.
+MAYA: Exactly. The blueprint rarely changes. The people move in and out constantly.
+SAM: Let me recap, because I'm stacking stuff now. Database is the stuff. The database management system, the D B M S, is the software. Database system is both. Metadata is data about data. Schema is the blueprint. State is the data right now.
+MAYA: Clean. One more idea today, and it sets up the next part.
+SAM: Go.
+MAYA: The database model isn't one drawing. It's made of four data models. Think of four different drawings of the same house, each one for a different audience.
+SAM: Four drawings. Okay.
+MAYA: Drawing one is the conceptual data model. It's the high-level business view. The things the business cares about, and how they relate. And it's independent of any database management system, any D B M S.
+SAM: So it's the sketch you'd show the family. No talk of bricks or brands.
+MAYA: Yes. Picture a library. Members borrow books. That's the conceptual model. Members, books, and the fact that members borrow them. The textbook calls the things entities, and the connections relationships. You'll hear those words a lot in later parts.
+SAM: Drawing two?
+MAYA: Drawing two is the logical data model. It maps the conceptual model onto a specific kind of database management system, a D B M S. For example, relational tables.
+SAM: Wait. A kind of system. Not a brand?
+MAYA: Right, the kind. It's like deciding the house will be wood frame, before you pick the builder. For the library, the logical model is a members table, a books table, and a loans table.
+SAM: So conceptual is the business sketch. Logical is that sketch turned into tables.
+MAYA: Exactly. Drawing three is the internal data model. That's physical storage. Files and indexes on disk.
+SAM: Hold on. Index. Say that slower.
+MAYA: Think of the index at the back of a textbook. Instead of reading every page to find a word, you look it up and jump straight there. A database index does the same thing for data.
+SAM: So the internal model is the plumbing behind the walls. How it's actually stored, plus shortcuts to find stuff fast.
+MAYA: Great way to put it. For the library, it's how the loans table sits on disk. Plus an index on book title.
+SAM: And drawing four.
+MAYA: Drawing four is the external data model. Those are views. A view is a slice of the logical model for a specific user or application.
+SAM: A slice. So not everyone sees everything.
+MAYA: Right. At the library, the member app shows you only your own loans. The front desk screen shows everyone's. Same data, different windows.
+SAM: Let me say all four. Conceptual, the business sketch, with no system in mind. Logical, tables for a kind of system. Internal, storage and indexes on disk. External, the views, each user's window.
+MAYA: All four, right. Next part, we stack those four drawings into three layers. That's the three-layer architecture, and we'll take it one layer at a time.
+SAM: Okay. Exam traps. I'm going to get some of these wrong. Mostly on purpose.
+MAYA: Go.
+SAM: The file-based approach has three problems. Duplication, inconsistency, concurrency.
+MAYA: Five. You dropped strong coupling of files to applications, and hard integration. Coupling is the one that explains Y two K.
+SAM: In the file-based approach, the data definitions are stored in the files.
+MAYA: No. The files hold only the data. The definitions live inside each application's code. That's why changing a file breaks the programs.
+SAM: Duplication and inconsistency are the same problem.
+MAYA: Linked, not the same. Duplication is storing the data many times. Inconsistency is when those copies disagree.
+SAM: The schema changes every time somebody adds a customer.
+MAYA: No. Adding a customer changes the state. The schema is the blueprint. It's set at design, and it rarely changes.
+SAM: The conceptual model is built for one specific database management system, one specific D B M S.
+MAYA: Wrong. The conceptual model is independent of any database management system, any D B M S. The logical model is the one tied to a kind of system.
+SAM: Cheat sheet time. Two pages, both sides. What goes on from today?
+MAYA: Five lines. Line one. File-based problems. Duplication, inconsistency, concurrency control, strong coupling, hard integration.
+SAM: Line two.
+MAYA: Database is the data. Database management system, D B M S, is the software. Database system is both.
+SAM: Line three.
+MAYA: File-based keeps the definitions inside each app. The database approach stores data once, with the definitions in the catalog.
+SAM: Line four.
+MAYA: Schema, or database model, is the description. Set at design, rarely changes. State is the data right now, and it changes constantly.
+SAM: And five.
+MAYA: Four data models. Conceptual is the business view, independent of any database management system, any D B M S. Logical is a kind of system, like tables. Internal is storage and indexes. External is views.
+SAM: Rapid-fire quiz. Five questions. Swing with me.
+MAYA: Question one. Explain why the file-based approach leads to inconsistent data. Use an example.
+[PAUSE]
+SAM: Each department keeps its own copy of the customer. One updates the address, the others don't. Now the copies disagree.
+MAYA: Correct. Duplication across separate files is the root. Inconsistency is what happens when one copy changes and the others don't.
+MAYA: Question two. A classmate writes, MySQL is our database. Is that right? Fix it.
+[PAUSE]
+SAM: Yeah, that's fine. MySQL is the database.
+MAYA: No, that's the trap from earlier. MySQL is the database management system, the D B M S. The database is the data it manages. Both together are the database system.
+SAM: Ugh. It got me twice.
+MAYA: Question three. Explain why the Y two K problem is an example of strong coupling.
+[PAUSE]
+SAM: The two-digit year was baked into the file layouts, and into every program that read them. So fixing it meant hunting down and changing every program.
+MAYA: Nailed it. The description of the data lived inside each program. So one change to the files meant changing all of them.
+MAYA: Question four. A coffee shop records three hundred new sales today. Did the database model change, or the database state?
+[PAUSE]
+SAM: The state. The blueprint didn't change, just the data in it.
+MAYA: Right. New sales change the state. The schema stays the same.
+MAYA: Question five. Which of these data models is independent of any database management system, any D B M S? Conceptual, logical, internal, or external.
+[PAUSE]
+SAM: Logical. It's the logic of the business.
+MAYA: No, and that's a word trap. The conceptual model is the one that's independent of any system. Logical already assumes a kind of system, like relational tables.
+SAM: Logical sounds so innocent.
+MAYA: It does. Conceptual is the sketch. Logical is the sketch turned into tables.
+SAM: Alright. Wrap it up. Full recap, slow.
+MAYA: Here's today in plain words. Before databases, every program kept its own file, and carried its own map of that file. That caused five problems. Duplication. Inconsistency. Concurrency control problems. Strong coupling. Hard integration.
+SAM: And the fix.
+MAYA: The database approach. Store the data once, under one gatekeeper, the database management system, the D B M S. Keep the map in one place, the catalog.
+SAM: And the words.
+MAYA: Database is the stuff. The database management system, the D B M S, is the software. The database system is both. Schema is the blueprint, state is the data right now. And four data models. Conceptual, logical, internal, external.
+SAM: And Southwest's crews stuck on hold for hours? That's what happens when the system's picture of reality falls behind.
+MAYA: Next part, we open the hood. Three layers, one at a time, and every piece of the software inside.
+SAM: That's part 1 of 12. Drive safe.

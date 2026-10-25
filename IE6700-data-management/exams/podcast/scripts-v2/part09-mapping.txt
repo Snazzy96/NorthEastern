@@ -1,0 +1,220 @@
+# Part 9: Turning Diagrams into Tables
+# Module 6 second half and Module 7 EER mapping: ER and EER to relational, step by step, and what semantics get lost. No SQL.
+
+MAYA: Sam, October 2020. England's public health agency is counting positive COVID tests every day. Those numbers drive contact tracing.
+SAM: Okay.
+MAYA: Then they find a hole. Nearly sixteen thousand positive cases never made it into the official count. Contact tracing for those people got delayed.
+SAM: How do you lose sixteen thousand cases?
+MAYA: Translation. The lab results got loaded into an old Excel file format. That old format has a hard limit on how many rows it can hold. Everything past the limit just got cut off.
+SAM: And nobody got an error.
+MAYA: Nothing that anyone caught in time. The data moved from one shape into another shape, and the new shape couldn't hold all of it. That's today's lesson in one story.
+SAM: Moving data into a new shape loses stuff.
+MAYA: Exactly. Today we move a diagram into tables. Most of it fits. Some of it doesn't. And the exam wants you to say exactly what got lost.
+SAM: Before we go, give me the plain words recap of last time. I need it.
+MAYA: Last part in plain words. A relation is a table. A row is a tuple. A column is an attribute type. Degree is columns, cardinality is rows.
+MAYA: A key is the smallest set of columns that makes a row unique. All the keys are candidate keys. You pick one as the primary key. The rest are alternative keys.
+MAYA: A foreign key is a coat check ticket. It holds another table's primary key value. Referential integrity says the ticket matches a real hook, or it's blank. And NOT NULL is an extra rule that takes away the blank.
+SAM: Got it. And the exam piece today?
+MAYA: You'll get a diagram, and you'll have to write the tables. Every table, its primary key, every foreign key, NULL or NOT NULL, and a line called semantics lost. Semantics just means meaning. What meaning didn't survive.
+SAM: Okay. Start me slow.
+MAYA: Think of moving house. The diagram is your furnished apartment. The tables are moving boxes. There's a recipe for packing each kind of furniture. And a few things just don't fit in any box.
+SAM: So we go furniture type by furniture type.
+MAYA: Exactly. Step one, the easy one. Every regular entity type becomes its own table. A relation.
+SAM: Employee becomes an employee table.
+MAYA: Right. Each simple attribute becomes a column. Name, address, phone.
+SAM: What about the fancy ones? The composite ones?
+MAYA: A composite attribute gets flattened into its parts. Address becomes street, city, postcode. Three columns.
+SAM: Like splitting a column by delimiter in Power Query.
+MAYA: Same move. And a derived attribute, like age, is usually left out, because you can calculate it from birth date. Storing one anyway is a design choice. Last, the entity's key becomes the primary key. Any other key becomes an alternative key.
+SAM: So far. Entity becomes a table. Simple attributes become columns. Composite ones get split. Derived ones usually get skipped. The key becomes the primary key.
+MAYA: Perfect. Now the relationships. This is where people get lost, so we go slow. First, we have to read the numbers on the diagram correctly.
+SAM: The look-across thing. People get that backwards all the time.
+MAYA: Right. In this course, cardinality is read look-across. The number printed next to an entity tells you how many of that entity one instance on the other side has.
+SAM: Say that again slower.
+MAYA: The number sits next to the thing being counted. So you say it as, each other thing has this many of me. The professor's slide. Supplier on one end, purchase order on the other. Next to supplier, it says one dot dot one.
+SAM: So each purchase order has exactly one supplier.
+MAYA: Yes. And next to purchase order, it says zero to N. So each supplier has zero to N purchase orders.
+SAM: So it's one to many. Supplier is the one, purchase order is the many.
+MAYA: Exactly. Now the rule. In a one to many, the foreign key goes on the many side. Purchase order gets a supplier number column.
+SAM: Wait, why? The supplier feels like the boss. Shouldn't the boss hold the list?
+MAYA: Try it backwards. Put the order number inside the supplier table. Supplier thirty seven has five orders. What goes in that one cell?
+SAM: Five order numbers. Oh. A list in a cell.
+MAYA: Which breaks the domain constraint from last time. One value per cell. But each order has exactly one supplier. So the order's row has room for exactly one supplier number.
+SAM: I'm still a little fuzzy. Give me another picture.
+MAYA: A school. Each kid has one homeroom teacher. A teacher has thirty kids. Do you write thirty kid names on the teacher's card? Or one teacher name on each kid's card?
+SAM: One teacher name on each kid's card. Way easier.
+MAYA: That's the many side holding the foreign key. Each kid card points at one teacher.
+SAM: Okay. That landed.
+MAYA: Same in a landlord app. Each apartment has exactly one landlord, so each apartment row carries the landlord's I D. Not the other way around.
+SAM: Now, what does the one dot dot one do?
+MAYA: It makes the foreign key NOT NULL. Minimum one means never blank. If it said zero dot dot one, an order might have no supplier yet, and the column could be NULL.
+SAM: So a minimum of one becomes NOT NULL.
+MAYA: That's how total participation survives into the tables. Now the counting trick. A binary relationship has four numbers. A min and a max on each side. The exam likes it when you count how many survive.
+SAM: Do it for me.
+MAYA: The book's version. Each employee works in exactly one department. Each department has one to N employees. Foreign key department number goes in employee, NOT NULL.
+MAYA: Exactly one department per employee? Enforced. NOT NULL gives the minimum, one cell gives the maximum. A department with many employees? Allowed. A department with at least one employee? Nothing forces that. So three of four survive.
+SAM: Wait. Why can't it force the department to have someone?
+MAYA: Because a foreign key only controls the row it sits in. Here's the line to remember. A foreign key can force a row to point at something. It can't force something to be pointed at.
+SAM: The kid card has to name a teacher. Nothing forces a teacher to have kids.
+MAYA: Perfect. That's the enforcement rule.
+SAM: So far. One to many, the foreign key goes on the many side. Minimum one means NOT NULL. And a minimum of one on the other side gets lost.
+MAYA: Good. Next, one to one. The book's example. Each department is managed by exactly one employee. Each employee manages zero or one department.
+SAM: Let me do look-across. Next to employee, one dot dot one. Next to department, zero dot dot one.
+MAYA: Right. Now, no new table. You put the foreign key on the side that must have a partner. The book calls that side existence dependent. Here that's department, because a department must have a manager.
+SAM: So department gets a manager column, NOT NULL.
+MAYA: Exactly. Count the four. Each department has at least one manager, enforced by NOT NULL. At most one, enforced by one cell. An employee who manages nothing? Fine. An employee who manages at most one department? Not enforced. The same employee number can show up in three department rows.
+SAM: Three of four.
+MAYA: Three of four. Now try it the other way. Put the department number in employee. Most employees manage nothing, so you get a column full of NULLs. And now only two of four survive. That's why the book prefers the dependent side.
+SAM: And if both sides are mandatory?
+MAYA: Then either side works. Some designers even merge the two into one table.
+SAM: So far. One to one, no new table. The foreign key goes on the side that must have a partner, NOT NULL. Three of four survive.
+MAYA: Good. Now many to many. Picture a gym. Each member takes many classes. Each class has many members.
+SAM: So where does the foreign key go?
+MAYA: Try it. Put class numbers in the member row.
+SAM: A list in a cell again. Same on the other side. Neither side works.
+MAYA: Exactly. So a many to many always gets its own new table. It holds both foreign keys, and those two together form the primary key.
+SAM: A third table just for the pairs.
+MAYA: Right. The professor's slide. Supplier supplies product. Zero to M on one side, zero to N on the other. You build a supplies table with supplier number and product number.
+SAM: And the relationship's own attributes?
+MAYA: They go in that new table. Purchase price and delivery period live there, because they describe the pair, not either side alone.
+SAM: That's the bridge table I build in Power Query, so the data model doesn't throw a many to many fit.
+MAYA: Same move. And that's a solid interview line. Something like, one record can come from many source systems, and each source feeds many records. That's a many to many, so it gets a bridge table, one row per pair.
+SAM: How many of the four survive here?
+MAYA: If both minimums are zero, all four. The book's example is employees working on projects, with hours in the middle table. But if both minimums are one, both get lost. Two of four.
+SAM: Because nothing forces a member to take any class.
+MAYA: Exactly. The enforcement rule again. Nothing can force something to be pointed at.
+SAM: So far. One to many, foreign key on the many side. One to one, foreign key on the side that must have a partner. Many to many, its own table, both foreign keys as the primary key, relationship attributes inside.
+MAYA: That's the core. Everything else is variations. Next, weak entities. Remember those?
+SAM: The ones that can't make their own key.
+MAYA: Right. The book's example is a hotel room. Lots of hotels have a room twelve. Room number alone isn't unique.
+SAM: So the room borrows the hotel's number.
+MAYA: Exactly. The room table gets the hotel number as a foreign key, NOT NULL, because a room can't exist without its hotel. And the primary key is hotel number plus room number, together.
+SAM: Hotel number plus room number. Like an apartment address. Building plus unit.
+MAYA: Perfect. Room number is the partial key. The borrowed hotel number completes it. And all four cardinalities survive.
+SAM: Next.
+MAYA: Multi-valued attributes. Think of your phone contacts again. One person, three phone numbers.
+SAM: So phone one, phone two, phone three columns.
+MAYA: Never. That's the trap. A multi-valued attribute gets its own table. Employee phone, with the phone number and the employee number as a foreign key.
+SAM: And the primary key?
+MAYA: Depends on the business. If each number belongs to only one employee, the phone number alone is the key. If two employees can share a number, like a shared office line, it's phone plus employee number together.
+SAM: Three numbers, three rows.
+MAYA: Three rows. In Power Query terms, it's like splitting a list column into new rows instead of new columns.
+SAM: So far. Weak entity, borrow the owner's key, NOT NULL, primary key is owner key plus partial key. Multi-valued, its own table, one row per value.
+MAYA: Good. Now ternary. Three entity types in one relationship. The book's example. A tourist books a hotel through a travel agency, at a price.
+SAM: Three things in one fact.
+MAYA: Right. You make a new table, called booking. It gets a foreign key to each of the three. Tourist number, agency number, hotel number. Plus the price.
+SAM: And the primary key is?
+MAYA: All three foreign keys together. And all three are NOT NULL. There are six cardinalities in a ternary, and in that example all six survive.
+SAM: What if one side has a one dot dot one next to it?
+MAYA: Look-across for a ternary. It means each pair of the other two has exactly one of it. The book still keeps that column in the key. And that maximum of one gets lost.
+SAM: Anything else lost?
+MAYA: Any minimum of one. The book's other example says each course in a semester needs at least one instructor. The table can't force that. Nothing forces something to be pointed at.
+SAM: Recursive next. The one that points at itself.
+MAYA: Right. The book's example is supervision. An employee is supervised by another employee.
+SAM: So the foreign key points back at its own table.
+MAYA: Exactly. Employee gets a supervisor column, holding another employee's number. It's nullable, because some employees have no supervisor.
+SAM: And if it's many to many? Everyone can have several supervisors?
+MAYA: Then it gets its own table, with two foreign keys into the same employee table. Name them by role, supervisor and supervisee. Both are NOT NULL, because together they're the primary key.
+SAM: Okay. Recap me the whole entity relationship, the E R, half before we go fancy.
+MAYA: You do it.
+SAM: Entities become tables. One to many, foreign key on the many side. One to one, on the side that must have a partner. Many to many, a new table.
+MAYA: Keep going.
+SAM: Weak, borrow the owner key. Multi-valued, a new table, one row per value. Ternary, a new table, all three foreign keys as the key. Recursive, the foreign key points at its own table.
+MAYA: Perfect. Now the enhanced entity relationship, the E E R, constructs. First, specialization.
+SAM: The superclass and subclass thing.
+MAYA: Right. The book's example. Artist is the superclass. Singer and actor are subclasses. Every artist has a number and a name. A singer also has a music style.
+SAM: And it's overlapping and partial, right?
+MAYA: Yes. Overlapping, because someone can be both a singer and an actor. Partial, because some artists are neither. A painter, say.
+SAM: How many ways to map it?
+MAYA: Three options. One at a time. Option one is a table for the superclass, plus one table per subclass. Artist, singer, actor.
+SAM: How do they connect?
+MAYA: The subclass primary key is the artist number. And it's also a foreign key pointing at artist. Think of a gym membership card plus add-on cards. The main card has your basics. The pool add-on just has your member number and pool stuff.
+SAM: Okay. What's good about option one?
+MAYA: It can hold any mix. Partial, total, overlapping, disjoint. A painter sits only in artist. Someone who does both shows up in singer and in actor.
+SAM: So it enforces all of them.
+MAYA: No. Careful, that's a trap. It allows them. It can't enforce total or disjoint. Nothing stops an artist from landing in both subclass tables when the rule says disjoint. And nothing forces an artist into a subclass when the rule says total. Cost, too. You need joins to see one whole singer.
+SAM: Allows, not enforces. Got it. Option two.
+MAYA: Option two is subclass tables only. No artist table. Singer and actor each repeat the artist number and name.
+SAM: So where does the painter go?
+MAYA: Nowhere. That's the point. Option two only works if the specialization is total, because someone in no subclass has nowhere to live.
+SAM: And someone who's both?
+MAYA: Stored twice, once in each table. That's redundancy. And option two can't enforce disjoint either.
+SAM: Option three.
+MAYA: One big table. Every superclass column and every subclass column jammed in, plus a type attribute that says which kind. The book calls it discipline.
+SAM: Like one giant spreadsheet with a type column.
+MAYA: Exactly. It supports every combination. The cost is lots of NULLs, because actors have a blank music style. It's fine for a disjoint case with few subclass attributes. For overlapping, the variant is one yes or no flag per subclass.
+SAM: So how do I choose?
+MAYA: Quick tests. Partial? Option two is out. Overlapping? A single type column is out. And if the superclass or a subclass has its own relationships, option one gives each of them a table to point at.
+SAM: So far. Option one, a table for everyone, allows anything, enforces neither total nor disjoint. Option two, subclass tables only, needs total. Option three, one table and a type, does everything and pays in NULLs.
+MAYA: That's the cheat sheet line, almost word for word. Next, categorization. The union one.
+SAM: Remind me.
+MAYA: One category drawn from several different superclasses. The book's example is an account holder at a bank. An account holder is either a person or a company.
+SAM: And persons and companies have different keys.
+MAYA: Right. So the category gets its own table, with a brand new key made up just for it. That's called a surrogate key. Customer number.
+SAM: And the foreign key goes where?
+MAYA: Here's the trap. Customer number goes as a foreign key into each superclass table. Into person, and into company. Not the other way around.
+SAM: Backwards from what I'd guess.
+MAYA: Most people guess backwards. NOT NULL if the categorization is total. NULL allowed if it's partial, since most people aren't account holders. And if the superclasses already share the same key, you can skip the surrogate.
+SAM: What gets lost?
+MAYA: Two things. An account holder row might match no person and no company at all. And a person and a company could share the same customer number. Then one account holder is both, which is wrong.
+SAM: Last one. Aggregation.
+MAYA: Aggregation is when a relationship gets boxed up and treated like a thing. The book's example. Consultants work on projects. That pairing, called participation, has a date. And each participation falls under a contract.
+SAM: So the pair itself has a relationship.
+MAYA: Exactly. You map it as a participation table. Consultant number plus project number form the primary key. Then the date. Then contract number, as a NOT NULL foreign key to the contract table.
+SAM: So far. Categorization, a surrogate key in the category, a foreign key in every superclass. Aggregation, the boxed pair becomes a table with its own foreign keys.
+MAYA: Now the question the professor loves. What did we lose? Say each one in plain words.
+SAM: Go slow.
+MAYA: One. A minimum of one on the referenced side. Each department has at least one employee. Nothing enforces it.
+MAYA: Two. In a one to one, a maximum of one on the referenced side. An employee could manage three departments.
+MAYA: Three. In specialization option one, total and disjoint. In option two, disjoint. In categorization, the subset of the union, and two superclass rows sharing a key.
+MAYA: Four. Rules the diagram couldn't hold in the first place, like a manager must work in the department they manage. They still aren't held. So name your losses in every mapping answer.
+SAM: Full recap. Then let me be wrong.
+MAYA: Go.
+SAM: Entities become tables. Foreign key on the many side, minimum one means NOT NULL. One to one, on the side that must have a partner. Many to many, multi-valued, and ternary each get their own table.
+SAM: Weak entities borrow the owner key. Recursive points at itself. Specialization has three options. Categorization puts the foreign key in each superclass. And always list what got lost.
+MAYA: That's the whole part. Exam traps. Go.
+SAM: In a one to many, the one side holds the foreign key, because it's the parent.
+MAYA: Backwards. The many side holds it, because each of its rows points to exactly one parent. The other way puts a list in a cell.
+SAM: Many to many, I'll put the foreign key on whichever side has fewer rows.
+MAYA: No. Many to many always gets its own table. Both foreign keys form the primary key, and the relationship attributes go inside.
+SAM: Weak entity, the partial key is the primary key.
+MAYA: No. Owner's primary key plus the partial key, together. Room twelve alone repeats across hotels.
+SAM: Ternary, I'll make the primary key two of the three foreign keys.
+MAYA: No. The book uses all of them, and all are NOT NULL.
+SAM: Option one enforces overlapping and partial.
+MAYA: It allows them. It doesn't enforce anything about total or disjoint. Say allows.
+SAM: For a categorization, I put person number and company number inside the account holder table.
+MAYA: Backwards. The surrogate key from the category goes into each superclass as a foreign key.
+SAM: And I'm done once the tables are written.
+MAYA: No. No semantics lost line, no full marks. Every mapping answer ends with what got lost.
+SAM: Cheat sheet. What goes on the two pages?
+MAYA: Five lines. One. Foreign key on the many side. Minimum one means NOT NULL. One to one, foreign key on the existence dependent side.
+MAYA: Two. Many to many, multi-valued, and ternary each get their own table. The primary key is all the foreign keys. For multi-valued, it's the value alone, or value plus owner if shared.
+MAYA: Three. Weak entity, primary key is owner key plus partial key, foreign key NOT NULL.
+MAYA: Four. Option one can't enforce total or disjoint. Option two needs total. Option three does everything and pays in NULLs. Categorization, surrogate key, foreign key in each superclass.
+MAYA: Five. A foreign key can force a row to point at something. It can't force something to be pointed at. Then list what got lost.
+SAM: Rapid fire. Hit me.
+MAYA: Question one. Each purchase order has exactly one supplier, and each supplier has zero to N purchase orders. Which table gets the foreign key, and can it be NULL?
+[PAUSE]
+SAM: Supplier gets the purchase order number, and it can be NULL.
+MAYA: Both backwards. Purchase order gets supplier number, NOT NULL. The many side holds it, and exactly one means a minimum of one.
+MAYA: Question two. Employee works on project is many to many with an attribute called hours. What table do you create, what's its primary key, and where does hours go?
+[PAUSE]
+SAM: A works on table. Primary key is employee number plus project number. Hours lives in that table.
+MAYA: Correct. Hours describes the pair, so it lives where the pair lives.
+MAYA: Question three. Room is a weak entity under hotel. What's the room table's primary key?
+[PAUSE]
+SAM: Room number.
+MAYA: No. Hotel number plus room number. The partial key alone repeats across hotels, so it borrows the owner's key.
+MAYA: Question four. Artist specializes into singer and actor, overlapping and partial. Which mapping option is invalid, and why?
+[PAUSE]
+SAM: Subclass tables only. Partial means some artists are in no subclass, so they'd have nowhere to go.
+MAYA: Right. And overlapping would store anyone who's both twice.
+MAYA: Question five. Each department has one to N employees, and each employee works in exactly one department. After mapping, name one thing that got lost.
+[PAUSE]
+SAM: That each department has at least one employee.
+MAYA: Correct. The foreign key sits in employee. It can't force a department to be pointed at. Three of four survive.
+SAM: Okay, last recap for the drive. Diagrams pack into tables by a recipe. The foreign key lands on the many side. Some meaning never fits in a box, and you write it down.
+MAYA: Like that old spreadsheet format that dropped sixteen thousand cases. The difference is, you'll know exactly what got cut, and you'll say so.
+SAM: That's part 9 of 12. See you on the next drive.
+MAYA: Drive safe.

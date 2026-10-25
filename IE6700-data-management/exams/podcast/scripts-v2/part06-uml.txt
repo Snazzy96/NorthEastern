@@ -1,0 +1,194 @@
+# Part 6: The Software Blueprint, the Unified Modeling Language
+# Module 4, second half. Classes and objects, variables and methods, no keys, multiplicities, association classes, qualified associations, generalization labels, shared aggregation versus composition, the Object Constraint Language, and how it lines up with the enhanced model. Beginner pace.
+
+MAYA: In April twenty nineteen, Google shut down the consumer version of its social network, Google Plus.
+SAM: I forgot that even existed.
+MAYA: A lot of people did. But some people had years of posts and photos on it. Google warned everyone to download what they wanted to keep. Because when the network went away, everything on it went away too.
+SAM: So the posts couldn't live on their own.
+MAYA: Right. The posts belonged to that network and nowhere else. Delete the whole, and the parts go with it. Today you'll learn that exact relationship has its own symbol. A little filled-in diamond.
+SAM: I'm Sam, Maya's here, and this is part six of twelve. Last time was the enhanced entity relationship model, the E E R model. Can we do a quick recap first? In plain words?
+MAYA: Sure. Last time, the old diagram couldn't say "kinds of." So the enhanced entity relationship model, the E E R model, added three tools.
+SAM: Tool one was splitting a thing into kinds.
+MAYA: Right. Specialization. A superclass like artist, split into subclasses like singer and actor. Subclasses inherit everything from above. Generalization is the same picture, built bottom-up.
+SAM: And two rules. How many groups can you be in. And whether everybody has to be in one.
+MAYA: Disjoint or overlap for how many. Total or partial for whether everyone. Tool two was categorization. One role, like account holder, filled by different kinds of things, like a person or a company.
+SAM: And tool three was the box around a relationship.
+MAYA: Aggregation. A pairing, like a consultant on a project, boxed so it can have its own contract. And we ended on four limits the diagram still can't handle. Time rules, consistency across relationships, domains, and functions.
+SAM: Okay, I'm caught up. What's on the exam from today?
+MAYA: Two things. First, translate between the two diagrams. That's the enhanced entity relationship model, the E E R model, and the Unified Modeling Language class diagram, the U M L class diagram. Second, know what each one can say that the other can't.
+SAM: Start me slow. What is the Unified Modeling Language, the U M L?
+MAYA: It comes from software. Programmers use it to sketch a program before they build it. It's a family of diagrams. For databases, the one that matters is the class diagram.
+SAM: Class. Like a school class?
+MAYA: No. Think of a cookie cutter. The cutter is the shape. Every cookie you press out has that shape. A class is the cookie cutter. Each cookie is an object.
+SAM: So a class is the blueprint. An object is one actual thing made from it.
+MAYA: Exactly. The textbook says a class is a blueprint for a set of objects. Compare it to an entity type. And an object is one instance. Compare it to an entity.
+SAM: So class is to entity type, like object is to entity.
+MAYA: Perfect. Same idea, software words.
+SAM: Okay, so far. The Unified Modeling Language, the U M L, is a software diagram family. The class diagram is the one we care about. Class means entity type. Object means entity.
+MAYA: That's it. Now, what a class looks like. It's a box split into three stacked parts. The book calls them compartments.
+SAM: Three shelves in one box.
+MAYA: Nice. Top shelf, the name. Like employee. Middle shelf, the variables. Bottom shelf, the methods.
+SAM: Variables first. What are those?
+MAYA: Variables are the details. Name, birth date, salary. They correspond to attribute types in the entity relationship model, the E R model.
+SAM: So variables are just attributes. Easy. What are methods?
+MAYA: Methods are behavior. Things the object can do. The book's example is calculate age. You store the birth date, and the method works out the age when you ask.
+SAM: Wait, I'm lost. A box that does things? Data just sits there.
+MAYA: In the entity relationship model, the E R model, yes, data just sits there. Think of your phone contacts. A contact stores a birthday. But your phone can also tell you, she turns thirty-five next week. That's behavior attached to the data.
+SAM: Oh. So the contact can calculate stuff about itself.
+MAYA: Right. And here's the exam point. Methods have no equivalent in the entity relationship model, the E R model. None at all.
+SAM: This feels like my Power Query pipeline. It doesn't just store records. It computes things from them.
+MAYA: That's a fair way to explain it in an interview. You'd say, a diagram of entities only shows what's stored. My pipeline also had logic that worked things out from the records. In the Unified Modeling Language, the U M L, that behavior lives on the class, as a method.
+SAM: Recap. Box, three shelves. Name, variables, methods. Variables are attributes. Methods are behavior, and the old diagram has nothing like them.
+MAYA: Perfect. Now, sometimes you'll see little minus and plus signs in front of variables.
+SAM: Yeah, what are those?
+MAYA: They're called access modifiers. They say who's allowed to touch a variable. A minus sign means private. A plus sign means public. A hash sign means protected.
+SAM: Minus private, plus public, hash protected.
+MAYA: Right. The book recommends making variables private. Think of a bank teller window. You can't walk into the vault and grab cash. You ask the teller, and the teller gets it for you.
+SAM: So nobody touches the variable directly.
+MAYA: Exactly. You read it through a getter, and you change it through a setter. Those are little methods that act like the teller. That idea is called information hiding, or encapsulation.
+SAM: Information hiding. The teller window.
+MAYA: That's the picture. Now a trap. In the entity relationship model, the E R model, you underline the key. In the Unified Modeling Language, the U M L, there are no underlines. Keys aren't directly supported.
+SAM: Hold on. No keys? How do you tell two objects apart?
+MAYA: In the object world, the system gives every object its own built-in identifier, called an object identifier. It keeps that for its whole life. So nobody needs a key column.
+SAM: And if I really want a value to be unique?
+MAYA: You write that as a separate rule, with the Object Constraint Language, the O C L. We'll get to it near the end.
+SAM: Recap. Minus private, plus public, hash protected. Private plus getters and setters is information hiding. And no keys in the Unified Modeling Language, the U M L.
+MAYA: Good. Now the lines between the boxes. A line between two classes is called an association. It corresponds to a relationship type.
+SAM: Association means relationship. Okay.
+MAYA: And one actual occurrence of it, this employee in that department, is called a link. Compare it to a relationship between two specific things.
+SAM: Association is the general line. Link is one real connection.
+MAYA: Exactly. You can also draw several associations between the same two classes. Like works in and manages, both between employee and department.
+SAM: Now the numbers. This is where I always get nervous.
+MAYA: I know. Let's go slow. The Unified Modeling Language, the U M L, calls its numbers multiplicities. They're the same idea as cardinalities.
+SAM: Multiplicity means cardinality. Okay. Where do they go?
+MAYA: First, remember how this course reads the enhanced entity relationship model, the E E R model. It's look-across. The number next to an entity counts that entity, for one thing on the other side.
+SAM: Say it once more.
+MAYA: The number next to hotel tells you how many hotels one room has. That's look-across.
+SAM: Okay. And the software version?
+MAYA: The Unified Modeling Language, the U M L, writes it at the far end of the line. Next to the thing being counted. Same spot. Same reading. Just new symbols.
+SAM: So the numbers don't move. What are the symbols?
+MAYA: Four of them. A star means zero to N. Zero dot dot one means zero to one. One dot dot star means one to N. And a plain one means exactly one.
+SAM: Star is zero to N. One dot dot star is one to N. So N just turns into a star.
+MAYA: That's the whole trick. Want proof the spot doesn't move?
+SAM: Yes. Prove it.
+MAYA: The book draws the hotel model both ways. In the entity relationship version, the E R version, exactly one sits next to hotel. Each room has exactly one hotel. In the Unified Modeling Language version, the U M L version, the one is next to hotel too.
+SAM: Same spot.
+MAYA: And the book's big example. A one next to department. One dot dot star next to employee. You say, each employee works in exactly one department. Each department has one or more employees.
+SAM: Recap. Association means relationship. Multiplicity means cardinality. Same spot as look-across. Star is zero to N, one dot dot star is one to N.
+MAYA: That's clean. Now two special kinds of association. One at a time.
+SAM: First one.
+MAYA: Picture a supplier selling a product to a store. The price and the delivery time don't belong to the supplier alone. They don't belong to the product alone. They belong to the deal between them.
+SAM: The deal has its own details.
+MAYA: Exactly. In the Unified Modeling Language, the U M L, that's an association class. When an association has its own variables or methods, you hang a class box off the line. It's tied on with a dashed line.
+SAM: So a little box dangling off the line.
+MAYA: Yes. The book's example is supplier supplies product. The supplies class holds price and delivery period. That's how this diagram shows a relationship with attributes.
+SAM: Okay. Association class, a relationship that has its own details. What's the second kind?
+MAYA: The qualified association. Picture an apartment building's mailboxes. The building alone doesn't tell you which mailbox. The building plus the apartment number narrows it to one mailbox, at most.
+SAM: So the number narrows it down.
+MAYA: Right. The textbook says a qualifier is one or more variables used as an index key. You use it to navigate from one class to the other. It's drawn as a small box on the starting class.
+SAM: Say that slower. Qualifier.
+MAYA: Qualifier. It's the little lookup number. Like a room number at a hotel front desk. You give the hotel and the room number, and you get one room. And because it narrows things down, it reduces the multiplicity.
+SAM: Reduces it how?
+MAYA: Take the hotel. In entity relationship terms, the E R terms, room is a weak entity. Each hotel has zero to N rooms. In the Unified Modeling Language, the U M L, the hotel gets a small room number box. And the room end becomes zero to one.
+SAM: Because hotel plus room number gives at most one room.
+MAYA: Exactly. And the room always belongs to one hotel, so there's a one at the hotel end. This is how the Unified Modeling Language, the U M L, represents weak entity types.
+SAM: Wait, I'm lost again. Why isn't a weak entity an association class? Both have little extra boxes.
+MAYA: Good, that's the exact confusion the exam tests. The association class holds details about a relationship, like a price. The qualifier holds a lookup key, like a room number. A weak entity is picked out by its owner plus a partial key, like room number. The qualifier plays that partial key.
+SAM: Weak entity, qualified association. Not association class.
+MAYA: Burn that in. Your own homework drew weak entities as a filled diamond plus a qualifier. The book's comparison table pairs weak entity with the qualified association only. Lead with qualified association.
+SAM: Recap. Association class, a relationship with its own details, dangling off a dashed line. Qualified association, a lookup key on the starting class, and that's the weak entity.
+MAYA: Perfect. Now, how do subclasses look here?
+SAM: Yeah. Superclass and subclass.
+MAYA: Subclasses connect to the superclass with a hollow triangle arrowhead. The triangle points at the superclass.
+SAM: Hollow triangle, pointing up at the parent.
+MAYA: Right. And the rules from last time go in curly braces next to the triangle. The book's artist says partial, overlap.
+SAM: Can I write complete instead of total?
+MAYA: Use the book's words. Total or partial. Disjoint or overlap. Your homework used complete, and the book style is total. And the Unified Modeling Language, the U M L, also allows multiple inheritance, a subclass with several superclasses.
+SAM: And categorization? The one role, different kinds of things?
+MAYA: The Unified Modeling Language, the U M L, doesn't have it. That one's only in the enhanced entity relationship model, the E E R model.
+SAM: Recap. Hollow triangle pointing at the parent. Rules in curly braces, in the book's words. No categorization.
+MAYA: Good. Now the diamonds. Back to the cold open.
+SAM: Google Plus.
+MAYA: Careful first, because this is a trap. In the enhanced model, aggregation meant the box around a relationship. In the Unified Modeling Language, the U M L, aggregation means whole and part. A composite class contains a part class.
+SAM: Whole and part. Like a car and its wheels?
+MAYA: That's the idea. There are two kinds. We'll do them one at a time. Kind one, shared aggregation. It's drawn with a hollow diamond on the whole's end.
+SAM: Hollow diamond. Shared.
+MAYA: Think of a freelance photographer. She shoots for three magazines this year, none next year. If one magazine folds, she's fine. She just keeps working.
+SAM: So the part can belong to several wholes, or none.
+MAYA: Exactly. The book's example is company and consultant, with a star on both ends. A consultant can belong to several companies, or none, freelancing. When a company is removed, its consultants stay in the database. The book calls that loose coupling.
+SAM: Okay. Kind two, the filled diamond.
+MAYA: Composite aggregation, or composition. The book's example is bank and account. A one next to bank. One dot dot star next to account.
+SAM: Let me say it. Each account belongs to exactly one bank. Each bank has one or more accounts.
+MAYA: Perfect. In composition, the part can belong to only one whole. So the most you'll ever see on the whole's side is one. And the minimum there is one, or zero.
+SAM: And if the bank goes away?
+MAYA: Its accounts disappear with it. That's Google Plus. The book calls it tight coupling. In your repair-request app, an apartment belongs to exactly one building. Same filled diamond, on the building.
+SAM: Recap. Hollow diamond, shared, the part can be in several wholes and survives. Filled diamond, composition, one whole only, and the part goes when the whole goes.
+MAYA: That's it. And the trap again. Aggregation in the enhanced model is the box around a relationship. Aggregation in software diagrams is the whole-part diamond. The book's comparison table still lines them up as counterparts. So on a matching question, aggregation maps to aggregation. If they ask you to explain, explain the one in front of you.
+SAM: Okay. Remember those four limits from last time? Does any of this fix them?
+MAYA: Some of them. With two things. Methods, which we covered, and the Object Constraint Language, the O C L.
+SAM: Object Constraint Language. Slowly.
+MAYA: It's a way to write rules in words and logic, next to the diagram. Rules a line or a box can't hold. The book says it writes constraints declaratively. That means you state what must be true, not how to check it.
+SAM: Like house rules taped to the fridge.
+MAYA: That's a great picture. There are two main kinds. First, a class invariant. That's a rule that holds for every object of a class, all the time.
+SAM: Always true. Got it. Second?
+MAYA: Pre and post conditions on methods. A precondition is what must be true before a method runs. A postcondition is what must be true after it finishes.
+SAM: Before and after. Like a car wash. Windows up before, car clean after.
+MAYA: Ha, sure. Now the book's two examples. First, a department should have at least twenty employees. That's an invariant on department.
+SAM: And the second?
+MAYA: A department's manager must also work in that department. Remember the four limits? That's consistency across relationships. The enhanced model can't do it. The Object Constraint Language, the O C L, can.
+SAM: That's an interview line, isn't it?
+MAYA: It is. You'd say, a diagram holds the structure, but some business rules need their own layer. Like a check step in a pipeline that flags records that break a rule. In the Unified Modeling Language, the U M L, that layer is the Object Constraint Language, the O C L.
+SAM: Recap. The Object Constraint Language, the O C L, writes rules next to the diagram. Invariants are always true. Pre and post conditions wrap a method. It handles stuff like the manager rule.
+MAYA: Exactly. Two quick extras. First, changeability. Default lets you edit freely. Add only lets you add but never delete. Frozen means no changes once it's set.
+SAM: Example?
+MAYA: The book freezes a supplier's number. And the list of languages a supplier speaks is add only. Second extra, a dependency. That's a using relationship. Changing one thing's definition may affect another thing that uses it.
+SAM: Okay. Bottom line. Old diagram versus software diagram.
+MAYA: Three points. One. The Unified Modeling Language, the U M L, has methods and the Object Constraint Language, the O C L. Neither has an entity relationship equivalent, an E R equivalent. That's why the course calls it semantically richer.
+SAM: Richer means it can say more.
+MAYA: Right. Two. But the Unified Modeling Language, the U M L, doesn't directly support keys. Three. The enhanced entity relationship model, the E E R model, has categorization, and the software diagram doesn't.
+SAM: Exam traps. Hit me.
+MAYA: You go first. In the Unified Modeling Language, the U M L, a weak entity is an association class.
+SAM: Wait, no. That's the trap. Weak entity is a qualified association. The association class is a relationship with details.
+MAYA: Look at you. Next.
+SAM: Aggregation always means the box around a relationship.
+MAYA: Check the notation first. The enhanced model, the box. The software diagram, the whole-part diamond. On a matching question, they pair up.
+SAM: And the Unified Modeling Language, the U M L, flips where the numbers go.
+MAYA: No. Far end, next to the thing being counted. Same spot as your look-across numbers. Write the sentence, each other thing has min to max of this thing.
+SAM: Last one. The software diagram underlines keys, just like the old one.
+MAYA: No underlines. Keys aren't directly supported. Every object gets its own identifier, and uniqueness goes in the Object Constraint Language, the O C L.
+SAM: Cheat sheet. What goes on my two pages?
+MAYA: Four lines. One. Star is zero to N, one dot dot star is one to N, same spot as look-across.
+SAM: Two.
+MAYA: Weak entity is a qualified association. Relationship details go in an association class.
+SAM: Three.
+MAYA: Hollow diamond is shared, the part survives. Filled diamond is composition, at most one whole, the part goes with it.
+SAM: Four.
+MAYA: The Unified Modeling Language, the U M L, has methods and the Object Constraint Language, the O C L. But no keys and no categorization. And generalization is a hollow triangle with total or partial, disjoint or overlap, in curly braces.
+SAM: Quiz time.
+MAYA: Question one. Which one represents a weak entity type in the Unified Modeling Language, the U M L? Association class, qualified association, composition, or generalization?
+[PAUSE]
+SAM: Composition. The room dies with the hotel.
+MAYA: Tempting, but the book's answer is qualified association. The qualifier, like room number on hotel, plays the partial key and drops the room end to zero to one.
+MAYA: Question two. A bank box with a filled diamond and a one beside it. A line. Then one dot dot star next to account. Say both directions.
+[PAUSE]
+SAM: Each bank has one or more accounts. Each account belongs to exactly one bank.
+MAYA: Perfect. The number next to account counts accounts per bank. That's look-across. And the one on the bank side fits composition, which caps the whole's side at one.
+MAYA: Question three. A department must have at least twenty employees. Can the enhanced entity relationship model, the E E R model, express that? If not, what can?
+[PAUSE]
+SAM: Sure. Write twenty next to employee.
+MAYA: Not in this course's notation. The slides say minimum cardinality is zero or one, and maximum is one or N. Twenty isn't on the menu. It's the book's own Object Constraint Language example, the O C L example, a class invariant on department.
+MAYA: Question four. A supplier supplies a product, at a price and with a delivery period. Where do price and delivery period go in a class diagram?
+[PAUSE]
+SAM: In an association class. A box hanging off the supplies line, with a dashed line.
+MAYA: Exactly. The price belongs to the deal, not to the supplier or the product alone. That's a relationship with attributes.
+MAYA: Question five. Name one thing the Unified Modeling Language, the U M L, can say that the enhanced model can't. And one thing the enhanced model can say that the software diagram can't.
+[PAUSE]
+SAM: The software one has methods. And the enhanced one has keys.
+MAYA: Both fair. Methods, or Object Constraint Language rules, the O C L rules, have no old-diagram equivalent. And the enhanced model has keys and categorization, which the software diagram doesn't directly support.
+SAM: Okay. Full recap. Slowly.
+MAYA: The Unified Modeling Language, the U M L, is the software crowd's diagram. A class is the cookie cutter, an object is the cookie. The box has a name, variables, and methods. Methods are new. Keys aren't directly supported.
+MAYA: Lines are associations, with multiplicities in the same spot as look-across. Star means zero to N. A relationship with details is an association class. A weak entity is a qualified association.
+MAYA: Subclasses use a hollow triangle with the rules in curly braces. A hollow diamond is shared, a filled diamond is composition. And the Object Constraint Language, the O C L, writes the rules a diagram can't draw.
+SAM: And when Google Plus went down, the posts went with it.
+MAYA: Filled diamond.
+SAM: That's part 6 of 12. Drive safe.

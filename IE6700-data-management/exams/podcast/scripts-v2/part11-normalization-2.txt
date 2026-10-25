@@ -1,0 +1,237 @@
+# Part 11: Normalization, Climbing the Ladder
+# Module 7, second half. Third normal form, Boyce Codd normal form, fourth normal form, the five-step answer template, and a full worked decomposition out loud. Beginner pace rewrite of v1 episode 7.
+
+SAM: So my buddy takes his car to the same little repair shop every year. Last year he changed his phone number. Told the guy at the counter.
+MAYA: And the counter guy wrote it down.
+SAM: On that day's job card. Next visit, the shop texts him that the car's ready. Wrong number. The car sat there two days.
+MAYA: Let me guess. The shop's sheet has the owner's phone copied onto every job, and only one job got fixed.
+SAM: Exactly that. One job card had the new number. The rest had the old one. And the system grabbed an old one.
+MAYA: That's an update anomaly. You know it from last part. And today we're going to fix that exact shop's sheet, out loud, step by step.
+SAM: Welcome back to the commute. This is part eleven. Before we go anywhere, recap last part for me. Plain words.
+MAYA: Plain words. Normalization means storing each fact in one place, like one contact card instead of forty sticky notes.
+MAYA: When you don't, you get three anomalies. Insertion, you can't add a thing until its partner exists. Deletion, you delete one thing and lose another. Update, one fact sits in many rows, and the copies drift.
+SAM: Then functional dependencies.
+MAYA: Right. A functional dependency means once you know the left side, there's only one answer on the right. Like a license plate pins down one car. The left side is the determinant. And dependencies come from business rules, never from today's sample rows.
+SAM: And prime.
+MAYA: A prime attribute is part of any candidate key. Everything else is non-prime. The roadies. We find keys with closure, pushing the dominoes until we reach every column.
+MAYA: Then two rungs of the ladder. First normal form, one value per cell. Second normal form, every non-prime column needs the whole key, not a piece of it.
+SAM: And office was still hitchhiking in the student table.
+MAYA: That's where we start today.
+SAM: What's the exam piece for this part?
+MAYA: Your professor said normalization is very important for the midterm. The question looks like this. Here's a table and its rules. List the dependencies, find the keys, name the highest normal form, and decompose it with primary and foreign keys.
+MAYA: Today you get the last three rungs, and a five-step template that turns that question into points. Then we do the repair shop out loud.
+SAM: Okay. Rung three.
+MAYA: Rung three is third normal form. And it's all about the transitive dependency. So let's slow down on that word first.
+MAYA: Picture this. You want the coach's phone number. You don't ask the coach. You ask another parent, who asks the team manager, who has the number.
+SAM: Secondhand. Thirdhand, even.
+MAYA: Right. In a table, a transitive dependency is when the key reaches a column by going through a middle column. And that middle column isn't a key.
+MAYA: In the grade sheet from last part, student determines advisor, and advisor determines office. So the student reaches office through advisor.
+SAM: And advisor isn't a key in that table.
+MAYA: Right. Here's the exact book version. The key determines some middle set of columns, and the middle determines the end column. And the middle is neither a candidate key, nor part of a key.
+SAM: Say that last bit again.
+MAYA: The middle stop is not a key, and not even a piece of one. If the middle is a key, it's not transitive. It's just another key.
+SAM: Okay. Transitive means the key gets there through a middle stop that isn't a key.
+MAYA: That's it. Now third normal form itself. A table is in third normal form if it's in second normal form, and no non-prime attribute is transitively dependent on the key.
+SAM: So, no secondhand facts. For the roadies.
+MAYA: For the roadies. Only the non-prime columns get checked. Hold onto that, because it matters in ten minutes.
+MAYA: There's an old line people use to remember it. Every column depends on the key, the whole key, and nothing but the key.
+SAM: The key is first normal form. The whole key is second. Nothing but the key is third.
+MAYA: That's a really nice way to split it. I'd say it exactly like that.
+SAM: So fix the grade sheet.
+MAYA: Office depends on advisor, and advisor isn't a key. So we split again. Pull the middle stop out into its own table.
+MAYA: Student and advisor, keyed on student. Advisor and office, keyed on advisor. And advisor stays in the student table as a foreign key.
+SAM: So the final set is grades, students, advisors.
+MAYA: Grades, keyed on student plus course. Students, keyed on student. Advisors, keyed on advisor.
+SAM: That's what I would've drawn anyway if you just asked me for a diagram.
+MAYA: That's the point. A solid entity relationship model, the E R model, usually maps straight to third normal form. The book says that if you apply the mapping rules correctly, the tables come out normalized. That assumes the diagram was right to begin with.
+MAYA: Normalization is the safety net for when data shows up as a spreadsheet, not as a diagram.
+SAM: Okay, so far. Transitive means through a middle stop that isn't a key. Third normal form means no non-prime column gets there secondhand. Fix it by moving the middle stop into its own table.
+MAYA: Perfect. Rung four. Boyce Codd normal form, the B C N F.
+SAM: That sounds like a law firm.
+MAYA: It's two people. The book says it was developed in 1974 by Raymond Boyce and Edgar Codd. Codd is the guy who laid out the whole relational model at I B M, back in 1970.
+MAYA: The book also calls it the three point five normal form. It sits between third and fourth.
+SAM: Three point five. Okay. What's the rule?
+MAYA: One small word first. A trivial dependency is one where the right side is already inside the left side.
+MAYA: Like, student number plus name determines student number. Well, obviously. That's trivial. It tells you nothing.
+SAM: So trivial means duh.
+MAYA: Trivial means duh. Now the rule. A table is in Boyce Codd normal form, the B C N F, if for every non-trivial functional dependency, the left side is a superkey.
+SAM: Say it a different way.
+MAYA: Every determinant is a key, or contains one. Think of an office building. Anyone allowed to make decisions has to hold a master key. If someone without a master key is making decisions, that's a violation.
+SAM: So every decider has to be a key holder.
+MAYA: Every decider is a key holder. That's it.
+SAM: But wait. Isn't that what third normal form already does?
+MAYA: Almost. Third normal form is a little softer. It only checks the roadies, the non-prime columns. So it lets a non-key decide something, as long as the thing being decided is prime.
+SAM: Wait, I'm lost. Say that again slower.
+MAYA: Sure. Third normal form asks, does any roadie depend on a non-key? The strict rung asks, is there any decider at all who isn't a key holder? Even if what they decide is a band member.
+SAM: So the gap is a non-key that decides a prime column.
+MAYA: That's the whole gap. Let me give you an example, because nobody gets this from the definition.
+MAYA: A gym. Three columns. Member, class type, and trainer. Like yoga or boxing for class type.
+MAYA: Rule one. Each member has one trainer per class type. So member plus class type determines trainer.
+MAYA: Rule two. Each trainer teaches exactly one class type. So trainer determines class type.
+SAM: Key's member plus class type.
+MAYA: That's one key. Now push the dominoes on member plus trainer. Trainer gives you class type. So member plus trainer reaches all three columns.
+MAYA: Drop member, and trainer alone doesn't tell you the member. Drop trainer, and member alone doesn't tell you anything. So member plus trainer is also a candidate key.
+SAM: Two keys.
+MAYA: Two candidate keys, and they overlap. They share member.
+SAM: Wait. So every column is in some key.
+MAYA: You got it. Every column is prime. There are no roadies at all. So second and third normal form have nothing to check. It's in third normal form.
+MAYA: But trainer determines class type, and trainer alone is not a superkey. That's a decider who isn't a key holder. So it's not in Boyce Codd normal form, the B C N F.
+SAM: Hold on, I'm lost again. Does that actually hurt anybody?
+MAYA: Here's the same thing in plain words. Hank is a boxing trainer. He trains twenty members. So the fact that Hank teaches boxing is written twenty times.
+MAYA: Hank switches to yoga. Now you edit twenty rows. Miss one, and Hank teaches two things. Plain old update anomaly.
+SAM: Oh. It's the sticky notes again.
+MAYA: Same sticky notes. The fix. One table of trainer and class type, keyed on trainer. And one table of member and trainer, keyed on both.
+SAM: So Hank's class type lives in one row.
+MAYA: One row. But there's a catch. The rule "one trainer per class type per member" now spans two tables. Neither table can check it alone.
+MAYA: That's called losing dependency preservation. And it's why designers sometimes stop at third normal form on purpose.
+SAM: So climbing higher isn't free.
+MAYA: Not free. Say this twice with me. Every table in Boyce Codd normal form, the B C N F, is in third normal form. But not every third normal form table is in Boyce Codd normal form, the B C N F.
+SAM: The strict one is always in third. Third isn't always in the strict one.
+MAYA: Exactly. And this gym shape is the same shape on your cheat sheet. Student, course, instructor, where each instructor teaches one course. And your practice set has patient, specialty, physician. Same pattern every time.
+SAM: Overlapping keys, and a non-key deciding a prime column.
+MAYA: That's the fingerprint. Learn to spot it.
+SAM: Okay, so far. Rung four. Every decider has to be a key holder. Third normal form only checks the roadies, so it can miss a non-key deciding a prime column. That needs overlapping candidate keys. And the fix can lose dependency preservation.
+MAYA: That's a better recap than most textbooks. Now fourth normal form.
+SAM: There's another rung?
+MAYA: One more, and it's the last one for this exam. It needs one new idea. The multi-valued dependency.
+MAYA: Think of your phone contacts. One friend has two phone numbers and two email addresses. The phones and the emails have nothing to do with each other.
+MAYA: Now imagine storing that in one table with friend, phone, and email. Which phone goes with which email?
+SAM: None of them. They're not related.
+MAYA: Right. So to be fair, you'd have to pair every phone with every email. Two times two, four rows. Add a third email, and you add two more rows, one per phone.
+SAM: That's dumb.
+MAYA: It is dumb. And that's what a multi-valued dependency causes. Here's the textbook term.
+MAYA: A multi-valued dependency means each value on the left determines a set of values on the right, independently of the other columns. On paper, it's written with a double arrow.
+SAM: So a normal functional dependency gives you one answer. A multi-valued one gives you a whole set.
+MAYA: Exactly. One value, versus an independent set of values. That's the difference.
+MAYA: Now the book's example. A table with course, instructor, and textbook. A course can be taught by different instructors. And a course uses the same set of textbooks for every instructor.
+SAM: So the textbooks belong to the course, not the instructor.
+MAYA: Right. Each course determines a set of textbooks, independently of the instructor. That's a multi-valued dependency from course to textbook.
+MAYA: Fourth normal form says the table is in Boyce Codd normal form, the B C N F, and for every non-trivial multi-valued dependency, the left side is a superkey.
+MAYA: Course alone is not a superkey here. The only key is all three columns together. So it fails.
+SAM: And the fix is split by the independent things.
+MAYA: Exactly. One table of course and textbook. One table of course and instructor.
+MAYA: Here's the payoff from the book. Add a new textbook to a course that two instructors teach. In the old table, you add two rows, one per instructor. In the split tables, you add one row.
+SAM: Like adding one email to my contact card, instead of one per phone number.
+MAYA: Exactly that.
+SAM: Okay, so far. A multi-valued dependency means the left side points at a set of values that doesn't care about the other columns. Fourth normal form says the left side of those has to be a superkey. Fix it by splitting the independent sets apart.
+MAYA: That's the whole ladder. Now let's turn it into points. The five-step answer template.
+SAM: Five steps. One at a time.
+MAYA: Step one. Write your assumptions, find the candidate keys, underline the primary key, and name the prime attributes.
+SAM: Assumptions first. Why?
+MAYA: Because every dependency should come from an assumption. Like a recipe. You list the ingredients before you cook.
+MAYA: Step two. List all the functional dependencies. All of them, each one tied to a rule in the story.
+SAM: Step three.
+MAYA: Step three. Test first, second, third, and Boyce Codd normal form, the B C N F, in that order. Fourth normal form too, if there's a multi-valued dependency.
+MAYA: And name each violation by type and by the dependency. Like, "project name is partially dependent on project number."
+SAM: Step four.
+MAYA: Step four. Decompose. The determinant becomes the primary key of the new table, and it stays behind in the old table as a foreign key. Show the primary and foreign keys after every step.
+SAM: And five.
+MAYA: Step five. Say which anomaly each split removes. Check that every original column survives somewhere. And check that the pieces join back on primary and foreign keys.
+SAM: What do people lose points on?
+MAYA: The big one. Writing only the final tables with no steps. On the mock exam key, that caps you at two out of four. The steps are the points.
+MAYA: Others. Reading dependencies off the sample rows, or writing them backwards. Missing a second candidate key. Calling a prime-column case transitive. And forgetting the foreign keys.
+SAM: Okay, so far. One, assumptions, keys, prime. Two, every dependency. Three, test each rung in order and name the violation. Four, split and show the keys. Five, which anomaly is gone and does everything survive.
+MAYA: Perfect. Now the repair shop. Out loud.
+MAYA: One sheet, one row per job. Columns. Job number, date, license plate, car model, owner name, owner phones, mechanic number, mechanic name, mechanic phone, and cost.
+SAM: Ten columns. Okay.
+MAYA: And the owner phones cell has two numbers with a comma between them.
+SAM: That comma's illegal.
+MAYA: That comma is illegal. Step one, assumptions. Each job is one car visit, with one date, one mechanic, and one cost. For this exercise, each car has one owner. And each mechanic has one name and one phone.
+MAYA: And we give owners a number. Remember the senator at the airport from last part? Names aren't safe keys. So owner number goes in.
+SAM: Now find the key.
+MAYA: Job number determines everything on its row. It's the only candidate key, and it's a single column. So job number is prime, and everything else is non-prime.
+SAM: Step two. The dependencies.
+MAYA: I'll take them one at a time. Job number determines date, plate, mechanic number, and cost.
+MAYA: Plate determines car model and owner number.
+MAYA: Owner number determines owner name.
+MAYA: Mechanic number determines mechanic name and mechanic phone.
+SAM: Four rules. Okay. Step three, test the rungs.
+MAYA: First normal form. The phones cell fails. It holds a list.
+MAYA: Fix it with an owner phone table. Owner number and one phone per row. The two together are the key, since one owner can have several phones. And owner number in there is a foreign key to the owner. Now every cell is atomic.
+SAM: Second normal form next.
+MAYA: Second normal form. The only candidate key is one column. There's no piece of a key to lean on. So second normal form comes free.
+SAM: So we're done.
+MAYA: No. That's the most common trap. Single-column key buys you second normal form, not third. Keep testing.
+SAM: Third normal form. Okay. The job reaches the mechanic's phone through mechanic number. And mechanic number isn't a key in the job table. Transitive.
+MAYA: Transitive. And look at owner name. That's a double hop.
+MAYA: Job to plate. Plate to owner number. Owner number to owner name. Every one of those is a fact about something else, squatting in the job table.
+SAM: Same with car model. Job to plate, plate to model.
+MAYA: Exactly. Three violations of third normal form. Through mechanic number, through plate, and through owner number.
+SAM: Step four. Each determinant gets its own table.
+MAYA: One at a time. A mechanic table. Mechanic number, name, phone. Keyed on mechanic number.
+MAYA: An owner table. Owner number and owner name. Keyed on owner number.
+MAYA: A car table. Plate, model, and owner number. Keyed on plate. Owner number is a foreign key to the owner.
+MAYA: And the job table shrinks to job number, date, plate, mechanic number, and cost. Keyed on job number. Plate is a foreign key to the car, and mechanic number is a foreign key to the mechanic.
+SAM: Plus the owner phone table from before.
+MAYA: Plus owner phone. Five tables in all. Mechanic, owner, owner phone, car, job.
+SAM: Hold on. Let me say them back. Mechanic, keyed on mechanic number. Owner, keyed on owner number. Owner phone, keyed on both columns. Car, keyed on plate, pointing at owner. Job, keyed on job number, pointing at car and mechanic.
+MAYA: Word for word. Now the last rung check. Boyce Codd normal form, the B C N F. In every table, is every decider a key holder?
+MAYA: Mechanic number in mechanic. Yes. Owner number in owner. Yes. Plate in car. Yes. Job number in job. Yes. And owner phone has no non-trivial rules at all.
+SAM: So it passes the strict one too.
+MAYA: It passes. Step five. Which anomalies are gone?
+MAYA: Update. Your buddy's phone lives in one row now. Change it once, and every job sees it through the join.
+MAYA: Insertion. The shop can add a new mechanic before he's on any job.
+MAYA: Deletion. Delete a mechanic's last job, and his phone number stays.
+SAM: And every column survived?
+MAYA: Check it. Job number, date, plate, model, owner name, phones, mechanic number, name, phone, cost. All there. And the pieces join on primary and foreign keys.
+SAM: Okay. That's the whole thing. I could actually write that.
+MAYA: You could. Now here's the work version. How you'd say it in an interview.
+MAYA: Someone asks, why didn't you just keep one big table? You say this. Keep the source data normalized, so every fact about a record lives in one place and gets fixed in one place.
+MAYA: Then flatten it at the end for the dashboard, because flat is fast to read. Flat is fine for reading. The truth stays in the normalized source.
+SAM: So I normalize where I edit, and flatten where I read.
+MAYA: That's a great interview sentence. Write that down.
+SAM: Okay, exam traps. Let me take swings.
+SAM: Third normal form just means no transitive dependencies, period.
+MAYA: Careful. No transitive dependency of a non-prime attribute on the key. If the thing being decided is prime, third normal form doesn't care. That's the exact gap the strict rung closes.
+SAM: The gym trainer thing is transitive. Member to trainer to class type.
+MAYA: No. Class type is prime there. It's part of a candidate key. So you don't call it transitive. You call it a violation of Boyce Codd normal form, the B C N F, because trainer decides something and isn't a superkey.
+SAM: Okay. Normalize everything all the way up, always. More is better.
+MAYA: On the exam, do what's asked. If it says third normal form, stop there. In the real world, reporting tables get denormalized on purpose. Flattened for fast reads, which is basically what a Power Query dashboard output is.
+SAM: I stopped at second normal form because the key was one column.
+MAYA: That's the first trap on your list, and the mock exam tests it. Second came free. You still have to hunt for the secondhand facts.
+SAM: Last one. A book has a publisher, so publisher goes in the book table.
+MAYA: Read the assumption. If the story says a book can have several publishers, then book number no longer determines publisher.
+MAYA: That dependency dies. So publisher can't be one column in the book table. You need a book publisher table, keyed on book number plus publisher. A many to many.
+SAM: That's the one I missed on the quiz.
+MAYA: That's the one. When an assumption kills a dependency, the foreign key turns into its own many to many table.
+SAM: Okay, cheat sheet. What goes on my two pages?
+MAYA: Five lines. Line one. Third normal form, no non-prime attribute depends on the key through a non-key. Boyce Codd normal form, the B C N F, every determinant is a superkey.
+SAM: Line two.
+MAYA: Third normal form but not Boyce Codd normal form, the B C N F, means overlapping candidate keys, and a non-key determining a prime column.
+SAM: Line three.
+MAYA: Fourth normal form. Already in Boyce Codd normal form, the B C N F, and every non-trivial multi-valued dependency has a superkey on the left. Course, instructor, textbook. Split by the independent sets.
+SAM: Line four.
+MAYA: The template. Assumptions and keys and prime. All dependencies. Test each rung in order and name the violation. Decompose with primary and foreign keys. Say which anomaly you removed.
+SAM: Line five.
+MAYA: Two small ones. If a column can be calculated, like hours times rate, you can drop it. And a single-column key gives you second normal form only.
+SAM: Quiz time.
+MAYA: Five questions, exam style. Question one. Remember last part. Columns Alpha, Bravo, Charlie. Alpha determines Bravo, and Bravo determines Charlie. What's the highest normal form?
+[PAUSE]
+SAM: The key is Alpha. Single column, so second normal form for free. But Bravo determines Charlie, and Bravo isn't a key. So it's transitive. Not third.
+MAYA: Correct. Highest is second normal form, because Charlie, a non-prime attribute, depends on the key through Bravo, which is not a key.
+MAYA: Question two. True or false, and explain why. If a table is in first normal form and every attribute is prime, the table is automatically in third normal form.
+[PAUSE]
+SAM: False? Because of the gym thing?
+MAYA: True. Second and third normal form only restrict non-prime attributes. If there are none, nothing can violate them. It can still fail Boyce Codd normal form, the B C N F, like the gym table.
+MAYA: Question three. Which of these defines Boyce Codd normal form, the B C N F? One. Every non-prime attribute is fully dependent on every candidate key. Two. For every non-trivial dependency, the left side is a superkey. Three. No cell holds a list.
+[PAUSE]
+SAM: Two.
+MAYA: Two. Option one is second normal form, and option three is first normal form.
+MAYA: Question four. A table has course, instructor, and textbook. Each course uses the same set of textbooks, no matter who teaches it. What kind of dependency is that, and how do you fix it?
+[PAUSE]
+SAM: Course determines textbook, so it's transitive?
+MAYA: No. Course points at a set of textbooks, independent of the instructor. That's a multi-valued dependency, and it breaks fourth normal form. Split it into course and textbook, and course and instructor.
+MAYA: Question five. A sheet's only candidate key is job number, a single column. A classmate says, single-column key, so it's in third normal form. Right or wrong?
+[PAUSE]
+SAM: Wrong. Single column only gets you second normal form for free. There could still be transitive stuff, like the mechanic's phone through mechanic number.
+MAYA: Correct. And that's the exact trap the mock exam tests.
+SAM: Okay. Full recap for the drive. Let me try the whole ladder.
+SAM: First normal form, one value per cell. Second, the roadies need the whole key. Third, no roadie gets there secondhand through a non-key.
+MAYA: Keep going.
+SAM: Boyce Codd normal form, the B C N F. Every decider is a key holder. It catches the overlapping keys case that third misses. Fourth normal form, the independent sets get split apart.
+SAM: And the template. Assumptions and keys, all the dependencies, test each rung and name it, split with keys, and say what anomaly is gone.
+MAYA: That's the whole chapter. Do the letter homework from last part on paper tonight. Then do the repair shop again, from memory, with all five steps.
+SAM: And next time my buddy's shop texts the wrong number, I'm handing them a table design.
+MAYA: Five tables. Free of charge.
+SAM: That's part 11 of 12. See you on the next drive.
+MAYA: Drive safe.

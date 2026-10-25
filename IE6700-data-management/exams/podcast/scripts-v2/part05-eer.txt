@@ -1,0 +1,222 @@
+# Part 5: Kinds of Things, the Enhanced Entity Relationship Model
+# Module 4, first half. Specialization and generalization, the two constraints, hierarchies and lattices, categorization, aggregation, and the limits that carry over. Beginner pace.
+
+SAM: Okay, picture this. My buddy Min-jun owns his parents' old apartment, and he rents it out. He also rents the place he lives in. So he's a landlord and a tenant. Same guy.
+MAYA: Very normal. Especially in Seoul.
+SAM: So he downloads a property app. The signup screen asks, are you a landlord or a tenant? Two little circles. You can only pick one.
+MAYA: Let me guess. He picked landlord.
+SAM: He picked landlord. Then the boiler broke in the place he rents, and the app wouldn't let him report it. He needed a second account with a second email. He was furious.
+MAYA: Here's what I love about that. Somebody made a database design decision without knowing it. That pick-one button says a person can be in at most one group. That rule has a name. Today we learn it, and its partner.
+SAM: I'm Sam. Maya's here. This is part five of twelve, and we're in Module 4. Maya, what does the exam want from this chunk?
+MAYA: Three things. Read a diagram and say its rules out loud. Pick the right tool from a business story. And back up every choice with a sentence from the story.
+SAM: Okay. Start me at the very beginning. Slowly.
+MAYA: Deal. You know the entity relationship model, the E R model. Boxes, diamonds, ovals. But it can't say "kinds of." Let me show you.
+SAM: Go.
+MAYA: Picture a talent agency. It keeps a list of artists. Some artists sing. Some artists act. A singer has a music style, like jazz. An actor acts in movies. Now, with just one box called artist, where does music style go?
+SAM: On the artist box, I guess. And it's blank for all the actors.
+MAYA: Right. And "acts in movies" hangs off every artist, even the ones who never acted. The professor made exactly this point in a live session. Put those details on the general box, and the model gets fuzzy.
+SAM: Oh, I know this pain. In Power Query, when you append two tables with different columns, it fills the missing ones with null.
+MAYA: That's the symptom exactly. One big table, a type column, and a wall of nulls.
+SAM: So what fixes it?
+MAYA: The enhanced entity relationship model, the E E R model. Same boxes and diamonds. Plus three new tools. We'll take them one at a time, slowly.
+SAM: What are the three?
+MAYA: Tool one, specialization and its mirror image, generalization. Tool two, categorization. Tool three, aggregation. The professor said tool one gets used the most, so that's where we start.
+SAM: Okay. So far, the enhanced entity relationship model, the E E R model, is the old model plus three tools. Because the old one can't say "kinds of."
+MAYA: That's it. Now, tool one. Forget databases. Think about a restaurant.
+SAM: I like restaurants.
+MAYA: Everyone who works there is staff. Every staff member has a name, a phone number, and a start date. But chefs also have a station. Servers have a section of tables.
+SAM: Sure. Kinds of staff.
+MAYA: That's specialization. You take a general thing, staff, and you define the kinds inside it. The textbook says specialization is defining subclasses of an entity type.
+SAM: Subclasses. Say that slower.
+MAYA: The general box is called the superclass. Staff is the superclass. The kinds are called subclasses. Chef and server are subclasses. Super means on top. Sub means underneath.
+SAM: So staff is the superclass, on top. Chef and server are subclasses, underneath.
+MAYA: Perfect. And the link between them is an "is a" link. A chef is a staff member. A server is a staff member. If you can't say "is a" out loud, it's not a specialization.
+SAM: A chef is a staff member. Yep, that works.
+MAYA: Now the payoff. Each subclass can add its own details and its own relationships. Chef gets station. Server gets section. Nobody else carries those.
+SAM: So no more wall of nulls.
+MAYA: Exactly. And there's one more piece. It's called inheritance.
+SAM: Like money from grandma?
+MAYA: Kind of, yeah. A subclass inherits everything the superclass has. All its details, and all its relationships. So a chef automatically has a name, a phone number, and a start date. You never write them twice.
+SAM: Okay, back up. So the chef box only lists station. But a chef still has a name?
+MAYA: Yes. The chef box shows only what's special about chefs. Everything general comes down from staff for free. That's inheritance.
+SAM: Got it. Book example?
+MAYA: The book uses artists. Artist is the superclass. Singer and actor are subclasses. Singer adds music style. And a singer inherits the artist number and the artist name.
+SAM: So far. Specialization means splitting a general thing into kinds. The general one is the superclass. The kinds are subclasses. Each kind adds its own stuff and inherits the rest.
+MAYA: That's a clean recap. Now the mirror image. Generalization.
+SAM: Is that just the same thing?
+MAYA: Same picture on paper. Opposite direction in your head. Specialization goes top-down. You start with artist, and you split it. The book calls that conceptual refinement.
+SAM: Top-down. Start big, split it up.
+MAYA: Generalization goes bottom-up. You start with a list of singers and a list of actors. You notice they share a name and a number. So you pull the shared part up into a new box called artist. The book calls that conceptual synthesis. Its other name is abstraction.
+SAM: Wait, I'm a little lost. If the picture's the same, why do I care which direction?
+MAYA: Fair. Think about how you'd organize a closet. One way, you decide up front, shirts go here, pants go there. That's top-down. The other way, you dump everything on the bed and notice, hey, these all go on hangers. That's bottom-up. Same closet at the end. Different way of getting there.
+SAM: Okay, that helps. So my Power Query append is bottom-up. Two lists of the same kind of thing.
+MAYA: That's the bottom-up instinct, yes. Done right in the model, the shared columns go up to the superclass. The special columns stay down in the subclasses.
+SAM: Can I use this at work?
+MAYA: You already do. Here's the interview version. My pipeline pulled records from several source systems. Every record had an I D, a source, and a last updated date. But each record type had fields only it carried.
+SAM: And in model terms?
+MAYA: A superclass called record, and one subclass per record type. Common fields live once, on record. Type-only fields live on their subclass. Say that, and you sound like someone who models data, not just moves it.
+SAM: I'm writing that down later. One quick question. When do I bother with subclasses at all?
+MAYA: Your prep kit has a good rule. Specialize when the kinds have their own details, or their own relationships, or when one thing can be several kinds. If the kind is just a label with nothing attached, use a plain type attribute instead.
+SAM: Okay, so far. Specialization is top-down, splitting. Generalization is bottom-up, pulling up the shared stuff. Same picture.
+MAYA: Exactly right. Now back to Min-jun's button. There are two rules a specialization can carry. We'll do them one at a time.
+SAM: Rule one.
+MAYA: Rule one is called the disjointness constraint. It answers one question. How many subclasses can one thing be in at the same time?
+SAM: How many. Okay.
+MAYA: Two possible answers. Disjoint means at most one. Overlap means more than one is allowed.
+SAM: Hold on. Disjoint. Say that slower.
+MAYA: Disjoint means the groups don't touch. Like the pick-one button on Min-jun's app. You're in one group, or maybe none, but never two. Overlap is checkboxes. Check as many as apply.
+SAM: So disjoint is a radio button. Overlap is checkboxes.
+MAYA: That's a great way to hold it. Here's a real one. For the year two thousand census, the United States let people mark more than one race for the first time. Before that, the form asked you to pick one.
+SAM: So the government switched from disjoint to overlap.
+MAYA: In modeling terms, yes. Somebody realized real people don't fit in one box. Same lesson as Min-jun. Your own repair-request app has the same thing, by the way. A landlord can also be somebody's tenant.
+SAM: So Min-jun's app was disjoint, and real life is overlap.
+MAYA: That's the bug in one sentence. Now rule two. It's called the completeness constraint. It asks a different question. Does every single thing have to land in some subclass?
+SAM: Whether everybody. Not how many.
+MAYA: Right. Two answers again. Total means yes. Every superclass thing is in at least one subclass. Partial means no. Something can sit in the superclass and in none of the subclasses.
+SAM: Give me an everyday one.
+MAYA: Think about a gym. Everyone with a key card is a member or an employee. Nobody left out. That's total. Now a library. Some patrons are students, some are just neighbors. Leftovers allowed. That's partial.
+SAM: So total is "nobody left over." Partial is "leftovers allowed."
+MAYA: Perfect. And here's the part that trips people. These two rules are independent. Disjoint or overlap is one question. Total or partial is a totally separate question.
+SAM: Wait, I'm lost. They sound like the same thing to me.
+MAYA: Let me try it another way. Picture a party. Question one, can a guest wear more than one name tag? That's disjoint or overlap. Question two, does every guest have to wear a name tag at all? That's total or partial. You can answer each one yes or no, separately.
+SAM: Oh. How many tags, versus whether you need a tag.
+MAYA: Yes. How many versus whether any. Write that phrase down.
+SAM: Okay, recap. Disjoint or overlap, how many subclasses. Total or partial, whether every thing is in at least one. Separate questions.
+MAYA: Exactly. Now, how it's drawn. I'll describe it slowly, since we can't see it.
+SAM: Go slow.
+MAYA: Draw the superclass box on top. Draw a line down from it to a small circle. Inside the circle, write a letter. A d for disjoint, or an o for overlap.
+SAM: Letter in the circle. d or o. That's the how many.
+MAYA: Right. Next, on the line between the superclass and the circle, write another letter. A t for total, or a p for partial.
+SAM: Letter on the top line. t or p. That's the whether everybody.
+MAYA: You've got it. Last piece. From the circle, lines go out to each subclass. Each of those lines gets a little curved arc. That arc is the subset sign. It means every subclass is a subset of the superclass.
+SAM: So circle letter, top line letter, little arcs.
+MAYA: That's the whole picture. Two yes or no questions means four combinations. And the exam wants you to say each one out loud as a sentence.
+SAM: Hit me with all four.
+MAYA: Combo one, disjoint and total. The book's example is person, split into professor and student. You'd say, every person is a professor or a student, never both.
+SAM: Combo two.
+MAYA: Overlap and partial. The book's artist. An artist can be a singer, an actor, both, or neither.
+SAM: Let me try one. Disjoint and partial. A parking garage tracks cars and motorcycles. Never both. But a bicycle is just a vehicle, in neither group.
+MAYA: You'd say, a vehicle is at most one of car or motorcycle, and some are neither. Combo four, overlap and total. A campus card where every cardholder is staff, student, or both.
+SAM: So every sentence has one clause per rule.
+MAYA: That's the template. One clause for how many. One clause for whether everyone.
+SAM: Okay. But how do I know which one it is on the exam?
+MAYA: You quote the sentence that decides it. Never guess from vibes. And it depends on what the superclass really is.
+SAM: Meaning what?
+MAYA: If the superclass is user account, and signup forces a role, total is defensible. If it's person, and the story has applicants who picked nothing, it's partial. The story decides.
+SAM: The practice set did that to us.
+MAYA: It did. The story said people are hired as crew or as performers. That "or" tempts you toward disjoint. But then there's Riley Chen. Riley was a stunt performer on one production and a camera assistant on another.
+SAM: So Riley's in both groups. Overlap.
+MAYA: Right. One sentence saying the same person can be both kills disjoint, however clean the groups feel. And the story mentions applicants who were never hired. Those are leftovers, so that forces partial.
+SAM: Riley's there to overrule the word "or."
+MAYA: Exactly. Okay, quick recap before we move on. Specialization splits a superclass into subclasses. Two rules. How many, d or o in the circle. Whether everyone, t or p on the top line. Prove each one with a sentence.
+SAM: Got it. Next question. Can a subclass have its own subclasses?
+MAYA: Yes. You can go several levels deep. The book takes person, splits it into professor and student, and then splits student into bachelor, master, and PhD student.
+SAM: Like a family tree.
+MAYA: Close, but with one parent each. That's called a specialization hierarchy. Every subclass has exactly one superclass. And it inherits from every level above it, all the way to the top.
+SAM: So a PhD student has a person number.
+MAYA: Yes. That number comes down two levels, from person, through student, to PhD student.
+SAM: Okay. What if a subclass has two parents?
+MAYA: Then it's called a specialization lattice. Think of a garden trellis, where lines cross. In a lattice, a subclass has more than one superclass. The fancy name is multiple inheritance.
+SAM: Example?
+MAYA: The book's trike. A trike is both a motorcycle and a car. The book's amphibian is both a car and a boat. And here's the key part. The trike inherits from all its superclasses. Everything from motorcycle, and everything from car.
+SAM: Everything from both.
+MAYA: Hold onto that word "both." Because the next tool breaks it.
+SAM: Recap. Hierarchy, one parent each, inherit all the way up. Lattice, more than one parent, inherit from all of them.
+MAYA: Perfect. Now tool two. Categorization. Let me start with a story.
+SAM: Go.
+MAYA: In twenty sixteen, journalists published stories from about eleven and a half million files leaked from a law firm in Panama. They called them the Panama Papers. Over and over, the owner of a company turned out to be another company. You had to dig through layers to find an actual person.
+SAM: So the owner could be a person, or a company.
+MAYA: Exactly. "Owner" is a role. Very different kinds of things can fill it. A person has a passport and a birthday. A company has a registration number. Different things, different I Ds.
+SAM: Okay. So what's the tool?
+MAYA: Categorization. The book also calls it a union type. A category is a subclass with several possible superclasses, and each superclass is a different kind of thing.
+SAM: Wait. I'm lost. How's that different from a lattice? Both have more than one parent.
+MAYA: Good, that's exactly where people get lost. Let me use food. A spork is a spoon and a fork at the same time. That's the trike. That's a lattice.
+SAM: Okay. And the other picture?
+MAYA: Now think about the seat at the head of a business dinner, the person paying. Whoever sits there is either a person with a card, or a company with an account. Never both at once. It's one seat, filled by different kinds of things. That's a category.
+SAM: So the spork is both at once. The payer's seat is one or the other.
+MAYA: Yes. The book's example is account holder. An account holder is a person or a company. And the textbook phrase is, the category is a subset of the union of person and company.
+SAM: Subset of the union. In plain words?
+MAYA: Union means pour all the persons and all the companies into one bucket. Subset means some of that bucket. The account holders are some of the people and some of the companies.
+SAM: Okay. And what about inheritance?
+MAYA: This is the big difference. The trike inherits from both parents. A person who's an account holder is not also a company. So it only inherits from the superclass it actually came from. That's called selective inheritance.
+SAM: Lattice, inherit from all my parents. Category, inherit from the one I came from.
+MAYA: Exactly that. Now the drawing. Draw person and company on top. Draw a line from each one down into a small circle. Inside the circle, write a u, for union.
+SAM: u for union. Not d or o.
+MAYA: Right. Then one line goes out of the circle down to the category box, account holder. That line gets the little subset arc. And here, the t or the p sits on that bottom line, the one into the category.
+SAM: So for categorization, the letter's on the bottom line. For specialization, it's on the top line.
+MAYA: Good catch. And yes, total and partial work here too. Total means every person and every company belongs to the category. Partial means not all of them do.
+SAM: Account holder is partial, then. Plenty of people don't have an account.
+MAYA: Right. Now a trick question the exam loves. A total categorization can be redrawn as a specialization. A partial one can't.
+SAM: Slow down. Why?
+MAYA: Imagine it's total. Every person and every company is an account holder. Then you can flip it. Account holder becomes the superclass. Person and company become its subclasses, total and disjoint. The professor showed exactly this.
+SAM: And if it's partial?
+MAYA: Then flipping it would say every person is an account holder. And that's false. So you can't.
+SAM: Okay. How do I choose between specialization and categorization on the exam?
+MAYA: Your prep kit has a simple test. Do the candidates share a key and most details? Then it's specialization. Are they different things playing the same role? Then it's categorization.
+SAM: Recap. Categorization, one role, different kinds of things, u in the circle. Selective inheritance. Total ones can be flipped into a specialization, partial can't.
+MAYA: That's all of it. Now tool three. Aggregation.
+SAM: Last tool.
+MAYA: Picture a wedding planner working on a wedding. The contract isn't about the planner alone, or the wedding alone. It's about that pairing.
+SAM: So the pairing is the real thing.
+MAYA: Aggregation lets you treat a relationship as a thing. The textbook says entity types related by a relationship type get combined into one higher-level aggregate entity type.
+SAM: Say that in plain words.
+MAYA: Draw a big box around two boxes and the diamond between them. Now that whole bundle acts like one box. It can have its own details, and its own relationships.
+SAM: When would I bother?
+MAYA: When the pairing needs its own details or relationships. The book's example. Consultants work on projects. That pairing is boxed and called participation. And participation relates to contract.
+SAM: Numbers?
+MAYA: Remember, this course reads cardinality look-across. The number next to an entity counts how many of that entity one thing on the other side has. So, exactly one next to contract. You say, each participation has exactly one contract.
+SAM: And the other side?
+MAYA: One to M next to participation. You say, each contract covers one or more participations.
+SAM: Why not just hook contract to consultant, and separately to project?
+MAYA: Because then nothing ties them together. A contract could name a project the consultant never touched. The box makes the contract point at a real pairing.
+SAM: Okay. Recap. Aggregation boxes a relationship so it can act like a thing. Use it when the pairing needs its own details or relationships.
+MAYA: Perfect. One honest warning. The professor's slide says the entity relationship limits, the E R limits, still apply. Four families. Time rules, like a purchase order assigned to a supplier after two weeks.
+SAM: Time rules. Okay. What else?
+MAYA: Consistency across relationships, like an employee working in the department he manages. Domains, like hours must be positive. And functions, like an average.
+SAM: So time, consistency, domains, functions.
+MAYA: Right. The slide says some of these are handled by the Unified Modeling Language, the U M L. That's next part.
+SAM: Okay. Exam traps. Hit me.
+MAYA: You first. What does disjoint mean?
+SAM: Every entity has to be in a subclass.
+MAYA: No. That's total. Disjoint is how many subclasses, at most one. Total is whether every entity is in at least one. How many versus whether any.
+SAM: Damn. Okay. Next one. A location is owned by a person, a business, or a city government. So owner is the superclass, and those three are subclasses.
+MAYA: That's practice set question B seven, and it's the wrong tool. A specialization would say every person is an owner, sharing the owner's key. These are different things playing one role.
+SAM: So it's categorization.
+MAYA: Right. Owner is a category. A u in the circle. And partial, because not every person or business owns a location.
+SAM: Cheat sheet. What goes on my two pages from this part?
+MAYA: Four lines. One. Disjoint or overlap is how many, d or o in the circle. Total or partial is whether everyone, t or p on the superclass line.
+SAM: Two.
+MAYA: Hierarchy, one parent, inherit all the way up. Lattice, many parents, inherit from all. Category, u in the circle, inherit only from the one you belong to.
+SAM: Three.
+MAYA: A total categorization can be redrawn as a total, disjoint specialization. A partial one can't.
+SAM: Four.
+MAYA: Aggregation boxes a relationship so it can have its own details and relationships. And the four limits, time, consistency, domains, functions, still apply.
+SAM: Quiz time.
+MAYA: Question one. A hockey league says everyone is a person, and some people take more than one role. A parent might coach one team and referee in another division. Which rule does that decide, and what value?
+[PAUSE]
+SAM: The how many rule. Disjointness. And it's overlap, because one person coaches and referees.
+MAYA: Right. And notice it says nothing about completeness. That needs a different sentence, like people who hold no role at all.
+MAYA: Question two. An event is hosted by a person, a business, or a university. Someone draws host as the superclass, with three subclasses. What's wrong, and what's the right tool?
+[PAUSE]
+SAM: Specialization is wrong, because those are different kinds of things playing one role. It's categorization, with a u in the circle.
+MAYA: Exactly. A specialization would claim every person is a host, sharing the host's key. Different things in one role means a category.
+MAYA: Question three. The trike and the account holder both have two parents. Which one inherits from both, and why?
+[PAUSE]
+SAM: The account holder? No, wait. The trike. It's both a motorcycle and a car at once.
+MAYA: Right, the trike. It's in a lattice, so it inherits from all its superclasses. An account holder is a person or a company, so it inherits selectively, only from the one it belongs to.
+MAYA: Question four. Explain why a total categorization can be redrawn as a specialization, but a partial one can't.
+[PAUSE]
+SAM: Total means everybody's in it, so the category becomes the parent?
+MAYA: Finish the thought. Every person and every company is an account holder. So account holder can be the superclass, with person and company as total, disjoint subclasses. If it's partial, making person a subclass would falsely say every person holds an account.
+MAYA: Question five. Consultants work on projects, and each contract covers that work. Why box the pairing instead of linking contract to consultant and project separately?
+[PAUSE]
+SAM: Because separate links don't tie them together. A contract could name a project the consultant never worked on.
+MAYA: Exactly. The aggregation makes the contract point at a real consultant and project pairing.
+SAM: Okay. Full recap, start to finish. Slowly.
+MAYA: The enhanced entity relationship model, the E E R model, is the old model plus three tools. Tool one, specialization and generalization. Split a superclass into subclasses, or pull shared stuff up. Subclasses inherit everything.
+MAYA: Two rules ride on it. How many, disjoint or overlap. Whether everyone, total or partial. Hierarchies have one parent, lattices have many and inherit from all.
+MAYA: Tool two, categorization. One role, different kinds of things, selective inheritance. Tool three, aggregation, a relationship boxed into a thing. And the four limits still apply.
+SAM: And Min-jun gets checkboxes instead of a radio button.
+MAYA: Overlap. Fixed.
+SAM: Next time, the software crowd's version of all this. That's part 5 of 12. Drive safe.
+

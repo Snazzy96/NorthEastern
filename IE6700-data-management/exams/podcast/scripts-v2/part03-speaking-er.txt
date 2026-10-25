@@ -1,0 +1,284 @@
+# Part 3: Speaking Entity Relationship Diagrams
+# Beginner rewrite of v1 episode 2. Module 3, part 1. Design phases, the building blocks, attribute types, relationship types, degree and roles, cardinalities read look-across, partial versus total participation, ratios.
+
+MAYA: July 1983. An Air Canada jet is flying across Canada. It's a brand new plane, one of the first in the fleet to use metric units.
+SAM: Metric. Okay. Where's this going?
+MAYA: The fuel gauge isn't working, so the crew works out the fuel by hand. Somebody uses the number for pounds instead of kilograms. The plane takes off with about half the fuel everyone thinks it has.
+SAM: Oh no.
+MAYA: Halfway across the country, both engines go quiet. The captain glides the jet down onto an old air force base, in a little town called Gimli. Nobody dies.
+SAM: Holy hell. Nobody?
+MAYA: Nobody. People call it the Gimli Glider. And here's why I'm telling you. The problem wasn't bad arithmetic. The numbers were read with the wrong convention.
+SAM: Same number, wrong meaning.
+MAYA: Exactly. And today's topic has that exact trap built in. You're going to see little numbers written on diagrams. Read them in the wrong direction, and you build the wrong thing.
+SAM: Give me a small version. Something on the ground.
+MAYA: Picture an app where tenants send repair requests to their landlord. The designer draws a tenant box and a repair request box, with a line between them. Next to tenant, she writes exactly one. Next to repair request, she writes zero to N.
+SAM: Okay.
+MAYA: A contractor reads it as, each tenant can open exactly one repair request. He builds it that way. Two months later, the sink leaks a second time. The app says, sorry, you already used your request.
+SAM: So the tenant just calls the landlord at midnight anyway.
+MAYA: And the whole app is pointless. Same diagram, same numbers, read backwards.
+SAM: I'm Sam. I'm new at this, and Maya's here to make sure I never read one of these backwards. Maya, what's on the exam from this chunk?
+MAYA: Module three. Three things. The four phases of designing a database. The kinds of attributes, and how each one is drawn. And above all, reading a diagram out loud in plain English.
+SAM: Reading it out loud is actually on the test?
+MAYA: Literally. The professor's practice set says, state in plain language what each cardinality means. That's free points, once the reading rule is in your bones. Homework one let a backwards reading slide. The midterm won't.
+SAM: Okay. Start me at the very start. Where does any of this fit?
+MAYA: Think about building a house. You don't start by pouring concrete. You start by talking to the family who'll live there. Designing a database works the same way. It's a multi-step process, and the book gives four phases.
+SAM: Four. One at a time, please.
+MAYA: Phase one is called requirements collection and analysis. In house terms, you interview the family. Do they cook, do they work from home, how many kids. For a database, you interview the users. You look at the forms and spreadsheets they already use. You figure out what the business actually needs.
+SAM: So phase one is basically, shut up and listen.
+MAYA: Pretty much. Phase two is called conceptual design. That's the sketch. In house terms, it's the drawing on a napkin. Rooms, doors, which room connects to which. No pipes yet, no wiring.
+SAM: And the napkin sketch for a database is the diagram we're learning today?
+MAYA: Yes. It's called the entity relationship diagram, the E R diagram. That's where it lives, in the conceptual phase.
+SAM: Entity relationship diagram, the E R diagram. Phase two. Got it.
+MAYA: Phase three is called logical design. Now the napkin sketch becomes a real blueprint. For a database, you map the sketch onto a type of database. Usually that's relational, which means tables. You know the type now, but not the specific product.
+SAM: So I know I'm building with tables, but I haven't picked, like, Oracle versus MySQL yet.
+MAYA: Exactly right. Phase four is called physical design. Now the product is known. This is pouring the concrete. The designer maps the model onto actual storage. And the definitions get recorded in the catalog.
+SAM: Wait. I'm a little lost on that last bit. Remind me, what's the catalog?
+MAYA: Fair. It's the library card catalog from the last two parts. The catalog is where the database writes down what it holds. What every table is, what every column means. For today, physical design is where those definitions land.
+SAM: Does anybody help the designer with that physical stuff?
+MAYA: Yes. The database administrator, the D B A, advises on performance. That's the person who keeps the database running fast and healthy.
+SAM: Okay. Let me say all four back. Requirements, conceptual, logical, physical. Interview, napkin sketch, blueprint, pour the concrete.
+MAYA: Perfect. So far, four phases, and our diagram lives in phase two, the sketch.
+SAM: Why does it matter which phase the diagram lives in?
+MAYA: Because the conceptual model has a special property. It doesn't care which database you'll use. The textbook says it's independent of any database management system, any D B M S.
+SAM: Hold on. Say that slower.
+MAYA: Sure. A database management system, a D B M S, is the software that runs a database. Oracle is one. MySQL is one. The napkin sketch doesn't mention any of them. You could build it in any of them. That's what independent means.
+SAM: Like a recipe that doesn't care what brand of oven you own.
+MAYA: Great analogy. The book wants a few more things from the conceptual model. It should be readable by business users. It should be formal enough for the designers. It should be graphical, so it's a picture. And it should be flexible.
+SAM: Readable, formal, graphical, flexible.
+MAYA: Right. And the professor's own phrase for these diagrams is high-level and implementation-agnostic. Agnostic just means it doesn't pick a side. Even a non-technical person can read one.
+SAM: So the diagram is where the business person and the developer finally speak the same language.
+MAYA: That's the whole point. Now one more exam fact about phases. When you move from one phase to the next, some meaning can fall out. The book's word for meaning is semantics.
+SAM: Meaning falls out? Like what?
+MAYA: Think of translating a joke into another language. The words make it across. Sometimes the funny part doesn't. Moving from the sketch to tables is like that. Some rules on the sketch have no clean home in the tables.
+SAM: So what do you do about it?
+MAYA: You write it down for the developers. You document what got lost. If a question asks which step can lose semantics, the classic answer is conceptual to logical. The book adds that logical to internal can lose or add semantics too.
+SAM: Let me recap. Four phases. The diagram lives in conceptual. The conceptual model doesn't care about the database management system, the D B M S. And going from conceptual to logical can lose meaning, so you document it.
+MAYA: That's a clean recap.
+SAM: Okay. So what's actually inside one of these diagrams?
+MAYA: Think of a sentence. You've got nouns. You've got facts about the nouns. And you've got verbs connecting the nouns. The diagram has those same three building blocks. We'll take them one at a time.
+SAM: Nouns first.
+MAYA: The nouns are called entity types. An entity type is a business concept with an unambiguous meaning to a particular set of users. Customer. Product. Hotel. Room. On the diagram, it's drawn as a rectangle.
+SAM: Unambiguous meaning. So everybody in the business agrees what a customer is.
+MAYA: That's the idea. Now, the textbook is strict about one thing here. Customer is the entity type. One particular customer, say a woman named Priya, is an entity. She's one occurrence of the type.
+SAM: Wait. Say that again slower. Entity type, entity.
+MAYA: Think of your phone contacts. The blank new contact form, with spots for name and number, is like the entity type. Your mom's filled-in contact card is one entity. The form is the type. Each filled-in card is one occurrence.
+SAM: Okay. So if I said, the customer entity has a name and a phone number, that's sloppy.
+MAYA: Sloppy. Say entity type when you mean the box. And the diagram only ever shows types. You'll never see Priya on it.
+SAM: Give me that in spreadsheet terms. I live in spreadsheets.
+MAYA: The professor used this analogy himself. The entity type is roughly the table's structure. Each entity is one row. We'll get to attributes next, but here's where they sit. Each attribute type is a column. And an attribute, singular, is the actual value in one cell.
+SAM: So the type is the shape, and the instance is the stuff.
+MAYA: Perfect. So far, the entity type is the rectangle, the shape. An entity is one row, one occurrence.
+SAM: Next block. Facts about the nouns.
+MAYA: Those are called attribute types. An attribute type is a property of an entity type. Name, birth date, phone number. On the diagram, it's an ellipse, an oval, hanging off the rectangle by a line.
+SAM: Oval hanging off the box. Fine.
+MAYA: Every attribute type takes its values from something called a domain. A domain is the set of allowed values. Think of a dropdown menu on a form. It only offers certain choices. That menu is the domain.
+SAM: Give me a real one.
+MAYA: Blood type. The domain is type A, type B, type A B, or type O. Nothing else is allowed. And a domain can also include null. Null means the value isn't known, isn't applicable, or isn't relevant.
+SAM: So how do I draw the domain on the diagram?
+MAYA: Trick question. You don't. Domains are not displayed in an entity relationship model, an E R model. They matter, but they're invisible on the diagram. That one has already shown up on a graded quiz in this class.
+SAM: Noted. Domains exist. Domains don't get drawn.
+MAYA: Now, there are different kinds of attribute types. The book sorts them into four pairs of opposites. I'll give you one pair at a time, and we'll list all four at the end.
+SAM: Deal.
+MAYA: Pair one is key versus non-key. A key attribute type has a value that's different for every single entity. Think of the number on your driver's license. No two people share one. On the diagram, the key's name is underlined.
+SAM: Underlined means unique for everybody.
+MAYA: Right. Student number works the same way. And a key can be a combination. A flight number alone repeats every day. Flight number plus departure date, together, is unique.
+SAM: Why not just use a person's name as the key? Simpler.
+MAYA: Because names repeat. Here's a real one. In 2004, Senator Ted Kennedy said he'd been stopped at airports several times. A name like his was on a watch list.
+SAM: A United States senator. Flagged over a name.
+MAYA: Matching on a name. That's why names make terrible keys.
+SAM: Okay, that's exactly the listener's day job. Records pouring in from a bunch of source systems. The same thing spelled two different ways.
+MAYA: And that's a great interview talking point. You'd say, I merge records from many source systems, so I never match on names. I match on identifiers, because names repeat and get spelled differently.
+SAM: That sounds like somebody who knows what they're doing.
+MAYA: Now a subtler key trap, from the practice set. Think of a union membership number. It's unique. No two members share one. But not everybody is in the union.
+SAM: So some people just don't have one.
+MAYA: Right, so for them it's null. And a key has to exist for every single entity. Unique isn't enough. It has to be there for everyone, too.
+SAM: So far. A key is unique for every entity. It's underlined. It can be a combination. And it can't be missing for anybody.
+MAYA: Pair two is simple versus composite. A simple attribute type can't be split into meaningful parts. The book also calls it atomic. A supplier number is just a supplier number.
+SAM: Atomic, like the atom. Can't split it. And composite?
+MAYA: Composite can be split into smaller meaningful pieces. Think of a mailing address. It breaks into street, city, zip code, and country. A name breaks into first name and last name.
+SAM: How's that drawn?
+MAYA: An ellipse with smaller ellipses hanging off it. The big oval is the address. The little ovals are the pieces.
+MAYA: Pair three is single-valued versus multi-valued. Single-valued means exactly one value per entity. A product has one product number.
+SAM: And multi-valued?
+MAYA: Several values. Back to your phone contacts. Your mom's card might have a mobile number and a work number. Phone number is multi-valued. Same with email addresses.
+SAM: Drawn how?
+MAYA: A double ellipse, an oval inside an oval. And the professor made a point of this. The double line means potentially several. It doesn't promise a fixed count, like exactly three.
+SAM: Wait, I'm getting composite and multi-valued tangled up. They both sound like, more than one thing.
+MAYA: Good, let's slow down right here. Composite is one value made of pieces. One address, with a street and a city inside it. Multi-valued is several whole values. Three separate phone numbers, each one complete on its own.
+SAM: Pieces versus copies.
+MAYA: Pieces versus copies. Write that down.
+MAYA: Pair four is stored versus derived. A derived attribute type is one you can compute from other attribute types. The classic is age. If you have the birth date, you can just do the math.
+SAM: Like how my car shows miles left in the tank. It's not measuring that. It's calculating it.
+MAYA: Great example. The Coursera lesson uses a ride-sharing app. Ride duration can be derived from the pickup time and the drop-off time. On the diagram, a derived attribute is a dashed ellipse.
+SAM: Dashed oval means computed. So you'd never store it.
+MAYA: Careful. Keeping a stored copy anyway is a design choice. The risk is the copy drifting out of sync with its source. Somebody fixes the pickup time and forgets the duration.
+SAM: Let me recap the four pairs. Key is unique and underlined. Composite is one value made of pieces, little ovals off a big oval. Multi-valued is several copies, a double oval. Derived is computed, a dashed oval.
+MAYA: That's all four. Now let's make it stick with the listener's day job. Picture a target record, kept totally generic. Give me one attribute of each kind.
+SAM: Okay. The record identifier, that's the key. A location made of latitude and longitude, that's composite. References to several source systems, that's multi-valued. And days since last review, that's derived from the last review date.
+MAYA: Four for four. And in an interview, that's a nice answer. You can model the records you work with, and nobody needs to know anything sensitive to follow it.
+SAM: Alright. Last building block. The verbs.
+MAYA: The verbs are relationships. A relationship is an association between two or more entities. Priya placed order number nine thousand two. That's one relationship.
+SAM: One specific link between one specific customer and one specific order.
+MAYA: Right. And a relationship type is the set of all those links, like places. On the diagram, it's a diamond between the rectangles. The professor calls it a rhombus.
+SAM: Rhombus. Fancy word for diamond.
+MAYA: Same shape, fancier word. Next idea is degree. Degree is just how many entity types take part in the relationship. Count the boxes touching the diamond.
+SAM: Count the boxes. Easy.
+MAYA: Two boxes is called binary. Degree two. Customer places order. Two different entity types.
+SAM: And one box?
+MAYA: One box is called unary. Degree one. The same entity type sits on both ends. The slide example is employee supervises employee.
+SAM: Wait. How does a box connect to itself? I'm lost.
+MAYA: Think of a family tree. Everybody on it is a person. But one person is the parent of another person. Same kind of thing on both ends, playing different parts. That's unary. Same box, two different parts to play.
+SAM: Okay, that helps. And isn't that also called recursive?
+MAYA: Yes. Unary and recursive mean the same thing.
+MAYA: Now the rule that comes with it. On a unary relationship, you must label the roles. Roles are the directions you can read the relationship in. Supervises, and supervised by.
+SAM: Why must?
+MAYA: Because both ends are the same box. Without the labels, nobody can tell which end is the boss. In the family tree, it's the difference between parent of and child of.
+SAM: And three boxes?
+MAYA: Three boxes is called ternary. Degree three. The slide uses a tourist, a hotel, and a travel agency, all in one booking. That's the next part. Today we stay two-sided.
+SAM: So far. A relationship type is the verb, drawn as a diamond. Degree is how many boxes touch it. One is unary, also called recursive, and it needs role labels. Two is binary. Three is ternary.
+MAYA: Exactly. Halfway there. Take a breath, because the next stretch is the one that costs points.
+SAM: The numbers.
+MAYA: The numbers. Every relationship type has a minimum and a maximum written on each side. Together they're called cardinalities. Think of a restaurant sign. Each table seats at least one and at most six. A minimum and a maximum.
+SAM: So could the number be six?
+MAYA: No, and that's simpler than it sounds. In this notation, the minimum is only ever zero or one. The maximum is only ever one or N. N just means many, no fixed limit.
+SAM: Minimum zero or one. Maximum one or N. That's it?
+MAYA: That's it. They're written as the minimum, then dot dot, then the maximum. So zero dot dot N. One dot dot one. And so on.
+SAM: How do we say those out loud in the car?
+MAYA: Zero dot dot N, I'll say zero to N. One dot dot N, one to N. Zero dot dot one, zero to one. And one dot dot one, I'll say exactly one.
+SAM: And when you say many, like one to many?
+MAYA: Many is for the overall ratio, which comes later. N is a number on one side. Many describes the whole relationship.
+SAM: Okay. So where's the trap?
+MAYA: Which box the number belongs to. In this course, the convention is called look-across. Plain version first. The number sits next to the thing being counted.
+SAM: The number sits next to the thing being counted.
+MAYA: Now the textbook version. The minimum and maximum next to entity X count the X's. They tell you how many X one instance of the other entity is related to. So the sentence is always, each other entity has this many of me.
+SAM: Wait, I'm lost. Say that slower, with something real.
+MAYA: Official slide twenty-one. Room, zero to N, belongs to, exactly one, hotel. Exactly one sits next to hotel. So it's counting hotels. Each room has exactly one hotel.
+SAM: Okay.
+MAYA: Zero to N sits next to room. So it's counting rooms. Each hotel has zero to N rooms.
+SAM: So to read the number next to hotel, I stand at room and look across at it.
+MAYA: Exactly. Here's a trick for the car. Put your thumb over the box the number sits next to. Look at the other box. Ask, how many of the thing under my thumb does one of these have? The answer is that number.
+SAM: Thumb on the box, look across, count.
+MAYA: The professor said it straight in a live session. The cardinalities for one entity type are written near the opposite side of the relationship.
+SAM: So my story is written across the diamond from me.
+MAYA: Your story is written across the diamond from you. Same rule, different words.
+SAM: Let me try the cold open. Tenant, exactly one, opens, zero to N, repair request.
+MAYA: Go.
+SAM: Each tenant opens exactly one repair request.
+MAYA: Sam. That's the contractor. That's the exact mistake.
+SAM: Damn it. Okay. Exactly one is next to tenant. So it's counting tenants. Each repair request has exactly one tenant who opened it.
+MAYA: Yes.
+SAM: And zero to N is next to repair request, so it's counting requests. Each tenant has zero to N repair requests.
+MAYA: There it is. Zero, because a tenant who just moved in hasn't opened anything. N, because sinks leak twice.
+MAYA: Let's practice. A food delivery app. Driver assigned to order. Zero to one next to driver. Zero to N next to order.
+SAM: Zero to one next to driver, so I'm counting drivers. Each order has zero to one driver. Zero, I guess, because nobody's picked it up yet.
+MAYA: Right.
+SAM: And zero to N next to order. Each driver has zero to N orders.
+MAYA: That's the sentence. Now an apartment lease. Lease covers apartment. Zero to N next to lease. Exactly one next to apartment.
+SAM: Each apartment has, wait. No. Exactly one is next to apartment. So each lease covers exactly one apartment. And zero to N is next to lease. So each apartment has zero to N leases over the years.
+MAYA: Nice catch on yourself. That little stop is exactly the habit you want. Now the other side of the lease. Tenant signs lease. One to N next to tenant. Zero to N next to lease.
+SAM: One to N next to tenant, so I'm counting tenants. Each lease has one to N tenants. Roommates. And each tenant has zero to N leases.
+MAYA: That's also why lease gets its own box. Two roommates, one lease, one start date, one end date.
+SAM: Let me flip it around. Hypothetical. Netflix. Each profile belongs to exactly one account. Each account has one to N profiles. Where do the numbers go?
+MAYA: You tell me. What's being counted in the first half?
+SAM: Accounts. So exactly one goes next to account. And profiles are counted in the second half, so one to N goes next to profile.
+MAYA: Correct. Treat that as a practice rule, not a claim about how Netflix really works.
+SAM: So far. The number sits next to the thing being counted. Each other entity has this many of me. Thumb on the box, look across, count.
+SAM: Okay. You said the minimum is only zero or one. What does that buy me?
+MAYA: It tells you about participation. Participation asks, does every single one of these have to show up in this relationship?
+SAM: And the minimum answers that.
+MAYA: Right. A minimum of zero is called partial participation. Some entities don't take part, and that's allowed.
+SAM: Partial. Some can sit it out.
+MAYA: A minimum of one is called total participation. Every single one must take part. The book also calls it existence dependency. The entity can't exist without being in that relationship.
+SAM: Two names for one thing? Say that again.
+MAYA: Total participation and existence dependency, same idea, minimum one. Think of a boarding pass. It can't exist without a flight. No flight, no boarding pass.
+SAM: Okay, let me try one. Lease covers apartment. Exactly one next to apartment. So apartment has total participation. Every apartment must be covered.
+MAYA: No. And this is the trap inside the trap. Say the sentence first. Each lease covers exactly one apartment. Who's being forced to show up? Every lease. So lease is the one with total participation. A lease can't exist without an apartment.
+SAM: Oh, hell. So the minimum next to apartment is telling me about the lease.
+MAYA: Look-across again. Your participation is written across the diamond from you, too.
+SAM: So where's the apartment's participation?
+MAYA: Across from the apartment, next to lease. Zero to N. Minimum zero. Each apartment has zero to N leases. A brand new apartment that's never been rented has no lease. So apartment participation is partial.
+SAM: One more time, plainer.
+MAYA: To learn about the apartment, read the number on the far side, next to lease. To learn about the lease, read the number next to apartment. Always across.
+MAYA: Your turn. Repair request concerns apartment. Exactly one next to apartment. Zero to N next to repair request.
+SAM: Exactly one next to apartment. So every repair request has to be about an apartment. Repair request is total. Zero to N next to repair request, so an apartment can have no requests. Apartment is partial.
+MAYA: Perfect. One warning. Total participation is not the same as a weak entity. A weak entity has no key of its own and has to borrow one. We'll do those properly in a later part.
+SAM: So a repair request can't exist without an apartment. Does that make it weak?
+MAYA: No. It has its own request number. Its own key. So it's existence dependent, but not weak. Can't exist without, doesn't mean weak. Keep those two ideas separate.
+SAM: Now the ratios. One to one, one to many. Where do those come from?
+MAYA: Only from the maximums. Ignore the minimums completely. Zoom out and ask, what's the most each side can have?
+SAM: Just the top number on each side.
+MAYA: Right. Max one on both sides is called one to one. The slide example is student assigned to master thesis, zero to one on each side.
+SAM: Each student has zero to one thesis. Each thesis has zero to one student. Max one both ways. One to one.
+MAYA: Max one on one side and N on the other is called one to many. Apartment and lease. Max one next to apartment, max N next to lease. One apartment, many leases over time.
+SAM: And many to many?
+MAYA: Max N on both sides is called many to many. The slide example is student enrolled for course. Tenant signs lease is another. Roommates share a lease, and one person signs lots of leases in a life.
+SAM: So far. Ratio means only look at the maximums. Both one, one to one. One and N, one to many. Both N, many to many.
+MAYA: One more piece. Sometimes a fact belongs to the pairing itself, not to either box. Think of a student's grade in a course. It's not a fact about the student alone. It's not about the course alone either. It's about that student in that course.
+SAM: So where does it go?
+MAYA: On the diamond. That's called a relationship attribute type. A fact about the pair sits on the diamond.
+SAM: How does the professor test this, beyond read the diagram?
+MAYA: In a live session, he worked it from the data. He had a list of students and courses, who's enrolled in what. First question. Is any student in zero courses? No. So that minimum is one.
+SAM: Okay.
+MAYA: Second question. Is any student in more than one course? Yes. So that maximum is many. Then say it as a sentence. A student enrolls in at least one and at most M courses. A course is enrolled by zero to N students.
+SAM: That's literally profiling a column in Power Query. Any blanks, any duplicates.
+MAYA: Same instinct, different notation. And that's a second interview line. You'd say, before I trust a relationship in the data, I profile it. Can it be empty, and can it repeat?
+SAM: Big recap. Look-across for every number. Minimum zero is partial, minimum one is total, and it describes the box on the far side. Ratio comes from the maximums only. Facts about the pair go on the diamond.
+MAYA: That's the core of the whole part.
+SAM: Okay. Exam traps. Hit me with the ones that actually cost points.
+MAYA: Trap one, straight from the practice set. Permit, zero to N, covers, exactly one, location. Tell me what it means.
+SAM: Each permit covers zero to N locations?
+MAYA: Backwards. The zero to N is next to permit, so it counts permits.
+SAM: Damn. Right. Each location has zero to N permits. And each permit covers exactly one location.
+MAYA: Now check it against the story. A permit is for one location. A location nobody has filmed at has no permits. Always do that sanity check out loud in your answer. No justification, no marks.
+SAM: Trap two?
+MAYA: What kind of attribute is an address?
+SAM: Multi-valued. It's got a bunch of pieces.
+MAYA: Composite. Pieces of one value is composite. Several whole values is multi-valued. One address with a street and a city is composite. Three phone numbers is multi-valued.
+SAM: Pieces versus copies. You told me that like ten minutes ago.
+MAYA: And you still fell in. That's why it's a trap. Trap three. Should a gym's member record store the member's age?
+SAM: Sure, it's useful. Senior discount.
+MAYA: Age is derived. Dashed ellipse, computed from date of birth. Store the birth date, derive the age. And age can never be a key. It's not unique, and it changes every year.
+SAM: Trap four?
+MAYA: The one you already fell into. A minimum of one next to apartment is about the lease, not the apartment.
+SAM: I'm going to hear that in my sleep.
+MAYA: Good. That's the point.
+SAM: Cheat sheet. What goes on my two pages from this part?
+MAYA: Four lines. Line one, look-across. The number sits next to the thing being counted. Each other entity has that many of this one. Hotel and room, slide twenty-one.
+SAM: Line two.
+MAYA: Line two. Minimum zero is partial participation. Minimum one is total participation. And it describes the entity on the far side of the number.
+SAM: Line three.
+MAYA: Line three. The ratio comes from the maximums only.
+SAM: And four.
+MAYA: Line four, the shapes. Rectangle is an entity type. Ellipse is an attribute type. Diamond is a relationship type. Underline is a key. Double ellipse is multi-valued. Dashed ellipse is derived. Ellipse with little ellipses is composite.
+SAM: That's a long line.
+MAYA: Two more bits on it. Domains are not drawn. Unary needs roles. Write it small.
+SAM: Rapid-fire quiz. Five questions. Listener, swing with me.
+MAYA: Question one. In plain language, state what each cardinality means. Lease, zero to N, covers, exactly one, apartment.
+[PAUSE]
+SAM: Each lease covers exactly one apartment. Each apartment has zero to N leases.
+MAYA: Correct. Exactly one sits next to apartment, so it counts apartments per lease. Zero to N sits next to lease, so it counts leases per apartment.
+MAYA: Question two. Which of these is independent of any database management system, any D B M S? The logical model, the conceptual model, the internal model, or the physical design.
+[PAUSE]
+SAM: Conceptual.
+MAYA: Right. And going from conceptual to logical is the classic step that can lose semantics.
+MAYA: Question three. A gym member has a name made of first and last, several phone numbers, and an age. Classify each one.
+[PAUSE]
+SAM: Name is composite. Phone numbers are multi-valued. Age is simple and stored.
+MAYA: Two out of three. Age is derived, from date of birth, so it's a dashed ellipse.
+MAYA: Question four. Country, exactly one, has, one to N, city. Which entity types have total participation, and why?
+[PAUSE]
+SAM: Both. Exactly one next to country means every city needs a country. One to N next to city means every country has at least one city.
+MAYA: Correct. Each minimum of one forces total participation on the entity across from it.
+MAYA: Question five. In a sample, Ana placed two orders, Ben placed none, and Cho placed one. Every order has exactly one customer. What goes next to order?
+[PAUSE]
+SAM: One to N, because somebody placed two.
+MAYA: Close. Ben placed none, so the minimum is zero. Zero to N next to order.
+SAM: Alright. Wrap it up with the full recap.
+MAYA: Design has four phases. Requirements, conceptual, logical, physical. The entity relationship diagram, the E R diagram, lives in conceptual. It doesn't care which database management system, which D B M S, you use.
+SAM: Three building blocks. Entity types are rectangles. Attribute types are ovals, with four pairs of kinds. Relationship types are diamonds.
+MAYA: Degree counts the boxes. Unary needs roles. Then read every cardinality look-across. The number sits next to the thing being counted, and you say the sentence before you trust it.
+SAM: Minimum one means total participation for the entity across the diamond. Ratios come from the maximums.
+MAYA: That's the whole part.
+SAM: And never tell a tenant they've used up their one repair request.
+MAYA: Next time, three-way relationships, and the shapes that make these diagrams harder.
+SAM: That's part 3 of 12. Drive safe.
