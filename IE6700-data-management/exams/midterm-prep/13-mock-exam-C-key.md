@@ -203,7 +203,7 @@ Primary keys are underlined. FK = foreign key.
 
 | Relation | Foreign keys |
 |---|---|
-| PERSON(<u>person_id</u>, first_name, last_name, date_of_birth, donor_no) | donor_no references DONOR, NULL ALLOWED |
+| PERSON(<u>person_id</u>, first_name, last_name, date_of_birth, email_address, donor_no) | donor_no references DONOR, NULL ALLOWED |
 | PERSON_PHONE(<u>person_id, phone_number</u>) | person_id references PERSON, NOT NULL |
 | VOLUNTEER(<u>person_id</u>, background_check_date) | person_id references PERSON, NOT NULL |
 | STAFF(<u>person_id</u>, job_title) | person_id references PERSON, NOT NULL |
