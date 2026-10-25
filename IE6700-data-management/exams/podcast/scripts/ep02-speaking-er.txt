@@ -12,13 +12,13 @@ MAYA: Module three. The four phases of database design, every attribute type and
 SAM: Start me at the start. Where does this diagram stuff fit?
 MAYA: Designing a database is a multi-step process, and there are four phases. Think of building a house. First, requirements collection and analysis. You interview the owner, you look at the forms and spreadsheets people already use, you figure out what the business actually needs.
 SAM: For HomeRelay, that's sitting with landlords asking what drives them nuts about maintenance.
-MAYA: Exactly. Second, conceptual design. That's the sketch, and it's where the E R diagram lives. Third, logical design. Now you map the sketch onto a type of database, usually relational, so tables. Fourth, physical design. The database administrator tunes it for performance, picks the actual product, and the definitions land in the catalog.
+MAYA: Exactly. Second, conceptual design. That's the sketch, and it's where the entity relationship diagram, the E R diagram, lives. Third, logical design. Now you map the sketch onto a type of database, usually relational, so tables. Fourth, physical design. The product is known by now, the designer maps the model onto internal storage, the database administrator advises on performance, and the definitions land in the catalog.
 SAM: Requirements, conceptual, logical, physical. Interview, sketch, blueprint, pour the concrete.
-MAYA: Perfect. Two exam facts hang off that. One, the conceptual model is D B M S independent. It's supposed to be readable by business users, formal enough for designers, graphical, and flexible.
+MAYA: Perfect. Two exam facts hang off that. One, the conceptual model is independent of any database management system, any D B M S. It's supposed to be readable by business users, formal enough for designers, graphical, and flexible.
 SAM: And the second?
-MAYA: The mapping from conceptual to logical can lose semantics. Some meaning in your sketch doesn't survive the trip into tables, and you document that loss for the developers. If a question asks which step loses semantics, that's your answer. Conceptual to logical.
+MAYA: The mapping from conceptual to logical can lose semantics. Some meaning in your sketch doesn't survive the trip into tables, and you document that loss for the developers. If a question asks which step loses semantics, conceptual to logical is the classic answer. The book adds that logical to internal can lose or add semantics too.
 SAM: So the whiteboard is where the landlord and the developer speak the same language.
-MAYA: That's why the professor calls E R diagrams high-level and implementation-agnostic. Even a non-technical stakeholder can read one.
+MAYA: That's why the professor calls entity relationship diagrams, E R diagrams, high-level and implementation-agnostic. Even a non-technical stakeholder can read one.
 SAM: So what's actually in one?
 MAYA: Three building blocks. Entity types, attribute types, relationship types. Nouns, facts about the nouns, and verbs connecting the nouns.
 SAM: Entity type. Go.
@@ -30,7 +30,7 @@ MAYA: The professor used basically this analogy himself. Entity type is roughly 
 SAM: Okay, that lands. Type is the shape, instance is the stuff.
 MAYA: So attribute types. An attribute type is a property of an entity type, drawn as an ellipse hanging off the rectangle. And every attribute type takes its values from a domain. A domain is the set of allowed values. Blood type, type A, type B, type A B, or type O. Domains can also include null, meaning the value isn't known, isn't applicable, or isn't relevant.
 SAM: And the domain is drawn how?
-MAYA: Trick question. Domains are not displayed in an E R model. They matter conceptually, but you won't see them on the diagram. That has already shown up in a graded quiz in this class.
+MAYA: Trick question. Domains are not displayed in an entity relationship model, an E R model. They matter conceptually, but you won't see them on the diagram. That has already shown up in a graded quiz in this class.
 SAM: Noted. What are the flavors of attribute?
 MAYA: Four contrasts. Key versus non-key. Simple versus composite. Single-valued versus multi-valued. And stored versus derived. First, a key attribute type has values that are distinct for every entity. Student number, driver's license number. It's underlined on the diagram. And a key can be a combination, like flight number plus departure date.
 SAM: So why not use name as the key for a tenant?
@@ -136,10 +136,10 @@ MAYA: Question one. In plain language, state what each cardinality means. Lease,
 [PAUSE]
 SAM: Each lease covers exactly one unit. Each unit has zero to N leases.
 MAYA: Correct. The exactly one sits next to unit, so it counts units per lease. The zero to N sits next to lease, so it counts leases per unit.
-MAYA: Question two. Which of these is D B M S independent? The logical model, the conceptual model, the internal model, or the physical design.
+MAYA: Question two. Which of these is independent of any database management system, any D B M S? The logical model, the conceptual model, the internal model, or the physical design.
 [PAUSE]
 SAM: Conceptual.
-MAYA: Right. And the conceptual to logical mapping is the step that can lose semantics.
+MAYA: Right. And the conceptual to logical mapping is the classic step that can lose semantics.
 MAYA: Question three. A tenant has a name made of first and last, several phone numbers, and an age. Classify each.
 [PAUSE]
 SAM: Name is composite. Phone numbers multi-valued. Age is simple and stored.
@@ -153,7 +153,7 @@ MAYA: Question five. In a sample, Ana opened two tickets, Ben opened none, and C
 SAM: One to N, because somebody opened two.
 MAYA: Close. Ben opened none, so the minimum is zero. Zero to N next to ticket.
 SAM: Alright, wrap it.
-MAYA: Thirty seconds. Design goes requirements, conceptual, logical, physical, and E R lives in conceptual. Read every cardinality look-across. The number sits next to the thing being counted, and say the sentence before you trust it. Minimum one means total participation for the entity across the diamond.
+MAYA: Thirty seconds. Design goes requirements, conceptual, logical, physical, and entity relationship modeling, E R, lives in conceptual. Read every cardinality look-across. The number sits next to the thing being counted, and say the sentence before you trust it. Minimum one means total participation for the entity across the diamond.
 SAM: And never tell a tenant they've used up their one ticket.
-MAYA: Next time, three-way relationships and the shapes that make E R harder.
+MAYA: Next time, three-way relationships and the shapes that make entity relationship diagrams, E R diagrams, harder.
 SAM: That's episode 2 of 8. Drive safe.

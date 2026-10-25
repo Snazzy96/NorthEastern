@@ -7,9 +7,9 @@ MAYA: Looks organized. Tab one, which roaster sells which bean. Tab two, which b
 SAM: And?
 MAYA: Both roasters sell Ethiopian. Both roasters deliver to Seomyeon. The spreadsheet cannot tell her which one sent Ethiopian to Seomyeon. Every pair in it is true, and the one fact she needs is gone.
 SAM: Damn. So she's calling both roasters like, hey, was it you?
-MAYA: And that's not a spreadsheet problem, it's a modeling problem. She stored a fact about three things as three facts about two things. Today we fix that, plus weak entities, recursive relationships, and what an E R diagram just cannot say.
+MAYA: And that's not a spreadsheet problem, it's a modeling problem. She stored a fact about three things as three facts about two things. Today we fix that, plus weak entities, recursive relationships, and what an entity relationship diagram, an E R diagram, just cannot say.
 SAM: Give it to me straight. What does the exam want from this?
-MAYA: Practice Set one tells us. You'll build an E R model from a business story and justify every choice. And you'll take a position, like ternary versus three binaries, or which rules a diagram can and can't express. No justification, no marks.
+MAYA: Practice Set one tells us. You'll build an entity relationship model, or E R model, from a business story and justify every choice. And you'll take a position, like ternary versus three binaries, or which rules a diagram can and can't express. No justification, no marks.
 SAM: Alright. Start me off. Weak entity. Sounds like an insult.
 MAYA: [laughs] Think about HomeRelay. Unit two B. How many buildings in Korea have a unit two B?
 SAM: Thousands.
@@ -69,13 +69,13 @@ MAYA: On the ternary diamond. Quantity is for this supplier, this product, this 
 SAM: What if my database can't do a ternary?
 MAYA: Then you turn it into a weak entity, call it SUPPLY, whose key combines the keys of all three: supplier number, product number, project number. It's existence dependent on all three owners. Same information, nothing lost.
 SAM: What can't the diagram say?
-MAYA: Four families, straight off the professor's slides. One, temporal constraints. His line is that the E R model is a snapshot. A project must be assigned to a department after one month. An employee can't return to a department they used to manage. The diagram has no clock.
+MAYA: Four families, straight off the professor's slides. One, temporal constraints. His line is that the entity relationship model, the E R model, is a snapshot. A project must be assigned to a department after one month. An employee can't return to a department they used to manage. The diagram has no clock.
 SAM: Two?
 MAYA: Consistency across multiple relationship types. An employee should work in the department they manage. Works in and manages are two separate diamonds, and nothing forces them to agree. Cardinality counts. It never compares.
 SAM: Three and four.
 MAYA: Three, domains. Hours must be positive. Wine type must be red, white, or sparkling. Domains aren't drawn. Four, functions. Average number of projects per employee. Which supplier charges the most. That's a calculation, not structure.
 SAM: So what do I do with them? Shrug?
-MAYA: You write them as notes under the diagram. Business rules, one line each, with why the diagram can't hold it. A rule comparing two attributes on one entity, like end date on or after start date, goes in that list too.
+MAYA: You write them as notes under the diagram. Business rules, one line each, with why the diagram can't hold it. A rule like end date on or after start date goes in that list too, and the book files it under temporal.
 SAM: Alright, give me the method. Somebody hands me a paragraph and I freeze. What do I do?
 MAYA: The textbook has a nine step list. I'll squeeze it into four moves. Move one, nouns are entity candidates. Underline them. Move two, verbs are relationships. Supplies, trains, works at. For each verb, ask the degree. Two things, or three?
 SAM: Move three.
@@ -121,7 +121,7 @@ MAYA: Wrong, and that's what cost points on Discussion four. If it can be drawn,
 SAM: Cheat sheet. What goes on the two pages from today?
 MAYA: Five lines. One. Weak means no key of its own: double box, double diamond, dashed underline on the borrowed owner key, exactly one next to the owner. Two. Weak is always existence dependent, not the reverse. Purchase order has its own number, so it's not weak.
 SAM: Three.
-MAYA: Three. Ternary test: does the fact need all three? Three binaries lose it, show the rows and the fake join row. Fix two, count the third. Four. Relationship attributes can migrate in one to one and one to many, never in many to many. Five. E R can't say temporal, cross relationship, domains, or functions. Note those, draw the rest.
+MAYA: Three. Ternary test: does the fact need all three? Three binaries lose it, show the rows and the fake join row. Fix two, count the third. Four. Relationship attributes can migrate in one to one and one to many, never in many to many. Five. Entity relationship modeling, E R, can't say temporal, cross relationship, domains, or functions. Note those, draw the rest.
 SAM: And the look across sentence.
 MAYA: Top of page one, big letters. Each other thing has min to max of this thing.
 SAM: Quiz me.
@@ -137,10 +137,10 @@ MAYA: Question three. Explain why. At the gym, a member books a trainer for a cl
 [PAUSE]
 SAM: If she takes two classes and both trainers teach both classes, the pairs can't say who taught her which one. The booking is gone.
 MAYA: Right. A booking is a fact about all three at once, so it needs a ternary, and joining the pairs back can invent bookings that never happened.
-MAYA: Question four. Which of these can an E R diagram express? One, every class has at least one trainer. Two, a membership's end date must be after its start date. Three, a member can't rejoin within thirty days of cancelling. Four, each locker belongs to exactly one location.
+MAYA: Question four. Which of these can an entity relationship diagram, an E R diagram, express? One, every class has at least one trainer. Two, a membership's end date must be after its start date. Three, a member can't rejoin within thirty days of cancelling. Four, each locker belongs to exactly one location.
 [PAUSE]
 SAM: One and four. Two and three go in the notes.
-MAYA: Correct. One and four are cardinalities. Two compares two attribute values, and three is temporal. The model is a snapshot with no clock.
+MAYA: Correct. One and four are cardinalities. Two and three are both temporal, since the book files date order rules there. The model is a snapshot with no clock.
 MAYA: Question five. Trainers mentor other trainers. Why must you write roles on that relationship, and what does a zero minimum on the mentor role tell you?
 [PAUSE]
 SAM: Roles, because both lines go to the same box, so you can't tell mentor from mentee. And zero means some trainer has nobody mentoring them.

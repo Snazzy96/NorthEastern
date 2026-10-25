@@ -64,7 +64,7 @@ MAYA: Right, so decompose. Pull the determinant, student, out into its own table
 SAM: But office is still hitchhiking in the student table.
 MAYA: Which is the third rung. Third normal form: it's in second normal form, and no non-prime attribute is transitively dependent on a candidate key. The old line is, every column depends on the key, the whole key, and nothing but the key. Office depends on advisor, which isn't a key. So split again. Student and advisor, keyed on student. Advisor and office, keyed on advisor.
 SAM: Grades, students, advisors. That's what I would've drawn anyway.
-MAYA: That's the point. A solid ER model usually maps straight to third normal form. Normalization is the safety net for when data shows up as a spreadsheet.
+MAYA: That's the point. A solid entity relationship, or E R, model usually maps straight to third normal form. Normalization is the safety net for when data shows up as a spreadsheet.
 SAM: Then do the ugly one. The HomeRelay sheet.
 MAYA: [excited] My favorite. A landlord's tracking sheet, one row per ticket. Columns: ticket number, date, property, unit, tenant name, tenant phones, landlord name, landlord phone, vendor number, vendor name, vendor phone, and cost. And the tenant phones cell holds two numbers with a comma between them.
 SAM: That comma's illegal.
@@ -78,18 +78,18 @@ MAYA: Transitive. And landlord phone is a double hop. Ticket to property, proper
 SAM: So each of those determinants gets its own table.
 MAYA: Exactly. Vendor, keyed on vendor number. Tenant, keyed on tenant number. Landlord, keyed on landlord. Property, carrying landlord as a foreign key. Unit, keyed on property plus unit, carrying tenant as a foreign key. And the ticket table shrinks to ticket number, date, property and unit as a foreign key to unit, vendor number as a foreign key, and cost.
 SAM: And the landlord's phone lives in one row now.
-MAYA: One row. Change it once, and every ticket sees the new number through the join. Last check, B C N F. In every table, is every determinant a superkey? Vendor number in vendor, yes. Property plus unit in unit, yes. Ticket number in ticket, yes. So this set is in B C N F too.
-SAM: Then why does B C N F exist, if third normal form gets you there?
-MAYA: Because of one sneaky case. B C N F says: for every non-trivial functional dependency, the left side is a superkey. Every determinant is a key, or contains one. Third normal form is softer. It lets a non-key determine something as long as what's being determined is prime. So the gap is a non-key pointing at a prime attribute.
+MAYA: One row. Change it once, and every ticket sees the new number through the join. Last check, Boyce Codd normal form, B C N F. In every table, is every determinant a superkey? Vendor number in vendor, yes. Property plus unit in unit, yes. Ticket number in ticket, yes. So this set is in Boyce Codd normal form, B C N F, too.
+SAM: Then why does Boyce Codd normal form, or B C N F, exist, if third normal form gets you there?
+MAYA: Because of one sneaky case. Boyce Codd normal form, B C N F, says: for every non-trivial functional dependency, the left side is a superkey. Every determinant is a key, or contains one. Third normal form is softer. It lets a non-key determine something as long as what's being determined is prime. So the gap is a non-key pointing at a prime attribute.
 SAM: English, please.
 MAYA: HomeRelay again. A preferred vendor table with three columns: property, trade, vendor. Rule one, each property has one go-to vendor per trade, so property plus trade determines vendor. Rule two, each vendor works exactly one trade, so vendor determines trade.
 SAM: Key's property plus trade.
 MAYA: That's one key. Now run the closure on property plus vendor. Vendor gives you trade, so you're holding all three. Drop either one and it fails. So property plus vendor is also a candidate key. Two candidate keys, overlapping on property.
 SAM: Wait, so every column is in some key.
-MAYA: Every column is prime. No non-prime attributes, so second and third normal form have nothing to complain about. It's in third normal form. But vendor determines trade, and vendor alone is not a superkey. That's a B C N F violation.
+MAYA: Every column is prime. No non-prime attributes, so second and third normal form have nothing to complain about. It's in third normal form. But vendor determines trade, and vendor alone is not a superkey. That's a violation of Boyce Codd normal form, B C N F.
 SAM: Does that actually hurt?
 MAYA: Hank the handyman's trade repeats on every property he's assigned to. Change it, edit many rows. Plain old update anomaly. The fix: one table of vendor and trade, keyed on vendor, and one of property and vendor, keyed on both.
-MAYA: The catch is that the rule "one vendor per trade per property" now spans two tables, and neither table can check it alone. That's called losing dependency preservation, and it's why designers sometimes stop at third normal form on purpose. Say it twice: every B C N F table is in third normal form, but not every third normal form table is in B C N F.
+MAYA: The catch is that the rule "one vendor per trade per property" now spans two tables, and neither table can check it alone. That's called losing dependency preservation, and it's why designers sometimes stop at third normal form on purpose. Say it twice: every Boyce Codd normal form, or B C N F, table is in third normal form, but not every third normal form table is in Boyce Codd normal form, B C N F.
 SAM: Okay, exam traps. Let me take swings and you fix me.
 SAM: Prime means part of the primary key.
 MAYA: Wrong. Part of any candidate key. In the preferred vendor table, vendor is prime even if you picked property plus trade as the primary key. Same with second normal form. It's about partial dependency on any candidate key, not just the primary one.
@@ -98,13 +98,13 @@ MAYA: If every candidate key is a single column, that only buys you second norma
 SAM: A deletion anomaly is when the database won't let you delete something.
 MAYA: No. Deletion anomaly means deleting one fact accidentally destroys a different fact. Hank's last ticket gets purged and his phone number goes with it. The anomaly that blocks you is insertion. You can't add a new vendor until he has a ticket.
 SAM: Third normal form just means no transitive dependencies, period.
-MAYA: Careful. No transitive dependency of a non-prime attribute on a candidate key. If what's being determined is prime, third normal form doesn't care. That's the exact gap B C N F closes.
-SAM: Normalize everything to B C N F, always. More is better.
+MAYA: Careful. No transitive dependency of a non-prime attribute on a candidate key. If what's being determined is prime, third normal form doesn't care. That's the exact gap Boyce Codd normal form, B C N F, closes.
+SAM: Normalize everything to Boyce Codd normal form, B C N F, always. More is better.
 MAYA: On the exam, do what's asked. If it says third normal form, stop there. In the real world, reporting tables get denormalized on purpose, flattened for fast reads, which is basically what a Power Query dashboard output is. Fine for reading. But you keep the truth in the normalized source, and you edit it there.
 SAM: Okay, cheat sheet. What goes on the two pages?
-MAYA: Five lines. One: X determines Y means same X, same Y, and prime means part of any candidate key. Two: to find keys, take columns never on the right side, compute the closure, add columns until it covers everything, then check you can't drop any. Three: second normal form, no non-prime attribute depends on part of a candidate key. Third, no non-prime attribute depends on a key through a non-key. B C N F, every determinant is a superkey.
+MAYA: Five lines. One: X determines Y means same X, same Y, and prime means part of any candidate key. Two: to find keys, take columns never on the right side, compute the closure, add columns until it covers everything, then check you can't drop any. Three: second normal form, no non-prime attribute depends on part of a candidate key. Third, no non-prime attribute depends on a key through a non-key. Boyce Codd normal form, B C N F, every determinant is a superkey.
 SAM: That's three. Two more.
-MAYA: Four: the answer template. State the key, list the dependencies, name each violation as partial or transitive and through what, decompose with primary and foreign keys, and say which anomaly you removed. Five: third normal form but not B C N F means overlapping candidate keys and a non-key determining a prime column. And if a column can be calculated, like hours times rate, drop it.
+MAYA: Four: the answer template. State the key, list the dependencies, name each violation as partial or transitive and through what, decompose with primary and foreign keys, and say which anomaly you removed. Five: third normal form but not Boyce Codd normal form, known as B C N F, means overlapping candidate keys and a non-key determining a prime column. And if a column can be calculated, like hours times rate, you can drop it.
 SAM: Quiz time.
 MAYA: Five questions, exam style. Question one. A landlord can't add a new vendor to the system until that vendor has been assigned to a ticket. Which anomaly is that?
 [PAUSE]
@@ -116,9 +116,9 @@ SAM: Closure of Alpha gets Bravo, then Charlie. So the key is Alpha. Single colu
 MAYA: Correct. Highest is second normal form, because Charlie, a non-prime attribute, depends on the key through Bravo, which is not a key.
 MAYA: Question three. True or false, and explain why. If a table is in first normal form and every attribute is prime, the table is automatically in third normal form.
 [PAUSE]
-SAM: False? Because of the B C N F thing?
-MAYA: True. Second and third normal form only restrict non-prime attributes, so if there are none, nothing can violate them. It can still fail B C N F, like the preferred vendor table.
-MAYA: Question four. Which of these defines B C N F? One, every non-prime attribute is fully dependent on every candidate key. Two, for every non-trivial dependency, the left side is a superkey. Three, no cell holds a list.
+SAM: False? Because of the Boyce Codd normal form, B C N F, thing?
+MAYA: True. Second and third normal form only restrict non-prime attributes, so if there are none, nothing can violate them. It can still fail Boyce Codd normal form, B C N F, like the preferred vendor table.
+MAYA: Question four. Which of these defines Boyce Codd normal form, or B C N F? One, every non-prime attribute is fully dependent on every candidate key. Two, for every non-trivial dependency, the left side is a superkey. Three, no cell holds a list.
 [PAUSE]
 SAM: Two.
 MAYA: Two. Option one is second normal form, and option three is first.
@@ -127,6 +127,6 @@ MAYA: Question five. A sheet has student, course, grade, and advisor. Student pl
 SAM: Advisor depends on just the student, part of the key, so that's partial. Split into student and advisor, keyed on student, and student, course, grade, keyed on both, with student as a foreign key.
 MAYA: That's full marks if you add one sentence: it's a second normal form violation, and now an advisor change updates exactly one row instead of every course row.
 SAM: Alright, wrap me up.
-MAYA: Normalization is the rulebook for storing each fact once. Anomalies are the symptoms, functional dependencies are the diagnosis, closure finds your keys, and the ladder tells you where to cut. First, atomic cells. Second, no partial dependencies. Third, no transitive ones. B C N F, every determinant is a superkey. Do the letter homework on paper tonight.
+MAYA: Normalization is the rulebook for storing each fact once. Anomalies are the symptoms, functional dependencies are the diagnosis, closure finds your keys, and the ladder tells you where to cut. First, atomic cells. Second, no partial dependencies. Third, no transitive ones. Boyce Codd normal form, B C N F, every determinant is a superkey. Do the letter homework on paper tonight.
 SAM: The soccer roster's getting split this weekend. My sister's gonna hate me.
 MAYA: [laughs] She'll thank you at the next tournament. That's episode 7 of 8.

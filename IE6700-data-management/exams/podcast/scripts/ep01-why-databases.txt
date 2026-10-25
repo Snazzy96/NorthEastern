@@ -8,15 +8,15 @@ MAYA: Right. Crews were calling the airline to say, I'm here, I'm available, put
 SAM: So the planes existed, the people existed, but the airline's picture of the world didn't match the real world.
 MAYA: That's the whole episode in one sentence. When the data says one thing and reality says another, the business stops. Today is about why databases exist at all, and what's inside the software that keeps the data and the world in sync.
 SAM: I'm Sam, here with Maya, who actually knows this stuff. Maya, what's on the exam from this chunk?
-MAYA: Modules one and two. Why the database approach beats files, the three layers and the two kinds of data independence, what each piece of the D B M S does, and how to categorize one. The professor called these the easier weeks, but he said his exams test understanding, not memorization. So we're going for the why.
+MAYA: Modules one and two. Why the database approach beats files, the three layers and the two kinds of data independence, what each piece of the database management system, the D B M S, does, and how to categorize one. The professor called these the easier weeks, but he said his exams test understanding, not memorization. So we're going for the why.
 SAM: Alright. Start me at the very beginning. Before databases. What were people doing?
 MAYA: The file-based approach. Each application stores its data in its own dedicated files. And here's the detail people miss. The files hold only the data. The description of the data, what the fields are, how long they are, what they mean, lives inside each application's own code.
 SAM: So the program carries its own map of the file.
 MAYA: Exactly. Picture a company with three departments. Customer relations, billing, and marketing. Each one has its own program and its own file, and all three files hold the customer's name and address.
 SAM: Fine. Everybody's got what they need.
-MAYA: Until the customer moves. Customer relations updates their file. Billing never hears about it and keeps sending invoices to the old address. That's the course's list of problems, and there are four. Duplication, which wastes storage. Inconsistency, which is the moving customer. Concurrency control problems, when two programs change the same file at once and see conflicting data.
-SAM: And the fourth?
-MAYA: Integration is very hard. The files are tightly coupled to the applications. Change the layout of a file, and every program that reads it has to change too.
+MAYA: Until the customer moves. Customer relations updates their file. Billing never hears about it and keeps sending invoices to the old address. That's the course's list of problems, and there are five. Duplication, which wastes storage. Inconsistency, which is the moving customer. Concurrency control problems, when two programs change the same file at once and see conflicting data.
+SAM: And the other two?
+MAYA: Strong coupling. The files are tightly coupled to the applications. Change the layout of a file, and every program that reads it has to change too. And fifth, integration is hard and expensive.
 SAM: Hold on. Tightly coupled. Give me a real one.
 MAYA: [chuckles] Y two K. For decades, programs stored the year as two digits to save space. Ninety-nine meant nineteen ninety-nine. Then the year two thousand shows up, and zero zero could read as nineteen hundred.
 SAM: So why was that a whole global panic? Just change it to four digits.
@@ -28,19 +28,19 @@ MAYA: Steps break downstream. That's tight coupling. The logic depends on the fi
 SAM: Is file-based ever okay?
 MAYA: Yes. Single user, single application, nothing shared. A lone researcher with one data file that nobody else touches. The moment several applications share the data, it falls apart.
 SAM: So what's the fix?
-MAYA: The database approach. All the data is stored once, centrally, and managed by a D B M S. Applications don't open files anymore. They ask the D B M S, and it hands them the data. One copy. The customer moves, you update the address once, and every application sees the new one.
+MAYA: The database approach. All the data is stored once, centrally, and managed by a database management system, a D B M S. Applications don't open files anymore. They ask the database management system, the D B M S, and it hands them the data. One copy. The customer moves, you update the address once, and every application sees the new one.
 SAM: And the map of the data, the definitions, where do those live now?
-MAYA: Inside the D B M S, not inside the applications. The D B M S stores two things. The raw data, and the catalog, which holds the data definitions. That's why we say applications are decoupled from the data. Change the structure, and the applications don't all have to be rewritten.
+MAYA: Inside the database management system, the D B M S, not inside the applications. The database management system, or D B M S, stores two things. The raw data, and the catalog, which holds the data definitions. That's why we say applications are decoupled from the data. Change the structure, and the applications don't all have to be rewritten.
 SAM: Let me get the words straight, because I bet they test the words.
-MAYA: They do. Three terms. A database is a collection of related data items within a specific business or problem setting. A D B M S is the software package used to define, create, use, and maintain a database. And a database system is the D B M S plus the databases it manages.
+MAYA: They do. Three terms. A database is a collection of related data items within a specific business or problem setting. A database management system, a D B M S, is the software package used to define, create, use, and maintain a database. And a database system is the database management system, the D B M S, plus the databases it manages.
 SAM: Say it like I'm five.
-MAYA: The database is the stuff. The D B M S is the software that guards the stuff. The database system is both together. Take HomeRelay. Postgres is the D B M S. The landlords, units, tenants, and tickets stored in it are the database. Postgres plus that data is the database system.
+MAYA: The database is the stuff. The database management system, the D B M S, is the software that guards the stuff. The database system is both together. Take HomeRelay. Postgres is the database management system, the D B M S. The landlords, units, tenants, and tickets stored in it are the database. Postgres plus that data is the database system.
 SAM: [curious] Now I keep hearing data, metadata, schema. Untangle that.
 MAYA: Data is the raw facts. A tenant's name, a ticket's status. Metadata is data about data. The fact that a ticket has a status field, what type it is, what values it can take. Then there's the database model, also called the schema. That's the description of the data, and it's set during design and doesn't change often. Versus the database state, which is the actual data sitting in there at one moment, and it changes all the time.
 SAM: So the schema is the blueprint of the house, and the state is who's living in it today.
 MAYA: Perfect. The blueprint rarely changes. The people move in and out constantly.
 SAM: You said the database model. Is that one thing?
-MAYA: It's made of four data models. Conceptual is the high-level business view, entities and relationships, and it's independent of any D B M S. Logical maps that onto a specific kind of D B M S, like relational tables. Internal is physical storage, files and indexes on disk. And external is views, slices of the logical model for specific users or applications.
+MAYA: It's made of four data models. Conceptual is the high-level business view, entities and relationships, and it's independent of any database management system, any D B M S. Logical maps that onto a specific kind of database management system, or D B M S, like relational tables. Internal is physical storage, files and indexes on disk. And external is views, slices of the logical model for specific users or applications.
 SAM: Give me the HomeRelay version.
 MAYA: Conceptual is the whiteboard diagram of landlords, units, and tickets. Logical is the actual Postgres tables. Internal is how Postgres lays those out on disk, plus indexes. External is the landlord's dashboard view versus what a vendor gets to see.
 SAM: And the three layers thing?
@@ -52,23 +52,23 @@ MAYA: Physical data independence means you can reorganize physical storage witho
 SAM: So physical means the disk, logical means the design.
 MAYA: Yes. Physical is storage. Logical is schema. Burn that in.
 SAM: Now this catalog. You keep saying it like it's a big deal.
-MAYA: The course calls it the heart of the D B M S. It stores the metadata, meaning the definitions of the external, logical, and internal models, and it keeps them consistent with each other. And here's the classic trap. The conceptual model is typically not stored in the catalog.
+MAYA: The course calls it the heart of the database management system, the D B M S. It stores the metadata, meaning the definitions of the external, logical, and internal models, and it keeps them consistent with each other. And here's the classic trap. The conceptual model is typically not stored in the catalog.
 SAM: Wait, why not? It's the most important one.
-MAYA: Because the conceptual model is independent of any D B M S. It's the whiteboard. The D B M S only stores what it actually runs. The whiteboard never goes in the catalog.
+MAYA: Because the conceptual model is independent of any database management system, any D B M S. It's the whiteboard. The database management system, the D B M S, only stores what it actually runs. The whiteboard never goes in the catalog.
 SAM: Who builds all these layers?
-MAYA: In pipeline order. The information architect designs the conceptual model from business requirements. The database designer turns it into the logical and internal models. The database administrator implements it in a D B M S and monitors it. Then application developers write programs on top, and business users run them.
+MAYA: In the order the book lists them. The information architect designs the conceptual model from business requirements. The database designer turns it into the logical and internal models. The database administrator implements it in a database management system, a D B M S, and monitors it. Then application developers write programs on top, and business users run them.
 SAM: And the languages?
-MAYA: Two. D D L, data definition language, defines structure. The database administrator uses it to express the external, logical, and internal models. D M L, data manipulation language, works with the data itself. Retrieve, insert, update, delete. And S Q L does both jobs.
-SAM: Alright, Module two. Open the hood. What's inside the D B M S?
+MAYA: Two. Data definition language, D D L, defines structure. The database administrator uses it to express the external, logical, and internal models. Data manipulation language, D M L, works with the data itself. Retrieve, insert, update, delete. And structured query language, S Q L, does both jobs.
+SAM: Alright, Module two. Open the hood. What's inside the database management system, the D B M S?
 MAYA: Think of a restaurant. The host checks you in. The kitchen reads your order and plans how to make it. The pantry crew moves the actual food. Let's go through it. First, the connection manager sets up your connection and checks your login credentials. Then the security manager checks your privileges, what you're allowed to read and write.
 SAM: So connection is can you get in, security is what can you touch.
-MAYA: Exactly. Next is the D D L compiler. It parses your definitions, checks the syntax, translates them into an internal format, and registers them in the catalog. That's the piece that writes the catalog.
+MAYA: Exactly. Next is the data definition language compiler, the D D L compiler. It parses your definitions, checks the syntax, translates them into an internal format, and registers them in the catalog. That's the piece that writes the catalog.
 SAM: Then the kitchen.
-MAYA: The query processor. Five parts, in the order a query flows through. First three. The D M L compiler, the query parser, which checks syntax and meaning, and the query rewriter. Last two. The query optimizer and the query executor.
-SAM: Hold on, back up. D M L compiler. What's it compiling?
-MAYA: Your request, and here's a split the exam loves. Procedural D M L is record at a time. You tell the system how to walk to each record. Declarative D M L is set at a time. You say what you want, and the D B M S figures out how to get it. S Q L is declarative. The old hierarchical and network systems used procedural D M L, and they have no query processor at all. The developer had to know every detail of the storage.
+MAYA: The query processor. Five parts, in the order a query flows through. First three. The data manipulation language compiler, the D M L compiler, then the query parser, which checks syntax and meaning, and the query rewriter. Last two. The query optimizer and the query executor.
+SAM: Hold on, back up. The data manipulation language compiler, the D M L compiler. What's it compiling?
+MAYA: Your request, and here's a split the exam loves. Procedural data manipulation language, procedural D M L, is record at a time. You tell the system how to walk to each record. Declarative data manipulation language, or declarative D M L, is set at a time. You say what you want, and the database management system, the D B M S, figures out how to get it. Structured query language, S Q L, is declarative. The old hierarchical and network systems used procedural data manipulation language, procedural D M L, and they have no query processor at all. The developer had to know every detail of the storage.
 SAM: Rewriter versus optimizer, though. Same job?
-MAYA: It's not. The rewriter simplifies the query independent of the current database state. It never looks at indexes. The optimizer works based on the current state. It knows what indexes exist and what the data looks like, builds several execution plans, and costs them on input output, processing, and time. The textbook calls the optimizer a key competitive asset of a D B M S.
+MAYA: It's not. The rewriter simplifies the query independent of the current database state. It never looks at indexes. The optimizer works based on the current state. It knows what indexes exist and what the data looks like, builds several execution plans, and costs them on input output, processing, and time. The textbook calls the optimizer a key competitive asset of a database management system, a D B M S.
 SAM: And the executor just runs the winning plan.
 MAYA: By calling the storage manager, the pantry crew. Four managers inside it. The transaction manager guarantees the ACID properties. Atomicity, consistency, isolation, durability. It commits a transaction that succeeds and rolls back one that fails.
 SAM: All or nothing.
@@ -76,47 +76,47 @@ MAYA: Right. In HomeRelay, a new ticket and its first message get saved together
 SAM: Open tickets are the hot twenty percent.
 MAYA: Exactly. Third, the lock manager handles concurrency control with read locks and write locks. Two vendors accept the same job at the same second, the lock makes one of them wait. Fourth, the recovery manager keeps a log file of every operation, undoes aborted transactions, and handles crash recovery.
 SAM: And around all that?
-MAYA: D B M S utilities. Loading data, reorganizing it, performance monitoring. Then user management, and backup and recovery.
+MAYA: Database management system utilities, D B M S utilities. Loading data, reorganizing it, performance monitoring. Then user management, and backup and recovery.
 SAM: [sighs] Okay. That's a lot of managers.
 MAYA: It is. Here's a story that makes concurrency real. October 2013, Healthcare dot gov launches. Huge crowds show up, and the site buckles. Only a handful of people managed to enroll on day one.
 SAM: Yeah, that launch was a disaster.
 MAYA: Plenty of things went wrong there, so I'm not blaming one component. But the lesson for us is this. A system built for many people at once has to handle many people at once. That's exactly what the lock manager, transaction manager, and buffer manager exist for.
-SAM: Last piece. Categorizing a D B M S.
-MAYA: Four criteria. Data model, degree of simultaneous access, architecture, and usage. And one D B M S can sit in several categories at once.
+SAM: Last piece. Categorizing a database management system, a D B M S.
+MAYA: Four criteria. Data model, degree of simultaneous access, architecture, and usage. And one database management system, one D B M S, can sit in several categories at once.
 SAM: Data model first.
-MAYA: Hierarchical, a tree, and network. Both are old, procedural, with no query processor. Then relational, the most popular, using S Q L. Then object-oriented, which has no impedance mismatch with object-oriented programming languages, but is niche.
+MAYA: Hierarchical, a tree, and network. Both are old, procedural, with no query processor. Then relational, the most popular, using structured query language, S Q L. Then object-oriented, which has no impedance mismatch with object-oriented programming languages, but is niche.
 SAM: More?
-MAYA: Object-relational, which is relational plus object-oriented extensions, still S Q L. Postgres lives here. Then X M L databases, and No S Q L, which has four flavors. Key-value, document, column-oriented, and graph. You'll meet MongoDB and Neo four J later.
+MAYA: Object-relational, which is relational plus object-oriented extensions, still structured query language, still S Q L. Postgres has some of those extensions, but the book lists it as relational. Then extensible markup language databases, X M L databases, and No S Q L, which has four flavors. Key-value, document, column-oriented, and graph. You'll meet MongoDB and Neo four J later.
 SAM: Simultaneous access?
 MAYA: The Coursera reading never explains it, which is sneaky. It means single-user versus multi-user. That's the answer.
 SAM: Architecture.
 MAYA: Client-server, where clients send requests to a server, and its N tier extension with separate application, database, and web servers. Then cloud. Then federated, which gives you one uniform interface over several underlying databases and file systems. Then in-memory, where all the data lives in memory instead of on disk.
 SAM: Federated. That sounds like his Power Query thing again. One front end over a bunch of sources.
-MAYA: It has the same shape, yes. One interface over many sources. But a federated D B M S is still a D B M S, with the catalog and transactions behind it. A pile of queries isn't.
+MAYA: It has the same shape, yes. One interface over many sources. But a federated database management system, a federated D B M S, is still a database management system, a D B M S, with the catalog and transactions behind it. A pile of queries isn't.
 SAM: And usage.
-MAYA: The big pair is O L T P versus O L A P. O L T P is online transaction processing. Lots of small, real-time transactions from many users. HomeRelay's live database is O L T P. O L A P is analytical. Heavy queries over history to support decisions. Your weekly ticket trend report is O L A P. Then the smaller ones. Multimedia, spatial, sensor, mobile, and open-source.
+MAYA: The big pair is online transaction processing, O L T P, versus online analytical processing, O L A P. Online transaction processing, or O L T P, is lots of small, real-time transactions from many users. HomeRelay's live database is online transaction processing, O L T P. Online analytical processing, O L A P, is the analytical side. Heavy queries over history to support decisions. Your weekly ticket trend report is online analytical processing, O L A P. Then the smaller ones. Multimedia, spatial, sensor, mobile, and open-source.
 SAM: Spatial. That's the imagery world.
 MAYA: Yep. Two and three dimensional objects.
 SAM: Okay. Exam traps. Hit me, and I'm going to get some of these wrong on purpose. Mostly on purpose.
 MAYA: [laughs] Go.
 SAM: My S Q L is a database.
-MAYA: Wrong. My S Q L is a D B M S. The database is the data it manages. Together they're a database system. Sloppy wording costs points on a written exam.
+MAYA: Wrong. My S Q L is a database management system, a D B M S. The database is the data it manages. Together they're a database system. Sloppy wording costs points on a written exam.
 SAM: Adding an index to speed up a slow query, no application changes. That's logical data independence.
 MAYA: No. An index is storage. That's physical data independence. Logical is when the schema changes, like adding a column, and the views keep working.
 SAM: The catalog stores all four data models.
-MAYA: Three of them. External, logical, internal. The conceptual model is typically not in the catalog because it's D B M S independent.
+MAYA: Three of them. External, logical, internal. The conceptual model is typically not in the catalog because it's independent of any database management system, any D B M S.
 SAM: The query optimizer simplifies the query without looking at the database.
 MAYA: That's the rewriter. Rewriter ignores the current state. Optimizer depends on it, indexes and statistics included.
 SAM: The buffer manager keeps the log file for crash recovery.
 MAYA: No. Buffer manager is about speed, caching in memory. Recovery manager keeps the log and undoes aborted transactions. Buffer is speed, recovery is safety.
-SAM: And the lock manager guarantees ACID.
-MAYA: Careful. The transaction manager guarantees ACID and issues commit and rollback. The lock manager handles read and write locks for concurrency. Lock decides who waits. Transaction decides all or nothing.
+SAM: And the lock manager guarantees ACID, atomicity, consistency, isolation, durability.
+MAYA: Careful. The transaction manager guarantees ACID, atomicity, consistency, isolation, and durability, and issues commit and rollback. The lock manager handles read and write locks for concurrency. Lock decides who waits. Transaction decides all or nothing.
 SAM: And the file-based approach has three problems. Duplication, inconsistency, concurrency.
-MAYA: Four. You dropped hard integration, the tight coupling of files to applications. That's the one that explains Y two K.
+MAYA: Five. You dropped the tight coupling of files to applications, and hard integration. Coupling is the one that explains Y two K.
 SAM: Cheat sheet time. Two pages, both sides. What goes on from this episode?
-MAYA: Five lines. One. File-based problems, duplication, inconsistency, concurrency, tight coupling. Two. Database is data, D B M S is software, database system is both. Three. Layers top to bottom, external, logical, internal. Physical independence is storage, logical independence is schema. Catalog holds external, logical, internal, never conceptual.
+MAYA: Five lines. One. File-based problems, duplication, inconsistency, concurrency, tight coupling, hard integration. Two. Database is data, database management system, D B M S, is software, database system is both. Three. Layers top to bottom, external, logical, internal. Physical independence is storage, logical independence is schema. Catalog holds external, logical, internal, never conceptual.
 SAM: Two more.
-MAYA: Four. Query processor in order, D M L compiler, parser, rewriter, optimizer, executor. Rewriter ignores state, optimizer uses it. Five. Storage manager. Transaction is ACID, buffer is cache and twenty eighty, lock is concurrency, recovery is the log.
+MAYA: Four. Query processor in order, data manipulation language compiler, or D M L compiler, then parser, rewriter, optimizer, executor. Rewriter ignores state, optimizer uses it. Five. Storage manager. Transaction is ACID, atomicity, consistency, isolation, durability. Buffer is cache and twenty eighty, lock is concurrency, recovery is the log.
 SAM: Rapid-fire quiz. Five questions. Swing with me.
 MAYA: Question one. Explain why the file-based approach leads to inconsistent data. Use an example.
 [PAUSE]
@@ -126,22 +126,22 @@ MAYA: Question two. A database administrator moves the ticket table to faster st
 [PAUSE]
 SAM: Logical data independence, the logical layer changed.
 MAYA: No. Physical data independence, and the internal layer changed. Storage moved, the schema didn't.
-MAYA: Question three. Which component registers new data definitions in the catalog? Query optimizer, D D L compiler, recovery manager, or connection manager.
+MAYA: Question three. Which component registers new data definitions in the catalog? Query optimizer, the data definition language or D D L compiler, recovery manager, or connection manager.
 [PAUSE]
-SAM: D D L compiler.
+SAM: The data definition language compiler, the D D L compiler.
 MAYA: Right. It parses the definitions, translates them to internal format, and writes them into the catalog.
 MAYA: Question four. Explain the difference between the query rewriter and the query optimizer.
 [PAUSE]
 SAM: Rewriter cleans up the query without caring what's in the database. Optimizer looks at the current state, like indexes, builds a few plans, and picks the cheapest.
 MAYA: Nailed it. Rewriter is state-independent, optimizer is state-dependent and costs plans on input output, processing, and time.
-MAYA: Question five. A coffee shop's checkout system records thousands of small sales every day from many registers at once. Name two categories this D B M S falls into, using two different criteria.
+MAYA: Question five. A coffee shop's checkout system records thousands of small sales every day from many registers at once. Name two categories this database management system, this D B M S, falls into, using two different criteria.
 [PAUSE]
-SAM: O L A P, and multi-user.
-MAYA: Half right. Multi-user is correct for simultaneous access. But many small real-time transactions is O L T P, not O L A P. O L A P is the analysis you'd run on those sales later.
+SAM: Online analytical processing, O L A P, and multi-user.
+MAYA: Half right. Multi-user is correct for simultaneous access. But many small real-time transactions is online transaction processing, O L T P, not online analytical processing, O L A P. Online analytical processing, or O L A P, is the analysis you'd run on those sales later.
 SAM: [sighs] The P's got me.
 MAYA: Transaction versus analytical. Live app versus report.
 SAM: Alright, wrap it up.
-MAYA: Here's the thirty-second version. Databases exist because separate files drift apart, duplicate everything, collide when two programs write at once, and weld the data's layout into every program. The database approach stores data once, under a D B M S, with the definitions in a catalog. Three layers give you physical and logical independence. Inside, the query processor plans the work and the storage manager keeps it safe, fast, and consistent.
+MAYA: Here's the thirty-second version. Databases exist because separate files drift apart, duplicate everything, collide when two programs write at once, weld the data's layout into every program, and are hard to integrate. The database approach stores data once, under a database management system, a D B M S, with the definitions in a catalog. Three layers give you physical and logical independence. Inside, the query processor plans the work and the storage manager keeps it safe, fast, and consistent.
 SAM: And Southwest's crews on hold for hours is what happens when the system's picture of reality falls behind.
 MAYA: Everything after this builds on these words, so make them automatic.
 SAM: That's episode 1 of 8. Drive safe.
