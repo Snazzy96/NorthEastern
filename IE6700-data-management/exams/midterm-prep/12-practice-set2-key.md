@@ -93,7 +93,7 @@ Answers for `12-practice-set2.md`. Built from Lemahieu et al. (2018) Ch 6 (secti
   - member number refers to MEMBER, NOT NULL. production code refers to PRODUCTION, NOT NULL.
   - role name lives here because it depends on the pair.
 
-Seven relations: 4 entity types + 1 weak entity type + 1 M:N + 1 multi-valued attribute.
+Six relations: 3 entity types (MEMBER, PRODUCTION, VENUE) + 1 weak entity type + 1 M:N + 1 multi-valued attribute.
 
 **(b) Surviving cardinalities**
 
@@ -333,7 +333,7 @@ Final model:
 
 **(e)** Anomalies:
 
-- Update: "D10 is Cardiology" is stored twice (P01 and P02). If the clinic renames Cardiology to "Cardiovascular Medicine", every row must change, and missing one makes D10 practise two specialties.
+- Update: "D10 is Cardiology" is stored twice (P01 and P02). If D10's specialty was recorded wrongly and must be corrected (say to Internal Medicine), both the P01 and P02 rows must change, and missing one makes D10 practise two specialties.
 - Insertion: a new cardiologist D30 with no patients yet cannot be recorded, because patient number is part of every key and cannot be NULL (entity integrity).
 - Deletion (bonus): delete P03's Cardiology row and the database forgets that D11 is a cardiologist.
 
@@ -408,7 +408,7 @@ Fix: PATIENT_PHONE(<u>*patient number*</u>, <u>phone number</u>), the standard m
 
 ## E1. Lemahieu Exercise 6.5E, driving school (Exam-likely: MEDIUM-HIGH)
 
-**Intuition.** It is a big diagram, but every piece is a pattern you already know: five 1:N relationships, one M:N with a weird max of 2, and an overlapping partial specialization.
+**Intuition.** It is a big diagram, but every piece is a pattern you already know: seven 1:N relationships, one M:N with a weird max of 2, and an overlapping partial specialization.
 
 Reading it with look-across (worth writing on the exam, it shows you can read the notation):
 
