@@ -90,7 +90,7 @@ Every session: 10 min flashcards (70% today, 30% old), 40 min ladder, 10 min one
 
 **Paper question:** P2-B2 Table 5 (all six rows), grade against `12k L128` to `L137`.
 
-### S3 Wed Oct 28: normalization (then Alex takes Quiz #3 right after, it locks Thu Oct 29 12:59 KST; Quiz #2 was 9/10)
+### S3 Wed Oct 28: normalization (Quiz #3 already DONE 2026-10-25, 9/10, missed Q6)
 
 **Use:** P2 C1 to C5, D1, D2 (`12` L180 to L321), `12k` L212 to L405, `06` §3, CS E1 to E5, H2 Problem 1 (6.1E, `hw2-text.md` L3 to L81). Book Exercise 6.2E is P2-C2.
 **Checkpoint:** flat table + assumptions → FDs, violation named, 3NF in under 15 min.
