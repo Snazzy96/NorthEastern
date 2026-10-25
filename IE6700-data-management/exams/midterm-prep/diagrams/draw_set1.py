@@ -47,12 +47,9 @@ def category(c, supers, sub, x, y, total=False):
         a = c._edge(s, (x, y)); b = c._edge("_cat_" + sub, c.center(s))
         c.ax.plot([a[0], b[0]], [a[1], b[1]], color="black", lw=1.3, zorder=1)
     a = c._edge("_cat_" + sub, c.center(sub)); b = c._edge(sub, (x, y))
-    if total:
-        dx, dy = b[0] - a[0], b[1] - a[1]; L = math.hypot(dx, dy); nx, ny = -dy / L * 0.05, dx / L * 0.05
-        for s in (1, -1):
-            c.ax.plot([a[0] + s * nx, b[0] + s * nx], [a[1] + s * ny, b[1] + s * ny], color="black", lw=1.1, zorder=1)
-    else:
-        c.ax.plot([a[0], b[0]], [a[1], b[1]], color="black", lw=1.3, zorder=1)
+    # Lemahieu Fig 3.28: single line plus the letter t or p beside it (no double line)
+    c.ax.plot([a[0], b[0]], [a[1], b[1]], color="black", lw=1.3, zorder=1)
+    c.ax.text((a[0] + b[0]) / 2 + 0.25, (a[1] + b[1]) / 2, "t" if total else "p", fontsize=c.fs, zorder=4)
     c._subset_mark(a, b, frac=0.6)
 
 
@@ -94,7 +91,7 @@ c.attr("production number", 1.2, 4.6, "PRODUCTION", key=True)
 c.attr("title", 3.8, 4.6, "PRODUCTION")
 c.attr("day number", 9.0, 4.6, "SHOOTING DAY", partial=True)
 c.attr("date", 11.4, 4.6, "SHOOTING DAY")
-c.save("set1_b4_shooting_days.png", note="Double box = weak entity, double diamond = identifying relationship, dashed underline = partial key.\n"
+c.save("set1_b4_shooting_days.png", note="Double box = weak entity, double diamond = identifying relationship, SOLID underline = partial key (the borrowed owner key, if shown, gets the dashed underline).\n"
        "Full key of a shooting day = production number + day number ('Day 1' exists in every production). 1..N next to SHOOTING DAY = every production has at least one day (rule B8.1).")
 
 # ---------------- B5(b) location managers: ternary ----------------
@@ -146,7 +143,7 @@ c.attr("municipality name", 15.6, 0.8, "MUNICIPALITY", key=True)
 category(c, ["PERSON", "BUSINESS", "MUNICIPALITY"], "OWNER", 10.4, 4.7, total=False)
 c.ax.set_xlim(-1.8, 18.2)
 c.save("set1_b7_ownership.png", note="u in the circle = union: an owner IS a person OR a business OR a municipality, each keeping its own key. Subset arc toward OWNER.\n"
-       "Partial category (single line): not every person/business/municipality owns a location. 1..1 next to OWNER = a location has exactly one owner.")
+       "Partial category (letter p): not every person/business/municipality owns a location. 1..1 next to OWNER = a location has exactly one owner.")
 
 # ---------------- C1 choice: Figure 2 model, annotated ----------------
 c = Canvas(12, 10.5, "C1  Chosen model: permit issued for a SHOOT (production at location)")
@@ -178,7 +175,7 @@ c.attr("guide ID", 1.0, 7.6, "GUIDE", key=True)
 c.attr("date", 10.0, 7.7, "TOUR DATE", partial=True)
 c.ax.text(6.0, 5.2, "Fix 1: the figure had 1..1 next to TOUR DATE (a guide leads exactly one date).\nScenario: guides lead many dates over a season, so 0..N.",
           ha="center", va="center", fontsize=c.fs - 2, zorder=6, bbox=dict(fc="#fffbe6", ec="black", lw=0.8, pad=4))
-c.ax.text(10.0, 4.3, "Fix 2: drop the extra 'tour code' attribute on TOUR DATE.\nA weak entity gets its owner's key through SCHEDULED;\nstoring it twice is redundant and can disagree.",
+c.ax.text(10.0, 4.3, "Fix 2: tasting fee hangs off WINERY in the figure.\nScenario: each TOUR negotiates its own fee with every winery,\nso move tasting fee onto the VISITS diamond.\n(tour code on TOUR DATE with a DASHED underline is the\nborrowed owner key, correct Lemahieu notation, not an error.)",
           ha="center", va="center", fontsize=c.fs - 2, zorder=6, bbox=dict(fc="#fffbe6", ec="black", lw=0.8, pad=4))
 c.entity("CUSTOMER", 3.0, 2.6)
 c.entity("INDIVIDUAL", 1.0, 0.3)

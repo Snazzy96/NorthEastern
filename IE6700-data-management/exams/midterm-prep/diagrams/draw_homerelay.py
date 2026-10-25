@@ -98,14 +98,14 @@ c.attr("Amount", 12.4, 0.5, "INVOICE")
 c.attr("Paid", 16, -0.6, "INVOICE")
 
 c.save("homerelay_eer.png", note="Look-across notation (Lemahieu slides): the min..max next to entity X = how many X one instance on the OTHER side has. Weak entity: the 1..1 sits next to the owner. Double box/diamond = weak entity + identifying "
-       "relationship; dashed underline = partial key. o/p circle = overlapping, partial specialization. ASSIGNED is a ternary (ticket, vendor, technician) with AssignedOn on the diamond.")
+       "relationship; solid underline = partial key. o/p circle = overlapping, partial specialization. ASSIGNED is a ternary (ticket, vendor, technician) with AssignedOn on the diamond.")
 
 # ================= UML =================
 u = Canvas(30, 24, "HomeRelay reference UML class diagram", fs=11)
 u.uml_class("Person", 11, 21.5, ["- personID: Integer", "- name: String", "- phoneNumbers: String[1..*]", "- email: String"])
 u.uml_class("Landlord", 4, 16.5, ["- taxID: String"])
 u.uml_class("Tenant", 13, 16.5, ["- emergencyContact: String"])
-u.generalization("Person", ["Landlord", "Tenant"], "{incomplete, overlapping}", bus_y=18.6)
+u.generalization("Person", ["Landlord", "Tenant"], "{partial; overlap}", bus_y=18.6)
 
 u.uml_class("Property", 4, 11.5, ["- propertyID: Integer", "- address: String"])
 u.uml_class("Unit", 4, 6.0, ["- unitNumber: String", "- bedrooms: Integer", "- rent: Decimal"])

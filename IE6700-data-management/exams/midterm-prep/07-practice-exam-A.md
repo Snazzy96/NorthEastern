@@ -1,5 +1,5 @@
 # Practice Exam A: Hangang Coffee
-DADS 6700 midterm rehearsal. Closed book, 90 minutes, pen and paper. Figures are in `diagrams/examA_fig1.png` to `examA_fig4.png`.
+DADS 6700 midterm rehearsal. Closed book, 90 minutes, pen and paper. (The real midterm: 8 written questions, 120 minutes, Modules 1 to 7, no SQL, a 2-page cheat sheet allowed. This rehearsal has no SQL either.) Figures are in `diagrams/examA_fig1.png` to `examA_fig4.png`.
 
 **How this works.** Work by hand. Draw every diagram in the ER and EER notation from the lecture. An answer with no justification scores nothing, even if the conclusion is correct. Where you are unsure, say what you are unsure about and why.
 
@@ -147,7 +147,7 @@ List the functional dependencies, state the highest normal form the table is in,
 
 ## Part F: Short answers (10 marks, 2 each)
 
-**F1.** Hangang Coffee's reporting team builds dashboards on the same database the stores use. The DBA changes how the DELIVERY table is physically indexed and the dashboards keep working unchanged. Name the principle at work and the layer of the three-schema architecture that makes it possible.
+**F1.** Hangang Coffee's reporting team builds dashboards on the same database the stores use. The DBA changes how the DELIVERY table is physically indexed and the dashboards keep working unchanged. Name the principle at work and the layer of the three-layer architecture that makes it possible.
 
 **F2.** Head office wants to add a column to the STORE table. The ordering app, which only reads a view of stores, keeps working. Which kind of data independence is this? One sentence on how it differs from F1.
 

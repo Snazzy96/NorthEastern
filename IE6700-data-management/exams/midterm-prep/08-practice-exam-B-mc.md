@@ -1,6 +1,6 @@
-# Practice Exam B: 60 multiple-choice questions, Modules 1 to 8
+# Practice Exam B: 60 multiple-choice questions, Modules 1 to 8 (Q59 and Q60 are SQL: SKIP for the midterm, score out of 58)
 
-Timed run: 60 minutes, closed book. Cardinalities read look-across (the number next to an entity type says how many of that entity type one instance on the other side relates to). Answer key with a one-line why at the bottom. Coverage: M1 x10, M2 x8, M3 x10, M4 x14, M5 x6, M6 x6, M7 x4, M8 x2.
+Timed run: 60 minutes, closed book. Cardinalities read look-across (the number next to an entity type says how many of that entity type one instance on the other side relates to). Answer key with a one-line why at the bottom. Coverage: M1 x10, M2 x8, M3 x10, M4 x14, M5 x6, M6 x6, M7 x4, M8 x2 (skip, the midterm has no SQL). Audited against the textbook 2026-10-25: Q13, Q46 and Q47 were replaced because they were not in the book.
 
 ---
 
@@ -24,9 +24,9 @@ B. each application program
 C. the external schema
 D. the DBMS kernel
 
-**4.** The three-schema architecture, from the user inward, is
+**4.** The three-layer architecture (the book's name, some books say three-schema), from the user inward, is
 A. internal, conceptual, external
-B. external, conceptual, internal
+B. external, conceptual/logical, internal
 C. logical, physical, operational
 D. view, table, index
 
@@ -74,17 +74,17 @@ B. query optimiser
 C. storage manager
 D. lock manager
 
-**12.** The transaction manager and recovery manager together guarantee the ACID properties. The "I" stands for
+**12.** The transaction manager guarantees the ACID properties. The "I" stands for
 A. integrity
 B. independence
 C. isolation
 D. indexing
 
-**13.** An embedded DBMS such as SQLite differs from a client-server DBMS mainly in that
-A. it cannot store relational data
-B. it runs inside the application process rather than as a separate server
-C. it has no query language
-D. it supports more concurrent users
+**13.** A DBMS that keeps all its data in internal memory instead of on disk, often for real-time telco or defense use, is a(n)
+A. federated DBMS
+B. in-memory DBMS
+C. n-tier DBMS
+D. centralized DBMS
 
 **14.** Hangang Coffee's point-of-sale system handles thousands of small inserts per hour. This workload is
 A. OLAP
@@ -248,7 +248,7 @@ D. an abstract class
 
 **40.** A filled diamond on a UML association denotes
 A. shared aggregation: a part may belong to several wholes
-B. composition: the part belongs to exactly one whole and dies with it
+B. composition: the part belongs to at most one whole and is removed with it
 C. an association class
 D. navigability
 
@@ -284,17 +284,17 @@ B. data steward
 C. query optimiser
 D. end user
 
-**46.** Master data management addresses
-A. indexing large tables
-B. keeping one consistent version of core reference entities such as customer or product across systems
-C. choosing a NoSQL store
-D. query caching
+**46.** A data steward computes that 8% of customer records have a missing birth date. In the TDQM cycle, this belongs to which step?
+A. Define
+B. Measure
+C. Analyze
+D. Improve
 
-**47.** A data lake differs from a data warehouse mainly in that a lake
-A. only stores relational tables
-B. stores raw data in native formats with schema applied on read
-C. requires normalization to 3NF
-D. cannot hold unstructured data
+**47.** In the book's roles, who is typically expected to correct a wrong value in a data field once a quality check flags it?
+A. The data steward
+B. The data owner
+C. The database designer
+D. The data scientist
 
 **48.** Data governance is best described as
 A. the SQL privileges table
@@ -349,7 +349,7 @@ C. multi-valued dependency
 D. trivial dependency
 
 **56.** A relation is in 2NF when it is in 1NF and
-A. no non-key attribute depends on only part of a composite primary key
+A. every non-prime attribute is fully functionally dependent on every candidate key (no partial dependencies)
 B. no transitive dependencies exist
 C. all determinants are superkeys
 D. it has a single-column key
@@ -366,7 +366,7 @@ B. X is a superkey
 C. X is a single attribute
 D. Y is multi-valued
 
-## Module 8: SQL Part 1 (Q59 to Q60)
+## Module 8: SQL Part 1 (Q59 to Q60). SKIP: NOT ON THE MIDTERM
 
 **59.** Which clause filters groups after aggregation?
 A. WHERE
@@ -389,7 +389,7 @@ D. the row is omitted
 | 1 | B | Multiple copies drifting apart is the classic file-based redundancy and inconsistency problem. |
 | 2 | B | A DBMS is the software layer; the data files are the database. |
 | 3 | B | File-based: each program carries its own data definitions, so structure changes break programs. |
-| 4 | B | External (views), conceptual (logical model), internal (storage). |
+| 4 | B | External (views), conceptual/logical, internal (storage). The book calls it the three-layer architecture with four data models (p77, footnote 3). |
 | 5 | B | Storage change with no conceptual change is physical data independence. |
 | 6 | C | Metadata lives in the catalog: definitions, constraints, users, statistics. |
 | 7 | C | Private per-application definitions are the file-based disadvantage the DBMS removes. |
@@ -398,7 +398,7 @@ D. the row is omitted
 | 10 | B | Conceptual model is DBMS- and implementation-independent (ER, EER, UML). |
 | 11 | B | Optimiser picks the plan; the transaction manager handles ACID. |
 | 12 | C | Atomicity, Consistency, Isolation, Durability. |
-| 13 | B | Embedded means in-process, no separate server. |
+| 13 | B | In-memory DBMS (e.g. SAP Hana), with periodic snapshots to disk for persistence (2.2.3, p131). Replaced 2026-10-25: the old embedded-DBMS question was not in the book. |
 | 14 | B | Many short transactions: online transaction processing. |
 | 15 | B | Documents fit nested, schema-flexible data. |
 | 16 | C | Graph DBMS stores nodes and edges and traverses relationships natively. |
@@ -410,10 +410,10 @@ D. the row is omitted
 | 22 | B | Look-across: 1..1 next to TENANT counts tenants per ticket; 0..N next to TICKET counts tickets per tenant. |
 | 23 | B | Degree is the number of participating entity types. |
 | 24 | B | No key of its own, identified via the owner: weak. |
-| 25 | B | A strong entity can still be forced to participate (min 1); ACCIDENT with its own ID is the course example. |
+| 25 | B | A strong entity can still be forced to participate (min 1). The book's example: PURCHASE ORDER has its own PONR but cannot exist without its supplier (p165). |
 | 26 | C | The fact belongs to the pairing, so it is a relationship attribute. |
 | 27 | B | Pairs cannot reconstruct the triple; information is lost. |
-| 28 | C | Comparing two attribute values is a constraint ER cannot draw; the others are cardinalities or weak entity. |
+| 28 | C | Closed date after created date is a temporal constraint in the book's terms (p211), which ER cannot model. The others are cardinalities or a weak entity. |
 | 29 | B | d = disjoint, o = overlapping. |
 | 30 | B | Total (t) = every superclass entity is in some subclass; partial (p) allows none. |
 | 31 | D | Both at once means overlapping; neither allowed means partial. |
@@ -430,9 +430,9 @@ D. the row is omitted
 | 42 | C | UML has no categorization. |
 | 43 | B | Same fact represented two ways across sources is inconsistency. |
 | 44 | B | Missing required value is incompleteness. |
-| 45 | B | Data steward owns business meaning and quality; DBA owns the technology. |
-| 46 | B | MDM keeps a golden record of core entities. |
-| 47 | B | Lake stores raw, schema-on-read; warehouse stores modelled, schema-on-write. |
+| 45 | B | The data steward is the DQ expert for the data and the metadata (p254). The DBA handles implementation and monitoring. The data owner, not the steward, decides access and corrects values. |
+| 46 | B | Measure turns the chosen dimensions into metrics, e.g. % of records with a missing birth date (completeness), p248. Replaced 2026-10-25: master data management is not in Ch 4. |
+| 47 | B | The steward runs the checks and starts corrective action, but correcting the data is typically the data owner's job (p253, p254). Replaced 2026-10-25: data lakes are not in Ch 4. |
 | 48 | B | Governance is organisational, not technical. |
 | 49 | B | Minimal superkey = candidate key. |
 | 50 | B | PK not NULL, no part of it. Referential integrity is the FK rule. |
@@ -444,5 +444,5 @@ D. the row is omitted
 | 56 | A | 2NF removes partial dependencies; 3NF removes transitive. |
 | 57 | B | Losing unrelated facts on delete is a deletion anomaly. |
 | 58 | B | BCNF: every determinant is a superkey. |
-| 59 | C | HAVING filters after GROUP BY; WHERE filters rows before. |
-| 60 | B | LEFT JOIN keeps the vendor; COUNT(column) ignores the NULL, giving 0. COUNT(*) would give 1. |
+| 59 (skip) | C | HAVING filters after GROUP BY; WHERE filters rows before. |
+| 60 (skip) | B | LEFT JOIN keeps the vendor; COUNT(column) ignores the NULL, giving 0. COUNT(*) would give 1. |

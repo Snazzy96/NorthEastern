@@ -63,7 +63,7 @@ class Canvas:
         self.ax.text(x, y, label, ha="center", va="center", fontsize=self.fs - 2.5, weight="bold", zorder=5)
         self.shapes[name] = ("diamond", x, y, w, h)
 
-    def attr(self, label, x, y, owner, key=False, partial=False, multi=False, derived=False):
+    def attr(self, label, x, y, owner, key=False, partial=False, multi=False, derived=False, borrowed=False):
         ox, oy = self.center(owner)
         ex, ey = self._edge(owner, (x, y))
         self.ax.plot([x, ex], [y, ey], color="black", lw=0.9, zorder=1)
@@ -74,9 +74,10 @@ class Canvas:
             self.ax.add_patch(Ellipse((x, y), w - 0.14, h - 0.12, fill=False, ec="black", lw=0.9, zorder=4))
         self.ax.text(x, y, label, ha="center", va="center", fontsize=self.fs - 2, zorder=5)
         self.shapes.setdefault(label, ("ellipse", x, y, w, h))  # so composite parts can hang off an attribute
-        if key or partial:
+        if key or partial or borrowed:
             half = 0.052 * len(label)
-            self.ax.plot([x - half, x + half], [y - 0.15, y - 0.15], color="black", lw=0.9, ls="--" if partial else "-", zorder=5)
+            # key and partial key = SOLID underline (Lemahieu Fig 3.14, prof Wk4 slide 3); owner key borrowed by a weak entity = DASHED
+            self.ax.plot([x - half, x + half], [y - 0.15, y - 0.15], color="black", lw=0.9, ls="--" if borrowed else "-", zorder=5)
 
     def link(self, a, b, card_a=None, card_b=None, double=False, side=1, d=0.45, perp=0.28):
         """Line between shapes a and b. card_a is drawn next to a (Lemahieu: the participation of a)."""
@@ -216,12 +217,9 @@ def _ext_cat(self, sub, supers, x, y, total=False):
         a = self._edge(key, self.center(s)); b = self._edge(s, (x, y))
         self.ax.plot([a[0], b[0]], [a[1], b[1]], color="black", lw=1.3, zorder=1)
     a = self._edge(key, self.center(sub)); b = self._edge(sub, (x, y))
-    if total:
-        dx, dy = b[0] - a[0], b[1] - a[1]; L = math.hypot(dx, dy); nx, ny = -dy / L * 0.05, dx / L * 0.05
-        for sgn in (1, -1):
-            self.ax.plot([a[0] + sgn * nx, b[0] + sgn * nx], [a[1] + sgn * ny, b[1] + sgn * ny], color="black", lw=1.1, zorder=1)
-    else:
-        self.ax.plot([a[0], b[0]], [a[1], b[1]], color="black", lw=1.3, zorder=1)
+    # Lemahieu Fig 3.28: single line plus the letter t or p beside it (no double line)
+    self.ax.plot([a[0], b[0]], [a[1], b[1]], color="black", lw=1.3, zorder=1)
+    self.ax.text((a[0] + b[0]) / 2 + 0.25, (a[1] + b[1]) / 2, "t" if total else "p", fontsize=self.fs, zorder=4)
     self._subset_mark(b, a, frac=0.4)
 
 

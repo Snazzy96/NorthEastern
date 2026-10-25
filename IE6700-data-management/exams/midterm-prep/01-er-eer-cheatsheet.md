@@ -1,6 +1,6 @@
 # ER / EER / UML cheatsheet (Lemahieu notation, as used in DADS 6700)
 
-Everything here is from Lemahieu, vanden Broucke and Baesens (2018), chapter 3, plus the Coursera Module 3 and 4 lessons. Every concept gets a HomeRelay example because that is the model you already know in your gut. Diagrams referenced as (a) through (i) are in `diagrams/`.
+Everything here is from Lemahieu, vanden Broucke and Baesens (2018), chapter 3, plus the Coursera Module 3 and 4 lessons. Checked line by line against the book on 2026-10-25 (see `AUDIT-2026-10-25.md`), page numbers are PDF pages. Every concept gets a HomeRelay example because that is the model you already know in your gut. Diagrams referenced as (a) through (i) are in `diagrams/`.
 
 The whole chapter is about one thing: drawing the structure of the data so that a database can be built from it later. Entity types are the nouns, relationship types are the verbs, attributes are the facts you store about each. Everything else is detail on top of that.
 
@@ -56,7 +56,7 @@ Rules of thumb for the "could it be the key?" column (practice set A2, the colum
 Diamond. Connects two or more entity types. A **relationship** is one instance: tenant 4471 opened ticket 9002.
 
 **Degree** = how many entity types take part.
-- **Unary / recursive**: the same entity type on both ends. Then you MUST write the **roles** on the two lines, or nobody can read it. Diagram (c): TICKET reopens TICKET, roles "original" and "follow-up". Practice set B3: CREW MEMBER reports to CREW MEMBER, roles "reports to" and "supervises".
+- **Unary / recursive**: the same entity type on both ends. Write the **roles** on the two lines, or nobody can read it. (The book defines roles as the directions you can read any relationship type in, and names them even on binaries, like supprod and prodsup in Fig 3.9, p159. On a unary one they are the only way to tell the two lines apart, so never skip them there.) Diagram (c): TICKET reopens TICKET, roles "original" and "follow-up". Practice set B3: CREW MEMBER reports to CREW MEMBER, roles "reports to" and "supervises".
 - **Binary**: two entity types. Most of them. Diagram (d).
 - **Ternary**: three entity types in ONE relationship. Diagram (e). Practice set B5(b): location manager = (PRODUCTION, LOCATION, CREW MEMBER). The hockey model's PLAYS ON = (PLAYER, SEASON, TEAM).
 
@@ -86,7 +86,7 @@ For LANDLORD 1..N WORKS_WITH 0..N VENDOR (diagram (d)):
 
 Practice set A1(a), COVERS. Figure 1 draws PERMIT 0..N COVERS 1..1 LOCATION, with 0..N beside PERMIT and 1..1 beside LOCATION. Template: the 1..1 next to LOCATION means **each permit has exactly one location**. The 0..N next to PERMIT means **each location has zero to many permits**. Check against the scenario: a permit is for the municipality where the location sits, so one location per permit; a location nobody has filmed at yet has no permits. The figure is consistent. Your answer is those two sentences plus the scenario check.
 
-Min = **participation**. Min 1 means mandatory: the thing on the other side cannot exist without one of these. Min 0 means optional.
+Min = **participation**. Min 1 means mandatory: the thing on the other side cannot exist without one of these. Min 0 means optional. The book's words (3.2.4.2, p161, same as the professor's Wk3 slide 25): min 0 = **partial participation**, min 1 = **total participation or existence dependency**. Max is only ever 1 or N.
 Max = the **1:1 / 1:N / M:N** shape. Max 1 on both sides = one-to-one. Max 1 on one side, N on the other = one-to-many. N on both = many-to-many.
 
 **Weak entity check:** the 1..1 sits next to the owner (each unit has exactly one property), and the N sits next to the weak entity (each property has 1..N units).
@@ -103,7 +103,7 @@ Cover two boxes, ask how many of the third one pair has.
 
 ## 5. Specialization (EER)
 
-A superclass splits into subclasses that inherit everything from the superclass and add their own attributes or relationships. Circle on the line with **d** (disjoint) or **o** (overlapping); **t** (total) or **p** (partial) written on the superclass side; a subset arc on each subclass line. Diagram (f).
+A superclass splits into subclasses that inherit everything from the superclass and add their own attributes or relationships. Circle on the line with **d** (disjoint) or **o** (overlapping). The letter **t** (total) or **p** (partial) sits beside the line from the superclass to the circle, and each subclass line gets a subset arc. Lemahieu Figs 3.24 and 3.25 (p177) draw exactly this. No double lines in this book, that is Elmasri's style. Diagram (f).
 
 - **Disjoint**: an entity is in at most ONE subclass. **Overlapping**: it can be in several.
 - **Total**: every superclass entity is in at least one subclass. **Partial**: some are in none.
@@ -120,7 +120,7 @@ When you DO use an attribute: when the kinds have no attributes or relationships
 
 ## 6. Categorization (union type)
 
-The reverse shape: ONE subclass that draws from SEVERAL unrelated superclasses. Circle with **u**. Diagram (g). The superclasses have different keys, so the category gets a surrogate key of its own.
+The reverse shape: ONE subclass that draws from SEVERAL unrelated superclasses. Circle with **u**. Diagram (g). The superclasses have different keys, so the category gets a surrogate key of its own. Total or partial is the letter t or p beside the line from the circle to the category, which also carries the subset arc (Fig 3.28, p180). Inheritance is **selective**: each member inherits only from the superclass it actually belongs to. The professor's Wk5 point: a **total** categorization can be redrawn as a total, disjoint specialization with the category as superclass, a **partial** one cannot.
 
 HomeRelay: PAYER is a PERSON or a COMPANY. Practice set B7: OWNER of a location is a PERSON, a BUSINESS, or a MUNICIPALITY. The colleague's proposal (OWNER with those as subclasses) is specialization, which would say every person IS an owner, every business IS an owner, and that they share one key. Wrong. A location owner is either a person or a business or a municipality that already exists for other reasons. That is categorization: OWNER is a category of those three. Partial, because most people are not owners.
 
@@ -140,11 +140,11 @@ That is the argument for Figure 2 in C1: permits are for a production at a locat
 
 ## 8. What EER CANNOT express (practice set B8, D1(b), D2(b)(c))
 
-EER can say: which things exist, what facts they carry, how they connect, min/max counts of connections, which kinds of a thing exist and whether they overlap, and which things cannot exist alone. It cannot say:
+EER can say: which things exist, what facts they carry, how they connect, min/max counts of connections, which kinds of a thing exist and whether they overlap, and which things cannot exist alone. It cannot say the four families the book lists (3.2.8, p172, repeated for EER on p184 and in the Sober case on p211): **temporal constraints**, **consistency across multiple relationship types**, **domains**, and **functions**. Learn those four names, they are the vocabulary the marker wants. The rows below are examples of each.
 
 | Rule | Why not | What you do instead |
 |---|---|---|
-| End date must be on or after start date | A rule between two attribute values. EER only names attributes. | Document it; in UML write an OCL constraint. |
+| End date must be on or after start date | **Temporal**, in the book's terms: Sober's "pick-up-date-time should always precede the drop-off-date-time" is its own example of a temporal constraint (p211). EER only names attributes. | Document it, or in UML write an OCL constraint. |
 | Permit must be requested 10 business days before the first shooting day | Cross-entity, temporal, computed. | Document it. |
 | Location manager must be a crew member hired on that production | A rule that links two different relationship types (HIRED and MANAGES). EER cardinalities only count, they do not compare. | Document it, or restructure so the rule becomes a cardinality (e.g., manager chosen from the HIRING aggregate). |
 | Reports-to must stay within the same department | Compares an attribute across the two ends of a recursive relationship. | Document; OCL `self.department = self.supervisor.department`. |
@@ -152,6 +152,7 @@ EER can say: which things exist, what facts they carry, how they connect, min/ma
 | A team cannot play itself | HOSTS and PLAYS AWAY IN are two separate relationship types; nothing in EER stops the same team appearing in both for one game. | Document; OCL `self.homeTeam <> self.awayTeam`. |
 | Domain / value constraints (rent > 0, status in {open, closed}) | EER has no domains. | Document. |
 | Derived attribute formulas | EER marks Age as derived but not how. | Document. |
+| Functions (an employee's salary, top 5 customers) | The book's fourth family: EER has no methods (p172). | UML methods, like Sober's CalcDuration (p212). |
 
 Things EER CAN express that look like rules: "every production has at least one shooting day" = 1..N written next to SHOOTING DAY (each production has 1..N shooting days). "A shooting day cannot exist without its production" = weak entity with identifying relationship. "A person can be crew on one production and performer on another" = overlapping specialization. The grader's trap from Discussion 4: if a rule CAN be drawn, draw it. "Documented outside the diagram" only earns credit for rules that truly cannot be drawn.
 
@@ -165,18 +166,22 @@ Same ideas, different drawing, and the exam may ask you to translate.
 |---|---|
 | Entity type | Class (box with name / attributes / methods) |
 | Attribute | Attribute line `- rent: Decimal` (with a type; `-` means private) |
-| Multi-valued attribute | `phoneNumbers: String[1..*]` |
-| Key | No keys in UML. Uniqueness is a constraint note or OCL. |
-| Relationship type | Association (line), optionally named |
+| Multi-valued attribute | A multiplicity on the variable: `email: String[0..4]` or `email: String[*]` (p191), or an aggregation |
+| Derived attribute | A forward slash in front: `/age` (p191) |
+| Composite attribute | Decompose into parts, or define a new domain like `Address_Domain` (p191) |
+| Key | No keys in UML. Every object gets an immutable object identifier (OID), and uniqueness of a variable is forced with OCL if needed (p190). |
+| Relationship type / relationship | Association (line), optionally named / link |
 | Cardinality min..max (look-across, next to the entity being counted) | Multiplicity at the far end (`1`, `*`, `0..1`, `1..*`), same placement, N becomes * |
 | Relationship attributes | **Association class** hung off the line with a dashed tie. Diagram (i). |
-| Weak entity | **Qualified association**: small box with the partial key on the owner's end, `Property[unitNumber] -> 0..1 Unit`, or composition |
-| Existence dependence | **Composition** (filled diamond on the owner: parts die with the whole) vs **aggregation** (hollow diamond: parts can outlive the whole). Different meaning from EER "aggregation"! |
-| Specialization | Generalization triangle, labelled `{complete, disjoint}` / `{incomplete, overlapping}` |
+| Weak entity | **Qualified association**: small box with the partial key on the owner's end, `Property[unitNumber] -> 0..1 Unit`. Book Fig 3.37 (p197): a hotel plus a room number gives **0..1** room, and a room belongs to exactly **1** hotel. Table 3.2 pairs the weak entity type with the qualified association only. |
+| (kit extra, not a Table 3.2 row) part dies with the whole | **Composition** (filled diamond on the whole's end): a part belongs to at most one composite (max 1, min 0 or 1) and is removed with it. **Shared aggregation** (hollow diamond): a part can belong to several wholes or none and survives deletion (3.4.7, p199). |
+| Specialization | Hollow triangle with the characteristics written next to it in braces, book style `{partial; overlap}` or `{total; disjoint}` (Fig 3.38, p198) |
+| Aggregation | Table 3.2 (p206) pairs EER aggregation with UML aggregation (composite/shared). See the warning below. |
+| (nothing) | Access modifiers: `-` private, `+` public, `#` protected (the class and its subclasses). Changeability: default, addOnly, frozen. Dependency: a dashed line with an arrow, a "using" relationship (p205). |
 | Ternary | n-ary diamond, or (what people really do) a class with three associations |
 | Rules EER cannot hold | **OCL** invariant: `context Lease inv: self.endDate >= self.startDate` |
 
-Watch the word collision: UML "aggregation" (hollow diamond, part-of) is NOT EER aggregation (boxing a relationship). If a question says aggregation, check which notation it is in.
+Watch the word collision: UML "aggregation" (hollow or filled diamond, part-of) is drawn nothing like EER aggregation (a box around a relationship). The book still lists them as counterparts in Table 3.2 (p206) and opens 3.4.7 with "Similar to EER, aggregation represents a composite to part relationship". So on a matching question ("UML counterpart of EER aggregation?") answer aggregation (shared or composite). On a drawing question, check which notation you are in.
 
 ---
 

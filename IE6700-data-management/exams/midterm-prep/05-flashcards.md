@@ -21,11 +21,11 @@ Built 2026-10-11. 130 cards plus 24 multiple-choice items at the end. Cover the 
 **Q:** In the file-based approach, where do the data definitions live?
 **A:** Inside each application, separately. The files hold only the data.
 
-**Q:** Name the four problems of the file-based approach.
-**A:** Duplication, inconsistency, concurrency control problems, hard integration (tight coupling of files to applications).
+**Q:** Name the problems of the file-based approach (book 1.3.1).
+**A:** Duplicate (redundant) data, inconsistent data, strong coupling between applications and data, hard concurrency control, hard and expensive integration.
 
 **Q:** When is the file-based approach acceptable?
-**A:** Single user, single application, no sharing. A lone researcher's data.
+**A:** Single user, single application, no sharing. A lone researcher's data. (Coursera framing, the book does not say this.)
 
 **Q:** In the database approach, how many copies of a data item exist?
 **A:** One. Stored centrally and managed by the DBMS.
@@ -69,7 +69,7 @@ Built 2026-10-11. 130 cards plus 24 multiple-choice items at the end. Cover the 
 **Q:** Which data model is typically NOT stored in the catalog?
 **A:** The conceptual model.
 
-**Q:** Put these in pipeline order: DBA, information architect, business user, application developer, database designer.
+**Q:** In what order does the book introduce these roles (1.4.5): DBA, information architect, business user, application developer, database designer?
 **A:** Information architect → database designer → DBA → application developer → business user.
 
 **Q:** Who designs the conceptual model?
@@ -165,7 +165,7 @@ Built 2026-10-11. 130 cards plus 24 multiple-choice items at the end. Cover the 
 **A:** Readable by business users, formal enough for designers, graphical, flexible, DBMS-independent.
 
 **Q:** Which mapping can lose semantics, and what do you do about it?
-**A:** Conceptual to logical. Document the loss for developers.
+**A:** Conceptual to logical is the main case, and the book says the same of logical to internal (p151). Semantics can also be added. Document every loss and follow it up in application code.
 
 **Q:** In which phase is the DDL generated and loaded into the catalog?
 **A:** Physical design.
@@ -210,7 +210,7 @@ Built 2026-10-11. 130 cards plus 24 multiple-choice items at the end. Cover the 
 **A:** The number of entity types taking part: unary (1), binary (2), ternary (3).
 
 **Q:** What are roles and when are they required?
-**A:** The part each entity plays in the relationship. Required for unary relationships (supervisor vs supervisee).
+**A:** The directions in which a relationship type can be read (supplies / is supplied by). The book names them on any relationship type. They are essential on a unary relationship (supervises vs supervised by), where both lines touch the same box.
 
 **Q:** What does cardinality min = 0 mean?
 **A:** Optional participation. The entity may take part in no relationship instance.
@@ -231,7 +231,7 @@ Built 2026-10-11. 130 cards plus 24 multiple-choice items at the end. Cover the 
 **A:** An entity type with no key of its own; it borrows part of its key from its owner via an identifying relationship. Example: ROOM keyed by building + room number.
 
 **Q:** Define existence dependency.
-**A:** An entity must take part in exactly one instance of a relationship, e.g. every employee belongs to exactly one department.
+**A:** Minimum cardinality 1: the entity must always be connected to at least one other entity through that relationship type. The book calls it total participation or existence dependency (p161). Example: a purchase order and its supplier (p165).
 
 **Q:** Complete the sentence: a weak entity is always ___, but an ___ entity is not always weak.
 **A:** existence dependent; existence-dependent.
@@ -262,7 +262,7 @@ Built 2026-10-11. 130 cards plus 24 multiple-choice items at the end. Cover the 
 **A:** Whether every superclass entity must be in at least one subclass: total (must) or partial (may be in none).
 
 **Q:** How is "total" drawn?
-**A:** Double line from superclass to the circle (or the letter "t").
+**A:** The letter "t" beside the line from the superclass to the circle (Lemahieu Fig 3.25). Partial = "p". Double lines are Elmasri's notation, not this course's.
 
 **Q:** The reading's ARTIST → SINGER, ACTOR example: which constraints?
 **A:** Overlapping and partial.
@@ -297,7 +297,7 @@ Built 2026-10-11. 130 cards plus 24 multiple-choice items at the end. Cover the 
 **Q:** When do you need aggregation?
 **A:** When something must relate to the pair (or triple) as a unit, e.g. a CONTRACT that covers a consultant's PARTICIPATION on a project.
 
-**Q:** EER class, object, variable, method: the ER equivalents?
+**Q:** UML class, object, variable, method: the EER equivalents?
 **A:** Entity type, entity, attribute type, none.
 
 **Q:** UML association and link: the ER equivalents?
@@ -322,13 +322,13 @@ Built 2026-10-11. 130 cards plus 24 multiple-choice items at the end. Cover the 
 **A:** No. Objects have their own identity.
 
 **Q:** What happens to composite attributes in UML?
-**A:** Usually decomposed into separate variables.
+**A:** Two options (p191): decompose into separate variables, or define a new domain (e.g. Address_Domain).
 
 **Q:** What is navigability?
 **A:** Whether an association can be traversed one way (unidirectional) or both ways (bidirectional).
 
 **Q:** Hollow diamond vs filled diamond in UML.
-**A:** Hollow = shared aggregation (loose, part can belong to several or none). Filled = composition (part belongs to exactly one, dies with it).
+**A:** Hollow = shared aggregation (loose, part can belong to several wholes or none, survives deletion). Filled = composition (part belongs to at most one composite, max 1 and min 0 or 1, removed with the composite).
 
 **Q:** Which EER construct has no UML equivalent?
 **A:** Categorization.
@@ -343,22 +343,22 @@ Built 2026-10-11. 130 cards plus 24 multiple-choice items at the end. Cover the 
 **A:** Variables accessed only through methods (getters, setters); information hiding.
 
 **Q:** What are the UML changeability properties?
-**A:** Frozen (cannot change after creation) and addOnly (values can be added but not removed).
+**A:** Default (any edit), addOnly (values or links can be added, not removed) and frozen (no change once set).
 
 **Q:** How is a dependency drawn in UML?
-**A:** A dashed arrow from the dependent class to the class it depends on.
+**A:** A dashed line (drawn with an arrow) from the class that uses to the class it uses. A "using" relationship (p205).
 
 **Q:** Can two classes have more than one association between them in UML?
 **A:** Yes.
 
 **Q:** Name three things EER cannot express that must be documented.
-**A:** Numeric limits beyond 1 or N, temporal rules, rules spanning several relationships (e.g. the manager must be hired on that production).
+**A:** The book's four: temporal constraints, consistency across multiple relationship types (e.g. the manager must be hired on that production), domains, and functions. Also any count other than 0, 1 or N.
 
 **Q:** Which of these can EER express: "every production has at least one shooting day"?
 **A:** Yes, a minimum of 1 next to SHOOTING DAY (look-across: each production has 1..N shooting days).
 
 **Q:** Which of these can EER express: "end date must be on or after start date"?
-**A:** No. It is a constraint between two attribute values. Document it (or OCL in UML).
+**A:** No. The book files this as a temporal constraint (Sober's pick-up before drop-off, p211). Document it (or OCL in UML).
 
 ---
 
@@ -404,7 +404,7 @@ Built 2026-10-11. 130 cards plus 24 multiple-choice items at the end. Cover the 
 **A:** Define, Measure, Analyze, Improve.
 
 **Q:** Data owner vs data steward.
-**A:** Owner has final authority on access and usage. Steward is the data quality expert who runs checks and starts corrective measures.
+**A:** Owner has final authority on access and usage, and fills in or corrects the value. Steward is the data quality expert who runs checks and starts corrective and preventive measures, but does not correct data personally.
 
 **Q:** Information architect vs database designer.
 **A:** Architect builds the conceptual model and bridges business and IT. Designer translates it to logical and internal models and sets naming conventions.
@@ -479,12 +479,12 @@ Built 2026-10-11. 130 cards plus 24 multiple-choice items at the end. Cover the 
    D. Graph
    **Answer: C.**
 
-10. The step in database design that can lose semantics is:
-    A. Requirements to conceptual
-    B. Conceptual to logical
-    C. Logical to physical
-    D. Physical to catalog
-    **Answer: B.**
+10. Which statement about semantics in database design is correct?
+    A. Only requirements analysis can lose semantics
+    B. Mapping the conceptual model to a logical model can lose semantics, and the loss must be documented
+    C. Mapping never loses semantics if the EER model is correct
+    D. Lost semantics are stored automatically in the catalog
+    **Answer: B.** (Rewritten 2026-10-25: the old version offered "logical to physical" as a wrong option, but the book says that step can lose or add semantics too, p151.)
 
 11. "Age" computed from "date of birth" is a:
     A. Composite attribute
@@ -500,12 +500,12 @@ Built 2026-10-11. 130 cards plus 24 multiple-choice items at the end. Cover the 
     D. Identifying
     **Answer: C.**
 
-13. In Lemahieu notation, "0..N" next to CUSTOMER on the PLACES relationship with ORDER means:
+13. In Lemahieu notation, "0..N" next to ORDER on the PLACES relationship with CUSTOMER means:
     A. An order can have 0 to N customers
     B. A customer places 0 to N orders
     C. A customer must place at least one order
     D. An order belongs to at most N customers
-    **Answer: B.**
+    **Answer: B.** Look across from CUSTOMER: each customer has 0..N orders. (Corrected 2026-10-25: the stem used to put the 0..N next to CUSTOMER, which under look-across would mean option A.)
 
 14. Which statement is correct?
     A. Every existence-dependent entity type is weak

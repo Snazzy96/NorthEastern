@@ -27,7 +27,7 @@ c.attr("Address", 4.0, 4.9, "PROPERTY")
 c.attr("UnitNumber", 8.2, 4.9, "UNIT", partial=True)
 c.attr("Bedrooms", 11.2, 4.9, "UNIT")
 c.attr("Rent", 9.5, 1.1, "UNIT")
-c.save("b_weak_entity.png", note="Unit 2B exists in many buildings, so UnitNumber only identifies a unit INSIDE its property: partial key (dashed underline). "
+c.save("b_weak_entity.png", note="Unit 2B exists in many buildings, so UnitNumber only identifies a unit INSIDE its property: partial key (SOLID underline; the borrowed PropertyID, if drawn on UNIT, gets the dashed underline). "
        "Read across: the 1..1 next to PROPERTY says each unit has exactly one property; the 1..N next to UNIT says each property has one or more units. Weak entity check: the 1..1 sits next to the OWNER.")
 
 # ---------- (c) recursive relationship with roles ----------

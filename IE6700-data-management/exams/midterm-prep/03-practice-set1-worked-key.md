@@ -87,7 +87,7 @@ The lecture notation only allows minimums of 0 or 1 and maximums of 1 or N. No 2
 
 ### B1 Department: attribute or entity type?
 
-**Answer (recommended).** An entity type, DEPARTMENT, with CREW MEMBER `1..1  BELONGS TO  0..N` DEPARTMENT (a crew member belongs to exactly one department, a department has 0..N crew members).
+**Answer (recommended).** An entity type, DEPARTMENT, with CREW MEMBER `0..N  BELONGS TO  1..1` DEPARTMENT. The 1..1 next to DEPARTMENT: a crew member belongs to exactly one department. The 0..N next to CREW MEMBER: a department has 0..N crew members. (Corrected 2026-10-25, the two numbers used to sit on the wrong sides.)
 
 **Justification.** The scenario uses departments as things in their own right, not just labels: the reporting rule is scoped "in the same department," and "heads of department" exist, which is a relationship between a department and one crew member. If department were only an attribute, "head of department" would have nowhere to live, and the same department name could be spelled three ways across crew members. Per the HW1 lesson (supervisor was marked down for being an attribute): when something is *assigned*, has its own facts, or is referred to by other rules, it is an entity.
 
@@ -178,7 +178,7 @@ The lecture notation only allows minimums of 0 or 1 and maximums of 1 or N. No 2
 
 **Evaluation of the proposal.** OWNER with subclasses PERSON, BUSINESS, MUNICIPALITY is the wrong construct. Specialization means "every subclass instance *is an* OWNER and inherits OWNER's key and attributes." But a person, a business and a municipality share no common identifier (person number vs business number vs municipality name) and almost no common attributes, and PERSON already exists elsewhere in the model with its own key. Worse, specialization would say every person is an owner, which is false. The three are different kinds of thing that happen to play the same role.
 
-**Right construct: categorization (union type).** OWNER is a **category** of PERSON, BUSINESS and MUNICIPALITY: circle with `u`, lines from each superclass to the circle, line from the circle to OWNER with the subset arc on the OWNER side. **Partial** (single line) because not every person, business or municipality owns a location. Then `LOCATION 0..N  OWNED BY  1..1 OWNER`: a location has exactly one owner, an owner owns zero or more locations. Note MUNICIPALITY is needed as an entity type anyway because it issues permits.
+**Right construct: categorization (union type).** OWNER is a **category** of PERSON, BUSINESS and MUNICIPALITY: circle with `u`, lines from each superclass to the circle, line from the circle to OWNER with the subset arc on the OWNER side. **Partial** (the letter p beside the line from the circle to OWNER, Lemahieu Fig 3.28, p180) because not every person, business or municipality owns a location. Then `LOCATION 0..N  OWNED BY  1..1 OWNER`: a location has exactly one owner, an owner owns zero or more locations. Note MUNICIPALITY is needed as an entity type anyway because it issues permits.
 
 **Likely wrong answer.** Three optional relationship types from LOCATION (OWNED BY PERSON 0..1, OWNED BY BUSINESS 0..1, OWNED BY MUNICIPALITY 0..1). Works but cannot force "exactly one of the three," so a location could have no owner or two. Say why the category is better.
 
@@ -189,8 +189,8 @@ The lecture notation only allows minimums of 0 or 1 and maximums of 1 or N. No 2
 | # | Rule | Can it be expressed? | How, or why not |
 |---|---|---|---|
 | 1 | Every production has at least one shooting day | **Yes** | Minimum cardinality 1: `1..N` next to SHOOTING DAY on PLANS (B4). |
-| 2 | A permit's end date must be on or after its start date | **No** | A comparison between two attribute values of one entity. EER has no attribute-level constraints or domains (slide 31). Document it, or use OCL on a UML diagram. |
-| 3 | The location manager must be a crew member hired on that production | **No, not directly** | It links two different relationship types (MANAGES AT and HIRED ON). EER cannot constrain one relationship by another. Closest: aggregate HIRED ON into HIRE and make the location manager a relationship from SHOOT to HIRE instead of to CREW MEMBER; then the manager is by construction a hire on some production, though still not necessarily *that* production without a further rule. |
+| 2 | A permit's end date must be on or after its start date | **No** | A comparison between two dates of one entity. The book calls this kind of rule a **temporal constraint** (Sober: pick-up must precede drop-off, p211), and EER cannot model temporal constraints. Document it, or use OCL on a UML diagram. |
+| 3 | The location manager must be a crew member hired on that production | **No, not directly** | It links two different relationship types (MANAGES AT and HIRED ON). EER cannot constrain one relationship by another (the book's "consistency across multiple relationship types", p172). Closest: aggregate HIRED ON into HIRE and make the location manager a relationship from SHOOT to HIRE instead of to CREW MEMBER; then the manager is by construction a hire on some production, though still not necessarily *that* production without a further rule. |
 | 4 | A person can be crew on one production and performer on another | **Yes** | Overlapping specialization (`o` in the circle) of PERSON into CREW MEMBER and PERFORMER (B6). |
 | 5 | Permit requested at least ten business days before the first shooting day at that location | **No** | Arithmetic on dates across two entity types plus a business calendar. Far outside EER. Business rule, application logic, or OCL. |
 | 6 | A shooting day cannot exist without its production | **Yes** | Weak entity type with identifying relationship (B4), or more minimally, `1..1` next to PRODUCTION on PLANS (existence dependency). Either is accepted; the weak entity is the stronger statement because it also says the day is *identified* by its production. |
@@ -252,9 +252,11 @@ The lecture notation only allows minimums of 0 or 1 and maximums of 1 or N. No 2
 
 **(b) Two mismatches and fixes** (diagram `set1_d1_corrected.png`).
 1. **LEADS.** `1..1` next to TOUR DATE means one guide leads exactly one tour date. Scenario: "guides lead many tour dates over a season." Fix: `0..N` next to TOUR DATE (a guide leads zero or more dates; zero covers a new guide). Keep `1..1` next to GUIDE (each tour date has exactly one guide), which matches "each tour date is led by one guide."
-2. **Redundant `tour code` on TOUR DATE.** It is drawn dashed (derived), but a weak entity already receives its owner's key through the identifying relationship SCHEDULED. Storing it again on TOUR DATE is redundant and can disagree with the relationship. Fix: remove it; the key of TOUR DATE is tour code (via SCHEDULED) + date.
+2. **`tasting fee` hangs off WINERY.** In the PDF figure the tasting fee ellipse is attached to WINERY, not to VISITS. The scenario says "each tour negotiates its own tasting fee with every winery it visits", so the fee is a fact about the (tour, winery) pair. On WINERY, one winery could only have one fee for every tour. Fix: move tasting fee onto the VISITS diamond, next to stop order.
 
-Other defensible findings if Alex spots them: `price` on TOUR assumes every date of a tour has the same price (scenario is silent, so "cannot tell," not a mismatch); `tasting fee` on VISITS is *correct* because the fee is "per tour per winery" (good check question: students often move it to WINERY).
+   (Corrected 2026-10-25. This key used to call `tour code` on TOUR DATE a redundant derived attribute. Look again at the PDF: it is a plain ellipse with a DASHED underline, which is exactly how Lemahieu draws the owner's key borrowed onto a weak entity (p165) and how the professor's Wk4 slide 3 draws OrderID on the order line. GOAL in Figure 4 shows `game number` the same way. It is correct notation, not a mismatch. Our text transcription `../midterm-practice-set1.md` also put tasting fee on VISITS, now fixed.)
+
+Other defensible findings if Alex spots them: `price` on TOUR assumes every date of a tour has the same price (the scenario is silent, so "cannot tell," not a mismatch). Good check question: "Where should tasting fee live, and why is WINERY wrong?"
 
 **(c) Age for the 65+ discount.** A **derived attribute** (dashed oval) named `age` on **INDIVIDUAL**, computed from `date of birth`. Not on CUSTOMER: a corporate customer has no age, so it would be null for half the superclass. Not stored: it changes daily and would drift from the birth date.
 
@@ -287,5 +289,6 @@ Other defensible findings if Alex spots them: `price` on TOUR assumes every date
 
 ## Reconciliation log
 
+- 2026-10-25: audited against the textbook PDF and the professor's slides, see `AUDIT-2026-10-25.md` (B1 cardinality sides, B7 partial notation, B8 rule 2 wording, D1(b) second mismatch).
 - Professor's key received: (date)
 - Disagreements found: (list, and which side was right)

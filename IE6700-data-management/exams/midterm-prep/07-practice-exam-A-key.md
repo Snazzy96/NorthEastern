@@ -66,7 +66,7 @@ The three binaries would store:
 - store receives item: (Gangnam, beans), (Gangnam, oat milk), (Hongdae, beans)
 - supplier supplies item: (Busan Beans, beans), (Busan Beans, oat milk), (Seoul Dairy, oat milk)
 From these you can see that Busan Beans delivers to Gangnam, that Gangnam receives oat milk, and that Busan Beans supplies oat milk. You cannot tell whether Busan Beans' oat milk went to Gangnam or whether Gangnam's oat milk came from Seoul Dairy, and there is nowhere to put a quantity. The fact is three-way; splitting it into pairs loses it.
-**(b) Answer.** DELIVERY is already an entity type that ties supplier and store together (1..1 to each). So model contents as a binary M:N between DELIVERY and ITEM: DELIVERY 1..N CONTAINS 0..N ITEM, with quantity on CONTAINS. Cardinalities: next to ITEM 1..N (a delivery contains at least one item), next to DELIVERY 0..N (an item may appear in no deliveries yet). Equivalent alternative: a ternary SUPPLIER-STORE-ITEM with quantity, PK of all three, but then two deliveries of the same item from the same supplier to the same store on different days collapse, so the DELIVERY route is better.
+**(b) Answer.** DELIVERY is already an entity type that ties supplier and store together (1..1 to each). So model contents as a binary M:N between DELIVERY and ITEM: DELIVERY 0..N CONTAINS 1..N ITEM, with quantity on CONTAINS. (Corrected 2026-10-25: the inline numbers used to be swapped and contradicted the next sentence.) Cardinalities: next to ITEM 1..N (a delivery contains at least one item), next to DELIVERY 0..N (an item may appear in no deliveries yet). Equivalent alternative: a ternary SUPPLIER-STORE-ITEM with quantity, PK of all three, but then two deliveries of the same item from the same supplier to the same store on different days collapse, so the DELIVERY route is better.
 **Common wrong answer.** Drawing the ternary and stopping. The marker wants you to notice the scenario already gives you a delivery number, which turns the ternary into a strong entity plus an M:N.
 
 ### B6 Baristas and managers
@@ -80,10 +80,10 @@ Overlapping because Ji-woo is both a manager and a barista at once (and the scen
 |---|---|---|---|
 | 1 | Every store carries at least one item | Yes | Minimum cardinality 1 next to ITEM on CARRIES (1..N) |
 | 2 | Store price not below base price | No | A comparison between two attribute values; EER has no constraint language. Document it (or OCL in UML). |
-| 3 | Mentor at the same store | No | A constraint across two relationship types (MENTORS and the barista's store). EER cannot say that two paths must agree. |
+| 3 | Mentor at the same store | No | A constraint across two relationship types (MENTORS and the barista's store), the book's "consistency across multiple relationship types" (p172). EER cannot say that two paths must agree. |
 | 4 | A manager may also work barista shifts | Yes | Overlapping specialization (o) of STAFF into BARISTA and MANAGER |
 | 5 | A shift cannot exist without its store | Yes | Weak entity type with identifying relationship, minimum 1 next to STORE |
-| 6 | At most six shifts a week | No | A numeric limit other than 1 or N, and time-windowed. Cardinalities only express 0, 1 and N. |
+| 6 | At most six shifts a week | No | A numeric limit other than 1 or N, and time-windowed (a temporal constraint). Cardinalities only express 0, 1 and N. |
 | 7 | Franchisee is a person or a company, never both | Yes | Categorization (union type): FRANCHISEE as a category of PERSON and COMPANY; an instance belongs to exactly one superclass |
 
 **Common wrong answer.** Trying to express 2 or 6 with cardinalities. Anything that compares values or counts beyond N is out of reach, and saying so clearly is the mark.
@@ -121,7 +121,7 @@ When the teammate would be right: if franchisees were a closed list with no attr
 
 ### D1(b) Two mismatches
 1. **ENDS AT is 1..1 next to STATION**, so every rental must have an end station. The description says a rental in progress has none. Correct: 0..1 next to STATION on ENDS AT (and end time becomes optional).
-2. **SERVICE has no link to a mechanic.** The description says each service record notes the mechanic. Correct: add MECHANIC (or a MECHANIC subclass of a STAFF entity type) and a relationship SERVICE 1..1 PERFORMED BY 0..N MECHANIC. A third acceptable find: the description says every bike is docked when not on rental, but 0..1 allows a bike to be neither docked nor rented; the model cannot enforce "docked unless rented" (see 5 above), so note it as a documented rule.
+2. **SERVICE has no link to a mechanic.** The description says each service record notes the mechanic. Correct: add MECHANIC (or a MECHANIC subclass of a STAFF entity type) and a relationship SERVICE 0..N PERFORMED BY 1..1 MECHANIC (the 1..1 next to MECHANIC: each service has exactly one mechanic. The 0..N next to SERVICE: a mechanic does zero or more services). Corrected 2026-10-25, the numbers used to be on the wrong sides. A third acceptable find: the description says every bike is docked when not on rental, but 0..1 allows a bike to be neither docked nor rented; the model cannot enforce "docked unless rented" (see 5 above), so note it as a documented rule.
 **Common wrong answer.** Listing things that are merely missing (no address on STATION) rather than contradictions with the stated way the business works.
 
 ### D1(c) Duration
@@ -133,7 +133,7 @@ When the teammate would be right: if franchisees were a closed list with no attr
 ## Part E
 
 ### E1(a) Mapping Figure 4
-Specialization option: **option a, separate tables for STAFF, BARISTA and MANAGER with the subclass PK as FK to STAFF**, because the specialization is overlapping and partial (so option b, subclass tables only, is invalid: trainees have no subclass) and both subclasses have their own relationships hanging off them (MENTORS on BARISTA, MANAGED BY on MANAGER), which need a table to reference. Option d (one table with two flags) would work but puts MENTORS' FK on a row that might not be a barista.
+Specialization option: **option 1 (book 6.4.1, p347): a relation for STAFF and one each for BARISTA and MANAGER, with the subclass PK also the FK to STAFF**. Why: the specialization is overlapping and partial, which option 1 handles directly (p348), and both subclasses have their own relationships (MENTORS on BARISTA, MANAGED BY on MANAGER) that need a relation to point at. Option 2 (subclass relations only) is out because it only works for a total specialization, and trainees belong to no subclass. Option 3 (one STAFF relation with a discipline attribute) would work too, but MENTORS' FK could then point at a row that is not a barista.
 
 ```
 STAFF       (__staff_number__, name, date_of_birth, street, city, postcode)
@@ -146,13 +146,13 @@ WORKS       (__staff_number__ FK->STAFF, __store_code__, __date__, __slot__ FK->
 ITEM        (__item_code__, name, base_price)
 CARRIES     (__store_code__ FK->STORE, __item_code__ FK->ITEM, store_price)
 ```
-Notes the marker wants to see: phone numbers to their own table (multi-valued); SHIFT PK is owner key plus partial key (weak); WORKS and CARRIES are M:N bridge tables with composite PKs and the relationship attribute on them; MANAGED BY is 1:1 so no table, FK on the side with 1..1 (STORE needs exactly one manager) and UNIQUE because a manager runs at most one store; MENTORS is 1:N unary so a nullable self-referencing FK on BARISTA.
+Notes the marker wants to see: phone numbers to their own table (multi-valued); SHIFT PK is owner key plus partial key (weak); WORKS and CARRIES are M:N bridge tables with composite PKs and the relationship attribute on them; MANAGED BY is 1:1 so no table, the FK goes NOT NULL in the existence-dependent relation STORE (it needs exactly one manager), and UNIQUE is the SQL way to keep a manager to at most one store (the book's PK/FK mapping counts that max as lost, see E1(b)); MENTORS is 1:N unary so a nullable self-referencing FK on BARISTA.
 **Common wrong answer.** Making a MANAGED_BY table (1:1 does not need one); putting store_price on ITEM (then every store charges the same); forgetting the composite FK from WORKS to SHIFT has three columns.
 
 ### E1(b) Constraints the keys cannot enforce
 - **1..N next to ITEM on CARRIES** (every store carries at least one item): a minimum on the "many" side of an M:N is not enforceable by PK/FK; the diagram carries it in the min cardinality. Same for 1..N on WORKS (every shift has at least one worker).
-- **The o in the specialization and the p**: PK/FK cannot stop a staff_number appearing in neither or both subclass tables; the circle carries the overlap rule, and the total/partial letter the completeness rule.
-- Also acceptable: "a manager who is between stores" is allowed by the nullable side, but "a manager runs at most one store" needs the UNIQUE, which is a key constraint and so is enforceable; do not list it.
+- **0..1 next to STORE on MANAGED BY** (a manager runs at most one store): with manager_number on STORE, nothing stops one manager number appearing on two store rows. The book counts this max as lost in a 1:1 mapping (3 of 4 cardinalities kept, p329). Adding UNIQUE fixes it in SQL, so say both: lost under the book's PK/FK mapping, recoverable with UNIQUE.
+- Do NOT list the o and p of the specialization. Option 1 already allows a staff member in both subclass relations (overlap) or in neither (partial), which is exactly what o and p say. What option 1 cannot enforce is d and t, and Figure 4 has neither. (Corrected 2026-10-25, this bullet used to list o and p as lost.)
 
 ### E2 Normalizing SHIFT_PAY
 PK: (staff_number, store_code, shift_date, slot).
@@ -179,11 +179,11 @@ pay is dropped and computed (hours times the rate reached through STAFF to CERT)
 
 ## Part F
 
-**F1.** Physical data independence: the internal (physical) schema changed, the conceptual schema did not, so the external views the dashboards use are untouched. The conceptual layer in the middle is what insulates them.
+**F1.** Physical data independence (1.5.1, p84): the internal data model changed, so neither the applications, the views nor the logical data model had to change. It works because the DBMS provides an interface between the logical and internal data models, so the conceptual/logical layer in the middle shields everything above it.
 
-**F2.** Logical data independence: the conceptual schema changed (a column added) and the external schema (the view the app reads) did not need to. Harder to achieve than F1 because a conceptual change can ripple into views; F1 only crosses the internal-to-conceptual boundary.
+**F2.** Logical data independence: the conceptual/logical layer changed (a column added) and the app, which reads a view in the external layer, was minimally affected. The views act as "a protective shield" (p84), backed by an interface between the conceptual/logical and external layers. Difference from F1: F1 changes the internal layer, F2 changes the conceptual/logical layer. (Other textbooks add that logical independence is harder to achieve. Lemahieu does not say so, so do not claim it as the book's point.)
 
-**F3.** Accuracy: a store's address recorded as the old location after a move. Completeness: a delivery row with no invoice total. Consistency: the master menu says base price 4,500 won and a store's CARRIES row says 4,500 but the receipt system says 4,800; or the same supplier spelled two ways in two tables.
+**F3.** Accuracy: a store's phone number typed with a wrong digit, or a delivered quantity entered as 200 instead of 20 (a wrong value). Do not use an out-of-date address here: the book (p243) says an obsolete address usually turns out to be a timeliness problem after root-cause analysis. Completeness: a delivery row with no invoice total. Consistency: the master menu says base price 4,500 won and a store's CARRIES row says 4,500 but the receipt system says 4,800; or the same supplier spelled two ways in two tables.
 
 **F4.** Metadata: data about the data (table definitions, data types, constraints, views, users and privileges, statistics). Held in the DBMS catalog so that every application sees one definition, integrity rules are enforced centrally rather than re-coded in each program, and the DBMS can optimise and secure access using it. This is the file-based versus database difference from Module 1.
 

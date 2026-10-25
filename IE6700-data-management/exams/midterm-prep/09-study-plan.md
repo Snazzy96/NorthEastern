@@ -1,5 +1,7 @@
 # Midterm Study Plan, Oct 12 to Nov 2 (KST)
 
+> Superseded by 11-final-week-plan.md (2026-10-25)
+
 Budget: about 1 hour on weekdays, 2 to 3 hours on one weekend day. Roughly 22 hours total. Coursework for Modules 6, 7 and 8 continues in parallel and counts as study, since all three are on the exam.
 
 Rule: every session ends with a 5-minute flashcard drill from `05-flashcards.md`, 70% current topic, 30% older material.

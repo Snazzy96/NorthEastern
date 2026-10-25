@@ -46,8 +46,8 @@ Not drawn, on purpose: LANDLORD WORKS_WITH VENDOR (M:N with Preferred and Since)
 
 - Each entity type is a class, with typed attributes and no keys (uniqueness is a note).
 - Multiplicities sit at the **far end**, which is the same place as the look-across EER numbers, so nothing moves. Next to Property on the owns line you read how many properties one landlord has (1..*). Next to Landlord you read how many landlords one property has (1).
-- The two weak entities become **qualified associations** (Property[unitNumber], Ticket[seqNo]) drawn with **composition** diamonds, because a unit dies with its property and a message with its ticket.
-- The specialization becomes a generalization triangle labelled {incomplete, overlapping}.
+- The two weak entities become **qualified associations** (Property[unitNumber], Ticket[seqNo]) drawn with **composition** diamonds, because a unit dies with its property and a message with its ticket. (Book Table 3.2 pairs a weak entity type with the qualified association only. The composition diamond is our extra.)
+- The specialization becomes a generalization triangle labelled {partial; overlap}, the book's label style (Fig 3.38).
 - The ternary becomes an Assignment class with three associations. UML can draw an n-ary diamond, but a class is what people use, and it makes the assignedOn attribute obvious.
 - The rules EER could not hold are **OCL invariants** in the note box.
 
