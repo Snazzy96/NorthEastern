@@ -137,7 +137,6 @@ Done: Disc 4 initial post (on time), HW #1 fully built, 6600 Labs 4 + 5 built, M
 - [x] Coursera AYL 6700 M4 EER 100%, UML 100%; 6600 M4 90% ✅ 2026-10-05. Still open: Week 5: 6700 Quiz #2 (Canvas, 14 min closed book) + 4 AYL, 6600 M5 AYL.
 
 ### Topics to Revisit (Fall)
-- (none yet)
 - **6700 normal forms on a whole model (Quiz #3 Q6 miss, 2026-10-25):** BOOK(ISBN,...,publishername) with "a book can have multiple publishers" assumption. Practice judging 1NF/2NF/3NF when the stated assumptions clash with the keys. Midterm-relevant.
 
 ---
