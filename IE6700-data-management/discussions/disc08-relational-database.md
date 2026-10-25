@@ -1,0 +1,12 @@
+I'd build Sober's database straight from my Module 7 relational model, with one CREATE TABLE per relation in the order the foreign keys need: CUSTOMER and CAR first, then RIDE and its two subclasses, then SHARED_RIDE_CUSTOMER and ACCIDENT.
+
+For data types, the IDs are simple. Customer ID, car ID, and ride number are INT, since they're internal numbers that never need letters, and accident number is a SMALLINT because it only counts within one car. Names and locations are VARCHAR since their length varies, pick-up and drop-off times are DATETIME, and the registration date is a DATE. Distance is DECIMAL(6,2) in kilometers, and every fee, including the negotiated fee on SHARED_RIDE_CUSTOMER, is DECIMAL(8,2). I'd stay away from FLOAT for money, since it can't store some cent values exactly. Number of passengers is a SMALLINT, and duration isn't stored at all, it's derived from the two times.
+
+The constraints come from the cardinalities and the business rules. Every primary key is NOT NULL because of entity integrity, and each "exactly one" becomes a NOT NULL foreign key: RIDE.car ID, RIDE_HAILING.lead customer ID, and ACCIDENT.car ID. ACCIDENT.ride number allows NULL, since a car can get hit between rides. CHECK constraints cover the rules that live on one row: passengers BETWEEN 1 AND 6, request type IN ('app', 'hand-wave'), car type IN ('sober', 'private'), fees and distance above zero, and drop-off after pick-up. Since I collapsed CAR into one table, I'd add CHECK (car type = 'sober' OR owner ID IS NOT NULL) so every private car has an owner. MySQL doesn't support CREATE DOMAIN, so those value lists have to sit in CHECK constraints instead (Lemahieu et al., 2018). For the car foreign keys in RIDE and ACCIDENT I'd use ON DELETE RESTRICT, so retiring a car can't wipe out its ride and accident history, and ON UPDATE CASCADE so a renumbered car keeps that history.
+
+What still needs a trigger or application code is anything that counts rows, like the ten-passenger cap on a shared ride, at least one customer per shared ride, and the tree after a customer's 20th shared ride.
+
+Did anyone use CHAR for the IDs instead, like the CHAR(4) supplier number in the textbook example?
+
+Reference
+Lemahieu, W., vanden Broucke, S., & Baesens, B. (2018). Principles of database management: The practical guide to storing, managing and analyzing big and small data. Cambridge University Press.
