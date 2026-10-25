@@ -1,6 +1,6 @@
 # DADS 6700 Midterm Prep Kit
 
-**Exam:** Module 8 Midterm. Due **Mon Nov 2, 12:59 pm KST** (Sun Nov 1, 11:59 pm ET). 15% of grade. Proctored: Respondus LockDown Browser + webcam. Closed book, closed notes, no AI, no second screen. Covers Modules 1 through 8.
+**Exam:** Module 8 Midterm. Due **Mon Nov 2, 1:59 pm KST** (Sun Nov 1, 11:59 pm ET, US DST ends that day). 15% of grade. Proctored: Respondus LockDown Browser + webcam (Tech Check passed 2026-10-25). Closed book, closed notes, BUT a cheat sheet of 2 A4 sheets, both sides, is allowed. 8 written questions, 120 min, one attempt. Covers **Modules 1 through 7, NO SQL** (announcement 2026-10-20). **Final-week plan: `11-final-week-plan.md`.**
 
 **What the exam looks like (from the professor's Practice Set 1):** one business scenario, then four kinds of question: read a diagram and say what it allows, classify attributes, build a small piece of a model by hand, and evaluate a colleague's proposal. Every answer needs a justification pointing at the scenario or the diagram. "An answer with no justification scores nothing, even if the conclusion is correct."
 
