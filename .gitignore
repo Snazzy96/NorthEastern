@@ -35,3 +35,5 @@ node_modules/
 
 # Local-only source materials (textbooks, papers, slides) — copyright reasons
 .source-materials/
+IE6700-data-management/readings/Lemahieu-Principles-of-Database-Management-2018.pdf
+IE6700-data-management/readings/lemahieu-ch*-text.txt
