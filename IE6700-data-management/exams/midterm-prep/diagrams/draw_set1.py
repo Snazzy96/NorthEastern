@@ -50,7 +50,7 @@ def category(c, supers, sub, x, y, total=False):
     # Lemahieu Fig 3.28: single line plus the letter t or p beside it (no double line)
     c.ax.plot([a[0], b[0]], [a[1], b[1]], color="black", lw=1.3, zorder=1)
     c.ax.text((a[0] + b[0]) / 2 + 0.25, (a[1] + b[1]) / 2, "t" if total else "p", fontsize=c.fs, zorder=4)
-    c._subset_mark(a, b, frac=0.6)
+    c._subset_mark(b, a, frac=0.4)  # opens toward the union circle (Lemahieu Fig 3.28)
 
 
 # ---------------- B2 hiring ----------------

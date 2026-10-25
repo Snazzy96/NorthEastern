@@ -116,13 +116,13 @@ class Canvas:
         for s in subs:
             a = self._edge("_spec_%s" % sup, self.center(s)); b = self._edge(s, (x, y))
             self.ax.plot([a[0], b[0]], [a[1], b[1]], color="black", lw=1.3, zorder=1)
-            self._subset_mark(a, b)
+            self._subset_mark(b, a, frac=0.45)  # arc opens toward the superclass circle (Lemahieu Fig 3.24)
 
     def spec_single(self, sup, sub, total=False, label_side=1):
         """One-subclass specialization (as in the EMPLOYEE/MANAGER slide): line + subset arc + t/p."""
         a = self._edge(sup, self.center(sub)); b = self._edge(sub, self.center(sup))
         self.ax.plot([a[0], b[0]], [a[1], b[1]], color="black", lw=1.3, zorder=1)
-        self._subset_mark(a, b, frac=0.5)
+        self._subset_mark(b, a, frac=0.5)  # arc opens toward the superclass (Lemahieu Fig 3.24)
         self._label_near(a, b, "t" if total else "p", math.hypot(b[0] - a[0], b[1] - a[1]) * 0.5, 0.35 * label_side, color="black", bold=False)
 
     # ---------- UML ----------
