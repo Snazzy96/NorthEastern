@@ -1,6 +1,6 @@
 # Practice Set 1: TUTOR'S WORKED KEY (Coastline Film Services, Valley Vines, Minor Hockey)
 
-> **Not for Alex to read before attempting.** This is Claude's key for running tutor sessions. The professor's official key is coming "in a few days"; reconcile against it when it lands and fix anything here that disagrees. Questions: `../midterm-practice-set1.md`. Diagrams: `diagrams/set1_*.png`.
+> **Not for Alex to read before attempting.** This is Claude's key for running tutor sessions. Reconciled against the professor's official key on 2026-10-26 (`official-practice-set1-solutions.pdf`), see the log at the bottom. Questions: `../midterm-practice-set1.md`. Diagrams: `diagrams/set1_*.png`.
 
 ## Read this first: the cardinality convention in this course
 
@@ -87,7 +87,9 @@ The lecture notation only allows minimums of 0 or 1 and maximums of 1 or N. No 2
 
 ### B1 Department: attribute or entity type?
 
-**Answer (recommended).** An entity type, DEPARTMENT, with CREW MEMBER `0..N  BELONGS TO  1..1` DEPARTMENT. The 1..1 next to DEPARTMENT: a crew member belongs to exactly one department. The 0..N next to CREW MEMBER: a department has 0..N crew members. (Corrected 2026-10-25, the two numbers used to sit on the wrong sides.)
+**Professor's key (2026-10-26):** his model answer keeps department as an **attribute** of CREW MEMBER (domain camera, lighting, sound), "because the scenario names departments but records nothing about them", and switches to an entity type only if Coastline needs facts about departments (head, budget, who approves hiring). He lists **entity type as also acceptable**, if you point out that the Reporting paragraph mentions heads of department. So both earn full marks; what carries the marks is naming the deciding test. Our original recommendation follows.
+
+**Answer (our original, still accepted).** An entity type, DEPARTMENT, with CREW MEMBER `0..N  BELONGS TO  1..1` DEPARTMENT. The 1..1 next to DEPARTMENT: a crew member belongs to exactly one department. The 0..N next to CREW MEMBER: a department has 0..N crew members. (Corrected 2026-10-25, the two numbers used to sit on the wrong sides.)
 
 **Justification.** The scenario uses departments as things in their own right, not just labels: the reporting rule is scoped "in the same department," and "heads of department" exist, which is a relationship between a department and one crew member. If department were only an attribute, "head of department" would have nowhere to live, and the same department name could be spelled three ways across crew members. Per the HW1 lesson (supervisor was marked down for being an attribute): when something is *assigned*, has its own facts, or is referred to by other rules, it is an entity.
 
@@ -99,7 +101,7 @@ The lecture notation only allows minimums of 0 or 1 and maximums of 1 or N. No 2
 
 ### B2 Hiring (diagram `set1_b2_hiring.png`)
 
-**Answer.** `PERSON 0..N  HIRED ON  0..N PRODUCTION`, with `daily rate` and `screen credit` as attribute types of the relationship type.
+**Answer.** `PERSON 1..N  HIRED ON  0..N PRODUCTION`, with `daily rate`, `screen credit` and `capacity` (crew or performer) as attribute types of the relationship type. (Corrected 2026-10-26 to match the professor's key: he puts **1..N next to PERSON**, every production hires at least one person, and adds **capacity** on HIRED ON because Riley Chen is a performer on one production and crew on another. Our 0..N there is still defensible for a production in planning if you say so, but use his version.)
 
 **Justification.**
 - `0..N` next to PRODUCTION: one person is hired on zero or more productions. Zero is required by the scenario: "Coastline also keeps a record of people who have applied for work but have never been hired."
@@ -178,7 +180,7 @@ The lecture notation only allows minimums of 0 or 1 and maximums of 1 or N. No 2
 
 **Evaluation of the proposal.** OWNER with subclasses PERSON, BUSINESS, MUNICIPALITY is the wrong construct. Specialization means "every subclass instance *is an* OWNER and inherits OWNER's key and attributes." But a person, a business and a municipality share no common identifier (person number vs business number vs municipality name) and almost no common attributes, and PERSON already exists elsewhere in the model with its own key. Worse, specialization would say every person is an owner, which is false. The three are different kinds of thing that happen to play the same role.
 
-**Right construct: categorization (union type).** OWNER is a **category** of PERSON, BUSINESS and MUNICIPALITY: circle with `u`, lines from each superclass to the circle, line from the circle to OWNER with the subset arc on the OWNER side. **Partial** (the letter p beside the line from the circle to OWNER, Lemahieu Fig 3.28, p180) because not every person, business or municipality owns a location. Then `LOCATION 0..N  OWNED BY  1..1 OWNER`: a location has exactly one owner, an owner owns zero or more locations. Note MUNICIPALITY is needed as an entity type anyway because it issues permits.
+**Right construct: categorization (union type).** OWNER is a **category** of PERSON, BUSINESS and MUNICIPALITY: circle with `u`, lines from each superclass to the circle, line from the circle to OWNER with the subset arc on the OWNER side. **Partial** (the letter p beside the line from the circle to OWNER, Lemahieu Fig 3.28, p180) because not every person, business or municipality owns a location. Then `LOCATION 1..N  OWNS  1..1 OWNER`: a location has exactly one owner, and every owner owns **at least one** location. (Corrected 2026-10-26 to the professor's key, which has 1..N next to LOCATION. That's logical: OWNER only contains the persons, businesses and municipalities that own something, so an owner with zero locations isn't an owner.) His key also accepts three separate relationship types to LOCATION, as long as you say that cannot ensure exactly one owner. Note MUNICIPALITY is needed as an entity type anyway because it issues permits.
 
 **Likely wrong answer.** Three optional relationship types from LOCATION (OWNED BY PERSON 0..1, OWNED BY BUSINESS 0..1, OWNED BY MUNICIPALITY 0..1). Works but cannot force "exactly one of the three," so a location could have no owner or two. Say why the category is better.
 
@@ -290,5 +292,8 @@ Other defensible findings if Alex spots them: `price` on TOUR assumes every date
 ## Reconciliation log
 
 - 2026-10-25: audited against the textbook PDF and the professor's slides, see `AUDIT-2026-10-25.md` (B1 cardinality sides, B7 partial notation, B8 rule 2 wording, D1(b) second mismatch).
-- Professor's key received: (date)
-- Disagreements found: (list, and which side was right)
+- Professor's key received: 2026-10-26 (`official-practice-set1-solutions.pdf`, "Whiteboard Exercise 3, Sample Solutions", 9 pages, marks per question).
+- Matched on every yes/no and every construct: A1, A2, B3, B4, B5, B6, B8 (all 7 rows), C1 (Figure 2), C2 (disagree), D1 (a)(b)(c), D2 (a) to (d).
+- Differences, now fixed above: **B1** his model answer is attribute (entity also accepted); **B2** 1..N next to PERSON and a `capacity` attribute on HIRED ON; **B7** 1..N next to LOCATION.
+- Wording to borrow from his key: B8 rule 2 "it compares two attribute values, and the ER model does not show domains or value rules"; rules 3 and 7 "a consistency rule across parts of the model"; D2(b) "it would have to be enforced later, in the database or the application".
+- His key states the cardinality convention in one line, matching ours: "the number next to an entity type says how many of that entity type relate to one instance at the other end of the line."
