@@ -483,3 +483,9 @@ Truth = what the book and slides say, in one line. Q = practice items that test 
 - "Physical is the disk. Logical is the schema, and the views are the shield."
 - "The steward measures, the owner fixes."
 - "The conceptual model never goes in the catalog."
+
+## Past exam patterns (IE 6700 spring 2022 final, two students' scanned answers on Course Hero, read 2026-10-28)
+Older offering, different format (6 problems, handwritten on paper, scanned + honor pledge) and it was the FINAL (also had SQL, Cypher, MapReduce). The student answers contain errors, so use them for question TYPES only, never as a key. Midterm-relevant problems:
+- **P1 mapping:** ER (actor/director/movie/producer) to tables. Expected answer shape: `TABLE(PK underlined, FK dashed)`, then one line per FK: "X refers to X in TABLE; NULL allowed / not allowed". Then a **"loss of semantics"** list, each item tagged with the book's three EER shortcomings (p211): **temporal** constraint, **consistency across relationship types**, **domains** not supported.
+- **P2 UML reading = the book's Sober UML (Fig 3.45, p212-214) verbatim:** how many classes (9), is there an association class (INVOLVED, between CAR and ACCIDENT, with damage amount), any qualified associations (none; it's UML's weak entity), specializations + their constraints (RIDE into RIDE HAILING / RIDE SHARING, CAR into SOBER CAR / OTHER CAR). Drill the Sober EER (Fig 3.44) and UML (Fig 3.45) until he can answer these cold.
+- **P3 normalization:** flat table (sales dept; student/advisor), name the normal form, decompose to 2NF then 3NF.
