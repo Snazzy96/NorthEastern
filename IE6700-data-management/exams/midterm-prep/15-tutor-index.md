@@ -491,3 +491,5 @@ Older offering, different format (6 problems, handwritten on paper, scanned + ho
 - **P3 normalization:** flat table (sales dept; student/advisor), name the normal form, decompose to 2NF then 3NF.
 
 **Fall 2021 final (same instructions as our midterm, word for word): practice set + keys in `16-past-exam-practice.md`.** Mapping = 25/100 (book review question 6.11 diagram, answer (a)), normalization = 25/100. Book solutions for 6.2E to 6.5E (raw text, git-ignored, in `../past-exams/`) agree with our keys C2 and E1; borrow the 4-bucket answer for 'semantics EER can't enforce' (temporal / consistency across relationship types / integrity rules / behavior).
+
+**2026-10-30 synthesis of all research: `18-what-will-be-asked.md` (ranked question types + book MC answer key). Professor signals: `17-professor-signals.md`.**
