@@ -2,6 +2,49 @@
 
 Source for 14-cheat-sheet.docx (built by build_cheat_sheet.py). Markup: **bold**, __solid underline__ (PK / key / partial key), *italic* (FK), \* = literal asterisk. Verified against Lemahieu et al. (2018) Ch 1-4 and 6 and the professor's Faculty Connect slides.
 
+## 0. THE 4 FORMULAS (prof Oct 28: these are the question types; no MCQ, typed answers)
+**15 min per question. Points ≈ minutes. Every claim + "because [assumption / symbol]".**
+
+### F1 KEYS: super / candidate / primary / prime
+- **1 FDs:** turn each assumption into X → Y. "has one / unique / exactly one" = arrow. M:N ("many... many") = no arrow either way. Unique name AND unique address → Name → Address and Address → Name.
+- **2 Seed:** attributes on NO right side of any FD must be in EVERY candidate key.
+- **3 Grow (closure):** add what the seed determines, repeat. Reaches all attributes → superkey. If not, add 1 attribute and retry.
+- **4 Shrink:** drop each attribute; still determines all? → it was extra. What's left = **candidate key** (minimal).
+- **5 Swap test:** if a key attribute A has B → A (two-way, e.g. unique name/address), swap it in → another CK.
+- **6 Label:** PK = one CK (simplest). Others = alternative keys. **Superkeys** = every superset of a CK. **Prime** = in ANY CK; non-prime = rest.
+- Type: FDs: ... | CKs: {..}, {..} because ... | PK: .. | Alt key: .. | Superkeys: any superset of a CK, e.g. .. | Prime: .. | Non-prime: ..
+
+### F2 NORMALIZE: his 6 steps, always to 4NF
+- **0** FDs + CKs + non-prime (F1). Write them first.
+- **1NF?** Composite or repeating group → "unnormalized". Flatten composites; repeating group → new R(group attrs + original key), PK = original key + group key.
+- **2NF?** Shortcut: every CK single attribute OR no non-prime → 2NF. Else: non-prime depends on PART of a CK? → "partial FD" → new R(part, its dependents); part stays as FK.
+- **3NF?** Shortcut: 0-1 non-prime → 3NF. Else: non-prime → non-prime? → "transitive FD" → new R(middle, its dependents); middle stays as FK.
+- **BCNF?** For every FD X → Y: is X a superkey? No → new R(X, Y), drop Y from original, X stays. Pattern: non-key → PRIME attribute (TrainerID → ClassID, SupNr → SupName).
+- **4NF?** Two INDEPENDENT multi-valued facts about one key (emp → tasks + projects; course → instructors + textbooks) → R(key, fact1) + R(key, fact2).
+- **Final:** list every relation, PK underlined, FK italic + "refers to ...". End: "These relations are in 4NF."
+- His phrases: "It is in 1NF as there is no composite, no multi-valued attribute type." / "{X, Y} is the primary key and only candidate key." / "Non-prime attribute types: ..." / "X → Y partial functional dependency because ..." / "We need to decompose the relation: ..."
+- Traps: "one" vs "unique" changes the keys. "Already 4NF" is a legal answer. Every original attribute must survive; pieces join on PK/FK.
+
+### F3 READ AN ER/EER DIAGRAM
+- **Each line, 2 sentences (look-across):** "Each [B] has [min..max printed next to A] [A]." Then ratio from the maxes: 1:1 / 1:N / M:N.
+- min 0 = optional (partial). min 1 = mandatory (total, existence-dependent). Max N = many.
+- **Weak?** Double rectangle + double diamond, owner side 1..1, key = partial key (solid) + owner key (dashed).
+- **Specialization:** d/o = can't / can be in 2 subclasses; t/p (double/single line) = must / needn't be in one. Categorization ∪ = subset of a union. Aggregation box = relationship treated as an entity.
+- **Attributes:** double oval = multi-valued, dashed = derived, oval with ovals = composite, underline = key.
+- **Yes/no:** answer + the exact symbol or cardinality that decides it.
+- **Story vs diagram mismatch:** for each story rule, check min, max, missing or extra entity, wrong attribute place. A rule with no symbol (exact counts, time order, ranges) → "cannot be drawn, document it".
+
+### F4 MAP TO TABLES + "NOT SATISFIED" LIST
+- **1 Entity** → R(PK, attrs). Composite → parts. Multi-valued → own R(value, *owner FK*).
+- **2 Weak** → R(partial key + *owner FK*), both PK, FK NOT NULL.
+- **3 1:N** → FK on the N side. NOT NULL if that side's min is 1, else NULL ALLOWED. Relationship attributes go with the FK.
+- **4 1:1** → FK on the mandatory side, NOT NULL + UNIQUE.
+- **5 M:N / ternary** → new R, PK = all FKs (NOT NULL) + relationship attributes.
+- **6 Unary** → FK to own PK with a role name (NULL ALLOWED if min 0). Unary M:N → new R.
+- **7 Specialization:** pick an option (see C4), say why (most rules kept, fewest NULLs).
+- **8** Each FK: "*X* refers to Y in Z, NOT NULL / NULL ALLOWED."
+- **9 NOT SATISFIED (always write it):** (a) any min 1 on the side the FK points AT (dept must have ≥1 employee; both min 1s of an M:N); (b) max 1 on that side unless UNIQUE; (c) total / disjoint specialization; (d) the 4 families: temporal, consistency across relationships, domains/ranges, functions. "Document + enforce in application code."
+
 ## A. READ AN EER IN 20 SECONDS
 **Pacing: 8 written questions / 120 min = 15 min each. Every claim gets a reason from the scenario or diagram.**
 
@@ -103,41 +146,10 @@ Source for 14-cheat-sheet.docx (built by build_cheat_sheet.py). Markup: **bold**
 - **HR EER**: EMPLOYEE partially specialized into MANAGER; MANAGES links MANAGER to DEPARTMENT; DEPARTMENT + PROJECT aggregated into ALLOCATION; ALLOCATION in WORKS ON with EMPLOYEE.
 - **Professor examples**: Person → Professor, Student (d, t); Student → Bachelor, Master, PhD (hierarchy); Trike, Amphicar (lattice); Account Holder from Person, Company (categorization).
 
-## B. UML CLASS DIAGRAM
-
-<!-- widths: 3.0,3.27 -->
-| UML | EER |
-|---|---|
-| class / object | entity type / entity |
-| variable / variable value | attribute type / attribute |
-| method | (none) |
-| association / link | relationship type / relationship |
-| association class | relationship with attributes |
-| qualified association | weak entity type |
-| specialization (hollow triangle) | specialization / generalization |
-| aggregation: shared / composite | aggregation |
-| OCL | (none) |
-| multiplicity \* / 0..1 / 1..\* / 1 | cardinality 0..N / 0..1 / 1..N / 1..1 |
-
-- Multiplicity sits at the same end as the look-across EER number (far end, next to the class being counted).
-- Class box = 3 parts: name / variables / methods (getters, setters). Access: **-** private, **+** public, **#** protected. Variables private + getters/setters = information hiding.
-- **No key / unique variables**: OODBMS gives each object an immutable OID. Enforce uniqueness with OCL.
-- Derived variable: prefix **/** (/age). Multi-valued: email: String[0..4] or String[\*]. Composite: decompose, or define own domain (Address_Domain).
-- Association class: own variables/methods, tied to the line by a **dashed** line (SUPPLIES: price, delivery period).
-- Unidirectional association: arrow = only navigable that way. Bidirectional: no arrow.
-- **Qualified association**: qualifier (index key) box on the **owner** side reduces multiplicity: HOTEL + RNR → **0..1** ROOM; ROOM → **1** HOTEL. This is the UML weak entity.
-- Specialization: hollow triangle; constraints beside it, book style **{partial; overlap}**, {total; disjoint}. Multiple inheritance allowed.
-- **Shared aggregation** (hollow diamond on the composite/whole): part can belong to several composites at once and can exist alone; loose (consultant survives company deletion).
-- **Composition** (filled diamond on the whole): part in at most 1 composite (max at composite side = 1, min 0 or 1); tight; delete composite → parts deleted (bank → accounts).
-- Changeability: default (any edit), **addOnly** (add values/links, no delete), **frozen** (no change once set).
-- **OCL** (part of UML): declarative constraints (what, not how): class invariants, pre/post-conditions on methods, navigation, operation constraints. Context: Department invariant: self.managed_by.yearsemployed>10 ; self.workers→size()>20 ; self.managed_by.works_in=self ; SUPPLIER: SUPSTATUS>100.
-- **Dependency**: dashed line, a "using" relationship: a method uses another class's object that is not stored in a variable (EMPLOYEE.tookCourse(CNR) uses COURSE).
-- UML is semantically richer than EER: methods + OCL.
-- **Book UML HR model**: 6 classes incl. 2 association classes (Manages, Works_On); shared aggregation DEPARTMENT-LOCATION and PROJECT-LOCATION (locations survive deletes); unidirectional EMPLOYEE→PROJECT and DEPARTMENT→PROJECT; unary association on EMPLOYEE = supervision; variables private, getters/setters public.
-
-![](diagrams/cheat_uml1.png){w=5.3}
-
-![](diagrams/cheat_uml2.png){w=5.6}
+## B. UML (prof Oct 28: very low priority)
+- Class = entity type; variable = attribute; association = relationship; association class (dashed line to the association) = relationship with attributes; qualified association = weak entity; hollow triangle = specialization {partial; overlap}; diamond hollow = shared aggregation, filled = composition (part dies with whole); OCL = constraints; methods have no EER equivalent.
+- Multiplicity \* / 0..1 / 1..\* / 1 = 0..N / 0..1 / 1..N / 1..1, read look-across. Access: - private, + public, # protected. No keys in UML (OIDs).
+- **Book HR UML (Fig 3.40):** 6 classes incl. 2 association classes (Manages, Works_On); no qualified associations; shared aggregation DEPT/PROJECT to LOCATION; unidirectional EMPLOYEE→PROJECT, DEPARTMENT→PROJECT; unary = supervision. **Sober UML (Fig 3.45):** 9 classes, association class INVOLVED, no qualified associations.
 
 ## C. MAP EER → RELATIONAL (Ch 6.3-6.4)
 
