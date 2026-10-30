@@ -1,6 +1,6 @@
 # Drill runbook for Sat Oct 31 (the one file to load at session start)
 
-**Countdown:** the midterm locks Mon Nov 2, 1:59 pm KST. Alex is cramming all day Sat + Sun and taking it Mon morning KST (120 min, one sitting).
+**Countdown:** the midterm locks Mon Nov 2, 1:59 pm KST. Alex is cramming all day Sat + Sun and taking it Mon 10-11 am KST (going in to work late). 120 min in one sitting; starting by 11:00 still leaves about a 1 h buffer.
 
 ## What the professor said on Oct 28 (overrides older guesses)
 Source: his Classroom Connect and Office Hours summaries, posted Oct 29 (Canvas files 44945662 and 44945663).
@@ -48,7 +48,7 @@ Alex has watched about 3 lecture videos, so he's starting close to zero.
 | Sun PM | 5 Theory | 30 min | T1 to T8 rapid fire |
 | Sun PM | 6 Mini-mock | 1 h | One each from blocks 1 to 4, cold, timed, graded |
 | Sun night | Print | 15 min | Print the cheat sheet double-sided. Last edits from the day's misses. |
-| Mon AM | Warm-up | 20 min | One K and one N drill, then take the exam |
+| Mon AM | Warm-up | 20 min (about 9:30) | One K and one N drill, then LockDown check, exam start 10-11, hard latest 11:30 |
 
 ---
 
