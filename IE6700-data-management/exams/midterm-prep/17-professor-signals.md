@@ -50,3 +50,18 @@ The deck also has the Flight example (book 6.2E) and a 4NF example R1(course, in
 - **Informal design guidelines** (slide 19): meaningful relation names, don't mix attributes of several entity types in one relation, avoid excessive NULLs (move optional attributes like SUPTWITTER to their own relation).
 - **FD exercise he left open** (slide 22): find the FDs and candidate keys in Car(RegNo, EngineNo, Model, Color) and Course(CourseID, InstructorID, RoomNo, TimeSlot). Car has two candidate keys, RegNo and EngineNo, which is the "alternative key" idea.
 - **Midterm logistics he gave:** it opens after Wednesday, Oct 28, and you have a few days to complete it.
+
+## 4. Oct 28 Classroom Connect + Office Hours (summaries posted Oct 29, Canvas files 44945662 and 44945663). These are the most recent and most direct signals.
+- **Format:** about 8 structured questions, **no MCQs**, "not similar to the quizzes". Answers are **typed on screen**, and **no diagram drawing** is expected.
+- **Question types he named:** an ER diagram with follow-up questions (interpretation); identify **super keys, candidate keys, primary keys and prime attributes** from scenarios plus assumptions; normalize an unnormalized relation; convert an ER/conceptual model to relational and **list the unsatisfied requirements**. "Very similar to the practice questions."
+- **UML:** "very low priority, no major questions."
+- **Keys come only from the stated assumptions.** Supplies with a *unique* supplier address has two CKs, {PartNumber, SupplierName} and {PartNumber, SupplierAddress}. Price is then the only non-prime, so it's 2NF and 3NF, but SupplierName -> SupplierAddress breaks BCNF. (The Additional Examples PDF's #5 says "one name and one address" instead, and gets a not-2NF answer. The wording flips it.)
+- **Live examples:**
+  - Employee(SSN, EName, DNR, DName, MgrSSN) is not 3NF.
+  - Supplier(SupNr, SupName unique, ProdNr, Qty) has 2 CKs and is not BCNF.
+  - Student hobbies x languages is not 4NF (10 x 7 = 70 rows).
+  - Course/instructor/textbook is not 4NF.
+- **Mapping:** no option satisfies everything. Avoid NULL-heavy tables, pick the option that satisfies the most, and document what isn't satisfied.
+- **Notation:** underline = PK, italics = FK. Don't invent a mark for "prime but not PK".
+- **Cheat sheet** may be typed or printed.
+- Full text of the 8 Additional Normalization Examples is now in `19-drill-runbook.md` Block 2.

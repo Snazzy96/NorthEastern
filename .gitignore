@@ -38,3 +38,6 @@ node_modules/
 IE6700-data-management/readings/Lemahieu-Principles-of-Database-Management-2018.pdf
 IE6700-data-management/readings/lemahieu-ch*-text.txt
 IE6700-data-management/exams/past-exams/
+
+# textbook figures extracted for midterm drills (copyrighted, never commit)
+IE6700-data-management/exams/midterm-prep/drill/figs/

@@ -9,6 +9,8 @@
 
 Format we know: 8 written questions, 100 points, 120 minutes, Modules 1-7, no SQL.
 
+> **Update (Oct 28 sessions, read 2026-10-30): the professor said no MCQs, typed answers, no drawing, UML very low priority. A new top type is "identify super/candidate/primary keys and prime attributes". The ranking below is superseded by `19-drill-runbook.md`; use that file to study.**
+
 ## Ranked question types (how likely, what it looks like, where to practice)
 
 | # | Type | Likelihood | Looks like | Practice here |
