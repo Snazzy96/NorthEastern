@@ -1,6 +1,6 @@
 # Drill runbook for Sat Oct 31 (the one file to load at session start)
 
-**Countdown:** the midterm is due Mon Nov 2, 1:59 pm KST. The plan is to take it Sun Nov 1, so tomorrow is the last full study day.
+**Countdown:** the midterm locks Mon Nov 2, 1:59 pm KST. Alex is cramming all day Sat + Sun and taking it Mon morning KST (120 min, one sitting).
 
 ## What the professor said on Oct 28 (overrides older guesses)
 Source: his Classroom Connect and Office Hours summaries, posted Oct 29 (Canvas files 44945662 and 44945663).
@@ -28,15 +28,27 @@ Source: his Classroom Connect and Office Hours summaries, posted Oct 29 (Canvas 
 - Figures: `exams/midterm-prep/drill/figs/` (open `drill/index.html` in a browser on the second screen). Claude names the file to look at.
 - Session start, Claude reads: this file, `16-past-exam-practice.md`, `03-practice-set1-worked-key.md`, `assignments/hw2/hw2-text.md`, and `12-practice-set2-key.md` lines 1-140 and 212-480. No other reads.
 
-## Block plan (about 6 hours with breaks)
-| Block | Time | Items |
-|---|---|---|
-| 1 Keys | 45 min | K1 to K7 |
-| 2 Normalization | 2 h | N1 to N14. Blind first, then grade. |
-| 3 Read an ER/EER diagram | 1 h | E1 to E6 |
-| 4 Map + unsatisfied requirements | 1.5 h | M1 to M5 |
-| 5 Short theory | 30 min | T1 to T8, rapid fire |
-| 6 Timed mini-mock | 45 min | One from each of blocks 1 to 4, cold, 10 min each |
+## CRAM MODE (set 2026-10-30)
+Alex has watched about 3 lecture videos, so he's starting close to zero.
+- **Schedule:** all day Sat Oct 31, all day Sun Nov 1, then the exam **Mon Nov 2 morning KST** (it locks 1:59 pm, takes 120 min in one sitting, no re-entry).
+- **Mode:** **buddy mode, teach then drill.** Each block opens with a 10-15 min mini-lesson built on the matching cheat-sheet section, then a worked example done together, then drills he does himself. Not Socratic, there's no time for it.
+- **The cheat sheet is the strategy:** 4 sides are allowed (`14-cheat-sheet.docx`, typed or printed is OK). Teach him to *use* it during the exam, not to memorize it. At each block's end, check that the procedure he just used is on the sheet in a form he can follow cold.
+- **First thing Saturday (10 min, non-negotiable):** install Respondus LockDown Browser and take the Tech Check quiz. It's still not done as of Oct 30.
+
+## Block plan
+| Day | Block | Time | Items |
+|---|---|---|---|
+| Sat AM | 0 Setup | 10 min | LockDown Browser + Tech Check |
+| Sat AM | 1 Keys | 1 h | Lesson: FD, superkey, candidate key, prime. Then K1 to K7. |
+| Sat midday | 2 Normalization | 3 h | Lesson: his 6-step template. Walk through N1 and N3 together, then N4 to N9 solo, with N5a/N5b as a pair. |
+| Sat PM | 4 Mapping | 2 h | Lesson: cheat-sheet C9 table + FK placement + NULL rules. M5 (HR) together, M1 solo. |
+| Sun AM | 3 Read ER/EER | 1.5 h | Lesson: look-across cardinality, weak entity, specialization p/t d/o. Then E3, E1, E2. |
+| Sun midday | 4 Mapping cont. | 1.5 h | M2 to M4 solo, with the "can't enforce" 4-bucket list |
+| Sun PM | 2 Normalization cont. | 1 h | N10, N11, N12/N13 (4NF), N14 |
+| Sun PM | 5 Theory | 30 min | T1 to T8 rapid fire |
+| Sun PM | 6 Mini-mock | 1 h | One each from blocks 1 to 4, cold, timed, graded |
+| Sun night | Print | 15 min | Print the cheat sheet double-sided. Last edits from the day's misses. |
+| Mon AM | Warm-up | 20 min | One K and one N drill, then take the exam |
 
 ---
 
