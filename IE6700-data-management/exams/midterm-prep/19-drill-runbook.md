@@ -33,7 +33,9 @@ Alex has watched about 3 lecture videos, so he's starting close to zero.
 - **Schedule:** all day Sat Oct 31, all day Sun Nov 1, then the exam **Mon Nov 2 morning KST** (it locks 1:59 pm, takes 120 min in one sitting, no re-entry).
 - **Mode:** **buddy mode, teach then drill.** Each block opens with a 10-15 min mini-lesson built on the matching cheat-sheet section, then a worked example done together, then drills he does himself. Not Socratic, there's no time for it.
 - **The cheat sheet is the strategy:** 4 sides are allowed (`14-cheat-sheet.docx`, typed or printed is OK). Teach him to *use* it during the exam, not to memorize it. At each block's end, check that the procedure he just used is on the sheet in a form he can follow cold.
-- **First thing Saturday (10 min, non-negotiable):** install Respondus LockDown Browser and take the Tech Check quiz. It's still not done as of Oct 30.
+- **Cheat sheet ledger:** log every cheat-sheet change Alex asks for (or that a miss reveals) in `20-cheat-sheet-ledger.md` as we go. Don't rebuild the docx mid-drill; apply all at once Sun night before printing.
+- **Plain words:** no acronyms in teaching or prompts (Alex asked Oct 31). Say "functional dependency", "candidate key", etc.
+- LockDown Browser + Tech Check: ✅ already done (Alex confirmed Oct 31, did it the week before). Don't ask again.
 
 ## Block plan
 | Day | Block | Time | Items |
