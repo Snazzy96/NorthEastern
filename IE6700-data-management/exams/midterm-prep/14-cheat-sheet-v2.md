@@ -3,11 +3,18 @@
 DRAFT v2 (Nov 1, built from 20-cheat-sheet-ledger.md). Build: python build_cheat_sheet.py 6.5 14-cheat-sheet-v2.md 14-cheat-sheet-v2.docx. Markup: **bold**, __underline__ (primary key), *italic* (foreign key), \* = literal asterisk, <!-- small --> ... <!-- /small --> = smaller font block.
 
 ## 0. THE 4 RECIPES (prof Oct 28: about 8 typed questions, these 4 types, no multiple choice)
+**START HERE: which recipe? Find the question type, go to that section, do its steps in order.**
+<!-- widths: 3.0,0.7,2.57 -->
+| The question shows / says... | Go to | You end with |
+|---|---|---|
+| a scenario or table + "functional dependencies", "superkey / candidate / primary key", "prime" | **F1** | 5-part keys answer |
+| a table + "unnormalized, 1NF, 2NF, 3NF, BCNF, 4NF?", "normalize", "convert" | **F2** (does F1 first) | verdict per level + final table list |
+| an ER/EER PICTURE + "what does X mean / is it possible that / which cardinality" | **F3** | phrasebook sentence + "because [symbol]" |
+| an ER/EER PICTURE + "map / convert to relational / tables" | **F4** | table list + enforced / not enforced |
 **About 15 min per question. Every claim gets "because [the rule / the symbol]". The written rules decide, NEVER the sample rows.**
-Shorthand used later on this sheet: PK = primary key, FK = foreign key, FD = functional dependency (an arrow), NF = normal form, NN = NOT NULL.
 
-### F1 KEYS (superkey, candidate key, primary key, prime)
-**Step 1. Turn each rule into arrows.** One rule at a time, reason in brackets. Type arrows as -> in the exam box.
+### F1 KEYS (do the steps IN ORDER; each writes a list the next step uses)
+**STEP 1. Write your ARROW LIST.** Go down the written rules one at a time, one arrow per rule, reason in brackets. Type arrows as -> in the exam box. (Step 2 uses this list. F2 step 0 reuses it.)
 <!-- widths: 1.6,1.7,2.97 -->
 | Words in the rule | Write | Example |
 |---|---|---|
@@ -19,7 +26,7 @@ Shorthand used later on this sheet: PK = primary key, FK = foreign key, FD = fun
 - **Direction:** the thing that HAS goes LEFT, the thing it has goes RIGHT. In "A is per B per C" the arrow points AT A.
 - Rule missing? Write it: "Assume each account has one balance."
 
-**Step 2. Find the candidate keys** (candidate key = smallest set of columns that fills in the whole row, nothing extra).
+**STEP 2. Write your CANDIDATE KEY LIST, using your step 1 arrows** (candidate key = smallest set of columns that fills in the whole row, nothing extra).
 - **(a) Start set:** columns that **never appear on the RIGHT** of any arrow from step 1 must be in every candidate key.
 - **(b) Fill-in-the-row game:** follow the arrows from the start set. Reaches every column? → superkey. If not, add one column and retry. Following a chain counts (RoomNo, TimeSlot -> CourseID -> InstructorID).
 - **(c) Nothing extra:** drop each column in turn. Still reaches everything? → it was extra. Nothing can drop → **candidate key**.
@@ -31,13 +38,13 @@ Shorthand used later on this sheet: PK = primary key, FK = foreign key, FD = fun
 | {CourseID, RoomNo} | yes | RoomNo | superkey only |
 | {RoomNo} | no, R1 hosts 2 courses | n/a | not a key |
 
-**Step 3. Label.**
+**STEP 3. Label, using your step 2 list.** Write: primary key + alternative key, then the PRIME LIST and NON-PRIME LIST (F2 needs the non-prime list), then 2 superkeys.
 - **Primary key** = the candidate key you pick (numbers beat names: shorter, never change). The others = **alternative** keys (NOT "secondary key").
 - **Prime** = in ANY candidate key (prime BECAUSE it's in a candidate key, not because of an arrow). **Non-prime** = in none. "Non-prime: none" is a legal answer (CourseOffering: all four prime).
 - **Superkeys** = any set that contains a candidate key; give 2 examples.
 - Curly brackets only around keys: {RegNo}. Prime/non-prime lists = plain names.
 
-**Copy this answer shape. Car: each car has a unique registration number and a unique engine number.**
+**STEP 4. ASSEMBLE THE FINAL ANSWER: copy your step 1-3 lists in this 5-line shape.** Car: each car has a unique registration number and a unique engine number.
 - Functional dependencies: RegNo -> EngineNo, Model, Color (each car has a unique registration number). EngineNo -> RegNo, Model, Color (each car has a unique engine number).
 - Candidate keys: {RegNo}, {EngineNo}, because each alone determines all other attributes and neither can be made smaller.
 - Primary key: {RegNo}. Alternative key: {EngineNo}.
@@ -46,15 +53,25 @@ Shorthand used later on this sheet: PK = primary key, FK = foreign key, FD = fun
 - **Two-column version** (SupplierProduct, supplier names unique): "Candidate keys {SupNr, ProdNr}, {SupName, ProdNr}: each pair determines all other attributes; neither part works alone, because a supplier supplies many products and a product comes from many suppliers." Prime: SupNr, SupName, ProdNr. Non-prime: Quantity.
 
 ### F2 NORMALIZE (his wording: "unnormalized, 1NF, 2NF, 3NF, BCNF or 4NF? If not in 4NF, convert")
-**Step 0, always first (from F1):** arrows + candidate keys + **prime list + NON-PRIME list**. Write them at the top, and again for **every new table after a split** (each table has its own key).
-**"Is in 3NF" = passes. "Not in 3NF" = fails → split. Every failure ends in a split.**
+**STEP 0. Do F1 steps 1-3 first.** Write at the top: ARROW LIST + CANDIDATE KEYS + PRIME LIST + **NON-PRIME LIST**. Every test below names which of these lists it uses.
+**STEP 1-5. CLIMB THE LADDER IN ORDER: 1NF → 2NF → 3NF → BCNF → 4NF.** At each rung use the table below:
+- **Pass** → write the pass sentence, go up one rung.
+- **Fail** → write the fail sentence, SPLIT (fix column in the table), then **redo step 0 for EACH new table** (each table has its own key + lists) and keep climbing with every table.
+- "Is in 3NF" = passes. "Not in 3NF" = fails → split. Every failure ends in a split.
+**STEP 6. ASSEMBLE THE FINAL ANSWER** (see "Final list" below): verdict per rung, then every table with primary key + foreign keys, then "These relations are in 4NF."
+**WORKED: School.** Class(ClassCode, ClassName, Credits, Students(StudentID, StudentName, MajorCode, MajorName, Grade)).
+- Step 0: ClassCode -> ClassName, Credits · StudentID -> StudentName, MajorCode · MajorCode -> MajorName · ClassCode, StudentID -> Grade.
+- 1NF FAIL: Students is a list (a class has many students) → Class(__ClassCode__, ClassName, Credits) + Enrollment(__*ClassCode*, StudentID__, StudentName, MajorCode, MajorName, Grade). Redo step 0 on Enrollment: key {ClassCode, StudentID}; non-prime StudentName, MajorCode, MajorName, Grade.
+- 2NF FAIL in Enrollment: halves = ClassCode, StudentID. StudentName, MajorCode, MajorName hang off the StudentID half alone → Student(__StudentID__, StudentName, MajorCode, MajorName) + Enrollment(__*ClassCode*, *StudentID*__, Grade).
+- 3NF FAIL in Student: MajorCode (non-prime) -> MajorName (non-prime) → Major(__MajorCode__, MajorName) + Student(__StudentID__, StudentName, *MajorCode*). Class, Enrollment, Major pass (0-1 non-prime or all hang off the whole key).
+- BCNF PASS (every left side is a key in its table). 4NF PASS (no independent lists). → final list below.
 <!-- widths: 0.75,1.95,1.6,1.97 -->
 | Test | The question | Look at | Fails → |
 |---|---|---|---|
 | 1NF | one value per cell? no lists (multi-valued), no bundles (composite) | the CELLS, not the arrows | list → new table carrying the outer key; bundle → separate columns, same table |
-| 2NF | does a non-prime column hang off HALF a key? | NON-PRIME list vs the halves of EVERY candidate key | move it out with that half |
-| 3NF | does a non-prime column hang off ANOTHER non-prime column? | NON-PRIME list | move it out with the middle column |
-| BCNF | is the left side of EVERY arrow a key? | every arrow living in the table | bad arrow → its own table |
+| 2NF | does a non-prime column hang off HALF a key? | step 0 NON-PRIME list vs the halves of EVERY candidate key | move it out with that half |
+| 3NF | does a non-prime column hang off ANOTHER non-prime column? | step 0 NON-PRIME list + ARROW LIST | move it out with the middle column |
+| BCNF | is the left side of EVERY arrow a key? | step 0 ARROW LIST (only arrows still in this table) | bad arrow → its own table |
 | 4NF | two INDEPENDENT lists about one key? | the word "independent" | one table per list |
 
 **1NF**
@@ -90,7 +107,7 @@ Shorthand used later on this sheet: PK = primary key, FK = foreign key, FD = fun
 - Double arrow = "determines a LIST": Course ->> Instructor, Course ->> Textbook. Use ->> only here, never in step 1. Fix: CourseInstructor(Course, Instructor) + CourseTextbook(Course, Textbook).
 - Fail: "It is not in 4NF: [Course ->> Instructor] and [Course ->> Textbook] are independent multi-valued dependencies." Pass: "There are no independent multi-valued facts."
 
-**Final list (copy this shape)**
+**Final list (STEP 6, copy this shape)**
 - Every table: Name(columns), then "Primary key: ...", then "Foreign key: X refers to Y". Underline the primary key (Ctrl+U), italic foreign key (Ctrl+I), AND write the key lines in case formatting is lost.
 - In the breakout table the ID = PRIMARY key (its home). In the main table the same ID = FOREIGN key (points home). Like Power Query: unique in the lookup, repeats in the main. A name is never the key.
 - Self-check: tick every original column once. A link table's key = 2 foreign keys (normal). End: "These relations are in 4NF."
@@ -98,7 +115,25 @@ Shorthand used later on this sheet: PK = primary key, FK = foreign key, FD = fun
 - Dog: Dog(__DogID__, DogName, OwnerName) · Trainer(__TrainerID__, TrainerName) · TrainerClass(__*TrainerID*__, ClassID) · DogTraining(__*DogID*, *TrainerID*__).
 - Traps: "one" vs "unique" changes the keys. "Already 4NF" is a legal answer (City-Rainfall: one non-prime, fully dependent).
 
-### F3 READ AN ER/EER DIAGRAM
+### F3 READ AN ER/EER DIAGRAM (do the steps IN ORDER)
+**STEP 1. Find what the question points at** on the picture (a number, a diamond, an oval, a letter on a specialization). Circle it mentally. Use the shape table below if a shape is unfamiliar.
+**STEP 2. Turn every number it involves into a sentence** with the 3 finger steps below. Write the sentences down: step 3 plugs them in.
+**STEP 3. Pick the phrasebook line** for the question type and plug in your step 2 sentences:
+<!-- widths: 3.0,3.27 -->
+| The question asks about... | Phrasebook line (bottom of F3) |
+|---|---|
+| "what does 1..N / 0..1 mean", "how many X can a Y have" | #1 (one sentence per number) |
+| "what kind of relationship", "mandatory / optional", "participation" | #2 (ratio = the two maxes; subject of each sentence) |
+| an oval sitting on a diamond | #3 |
+| a box linked to itself | #4 (two verbs) |
+| two underlined ovals | #5 |
+| a circle with d / o, p / t on the line (specialization) | #6 (+ the p/t/d/o table) |
+| a big box around a diamond | #7 |
+| a double rectangle | #8 |
+| double / dashed / branching oval | #9 |
+| "is it possible that...", "can a ..." (yes/no) | #10 |
+| "does the diagram match the story" | Story vs diagram mismatch |
+**STEP 4. FINAL ANSWER = the phrasebook sentence + "because [the exact number or symbol]".** Example Q: "Can a session exist without a course?" → "No: the 1..1 next to COURSE on organizes means each session is organized by exactly one course, so every session must have a course."
 <!-- widths: 1.5,2.5,2.27 -->
 | Shape | Means | Power Query |
 |---|---|---|
