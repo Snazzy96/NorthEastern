@@ -36,6 +36,12 @@ Source: `14-cheat-sheet.md` → rebuild with `build_cheat_sheet.py` → check it
 | 20 | Sun Nov 1, ER read | F3 attributes | "Oval on a DIAMOND = a 'per X per Y' fact (hours per employee per project) → it goes in the link table when mapping." Callback to the 'per' arrow rule. | pending |
 | 21 | Sun Nov 1, ER read | F3 shapes | 4-shape table: rectangle = thing (table) · oval = fact (column) · underlined oval = ID (key) · diamond = connection (link). | pending |
 | 22 | Sun Nov 1, ER read | F3 (Alex: "I'll explain it like a 5-year-old without plug-in formulas") | **ER PHRASEBOOK**: fill-in professional sentences for every ER question type: cardinality pair + ratio/participation, attribute on relationship, recursive, composite key, specialization p/t d/o, aggregation, weak entity, multi-valued/derived/composite attribute, yes/no. Text = "ER phrasebook" section at the bottom of this file (copy into F3 verbatim). | pending |
+| 23 | Sun Nov 1, mapping M1 | F4 step 1 | "Every rectangle → a table. Ovals → columns. Underlined oval(s) → primary key (underline with Ctrl+U). Two underlined = composite key, BOTH underlined." Alex got rq6.11's 4 tables right first try. | applied to v2 F4 |
+| 24 | Sun Nov 1, mapping M2 | F4 1:N | "1:N → NO new table. Finger on the number with max 1 (..1): the box it TOUCHES is the 'one' side. Copy ITS key into the OTHER box's table as a foreign key (italics, Ctrl+I). 1..1 → NOT NULL · 0..1 → NULL allowed." Example: organizes → SESSION(location, date, cnb), cnb refers to COURSE, NOT NULL. | applied to v2 F4 |
+| 25 | Sun Nov 1, mapping M2 | F4 1:N | Alex's answer was right but skipped "refers to COURSE". Cheat sheet: "Every foreign key line = 3 parts: [key] refers to [TABLE], [NOT NULL / NULL allowed]." | applied to v2 F4 |
+| 26 | Sun Nov 1, mapping M3 | F4 M:N | "M:N → NEW link table. Name it after the diamond. Key = BOTH boxes' keys together (both underlined AND both italic = each is a foreign key). Ovals on the diamond go in here too." Example: OWNS(ownerID, dogID) for co-owned dogs. | applied to v2 F4 |
+| 27 | Sun Nov 1, mapping M4 | F4 recursive | "Box linked to ITSELF, M:N → new table with the same key twice, rename the 2nd for its role: PREREQUISITE(cnb, prereq_cnb). Row DB201 | DB101 = 'DB201 has prerequisite DB101'." | applied to v2 F4 |
+| 28 | Sun Nov 1, mapping M5 | F4 can't enforce | **"Min-1 sweep":** (1) finger on every number whose MIN is 1 (1..1 or 1..N). (2) Did it become a NOT NULL column inside a row? Yes → enforced. No (it lives in a link table) → CAN'T enforce, list it. (3) Add any rule that connects TWO diamonds (teach only qualified courses). Plug-in: "The tables cannot enforce that [sentence from the number], because [the link table can't force a row to exist / the rule spans two relationships]. It must be enforced by application code." rq6.11: 1..1 at COURSE → cnb NOT NULL ✅ · 1..N at TEACHER → can't ❌ · qualified-vs-teaches ❌. | applied to v2 F4 |
 
 ## Miss log (what Alex got wrong, to re-drill Sun + Mon warm-up)
 - one vs unique (×2: Description, OwnerName) → re-test Sun
@@ -45,6 +51,9 @@ Source: `14-cheat-sheet.md` → rebuild with `build_cheat_sheet.py` → check it
 - ER look-across flipped on organizes (Sun): read 1..1 next to COURSE as counting sessions. Re-drill.
 - labeled a partial dependency as 3NF (N4); used MajorCode → ClassCode instead of StudentID
 - BCNF: tested an arrow that had moved to another table (N4)
+- **M:N mapped as two foreign keys** (Sun, qualified): put tnb in COURSE and cnb in TEACHER instead of a new link table. Why it breaks: a course with 3 teachers would need 3 values in one cell = breaks 1NF (callback). Cheat sheet: "M:N = NEVER touch the two box tables. Build a THIRD table." Re-drill Mon.
+- **Foreign key sentence used table names on both sides** (Sun, teaches): wrote "SESSION refers to TEACHER". Fix: "[COLUMN] refers to [TABLE] it came from" → "tnb refers to TEACHER". Cheat sheet: "left of 'refers to' = a column; right = the table that column came from."
+- Didn't know where "M:N" comes from. Cheat sheet line: "M and N = two different letters for 'many' (the two manys can be different amounts). N:N would mean the same amount both ways."
 - Arrow DIRECTION ×2 more (N8, Sun): wrote DogName, Owner -> DogID (should be DogID -> DogName, OwnerName) and reversed the "per" rule (DogID, TrainerID -> ClassID instead of DogID, ClassID -> TrainerID). → cheat sheet: "The thing that HAS goes LEFT. The thing it has goes RIGHT. 'Each dog has one name' → DogID -> DogName." Re-drill Mon warm-up.
 
 ## Text for #1 (paste into F1)

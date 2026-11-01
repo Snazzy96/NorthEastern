@@ -158,16 +158,40 @@ Shorthand used later on this sheet: PK = primary key, FK = foreign key, FD = fun
 - **10. Yes/no:** "[Yes / No]: [the exact symbol or number, e.g. the 0..1 next to X / the p on the specialization] shows that ..."
 - **Story vs diagram mismatch:** for each story rule, check min, max, missing or extra box, attribute in the wrong place. A rule with no symbol (exact counts like "exactly 2", time order, value ranges) → "cannot be drawn; document it as a business rule."
 
-### F4 MAP TO TABLES + "NOT SATISFIED" LIST
-- **1 Entity** → R(PK, attrs). Composite → parts. Multi-valued → own R(value, *owner FK*).
-- **2 Weak** → R(partial key + *owner FK*), both PK, FK NOT NULL.
-- **3 1:N** → FK on the N side. NOT NULL if that side's min is 1, else NULL ALLOWED. Relationship attributes go with the FK.
-- **4 1:1** → FK on the mandatory side, NOT NULL + UNIQUE.
-- **5 M:N / ternary** → new R, PK = all FKs (NOT NULL) + relationship attributes.
-- **6 Unary** → FK to own PK with a role name (NULL ALLOWED if min 0). Unary M:N → new R.
-- **7 Specialization:** pick an option (see C4), say why (most rules kept, fewest NULLs).
-- **8** Each FK: "*X* refers to Y in Z, NOT NULL / NULL ALLOWED."
-- **9 NOT SATISFIED (always write it):** (a) any min 1 on the side the FK points AT (dept must have ≥1 employee; both min 1s of an M:N); (b) max 1 on that side unless UNIQUE; (c) total / disjoint specialization; (d) the 4 families: temporal, consistency across relationships, domains/ranges, functions. "Document + enforce in application code."
+### F4 MAP TO TABLES + "CAN'T ENFORCE" LIST
+**Your answer = a LIST OF TABLES, then the enforced / not enforced lines.** Primary key = __underline__ (Ctrl+U). Foreign key = *italic* (Ctrl+I). Also write a plain line "Primary key: ... Foreign key: ... refers to ..." in case the formatting is lost.
+- **STEP 1. Every box → a table.** Ovals → columns. Underlined oval(s) → primary key (2 underlined = BOTH underlined, composite key).
+  - Plug in: "[BOX](__[underlined oval]__, [other ovals])" → COURSE(__cnb__, cname) · SESSION(__location__, __date__)
+- **STEP 2. Every diamond: read the two MAXES** (the number AFTER the dots; the min before the dots doesn't count here). Callback: same maxes as the F3 ratio table.
+<!-- widths: 1.5,1.6,3.17 -->
+| Is there a ..1 on the diamond? | Ratio | Do this |
+|---|---|---|
+| YES, one side ..1 | 1:N | **ADD A COLUMN.** No new table. Still the same number of tables. |
+| NO, both ..N | M:N | **ADD A WHOLE NEW TABLE** (link table). One more table. |
+| YES, both sides ..1 | 1:1 | add a column on the mandatory side, NOT NULL + UNIQUE |
+- **Why:** ..1 = "only one" = fits in one cell. ..N = "many" = can't fit in one cell (T1, T2, T3 in one cell breaks 1NF), so it needs its own table, one row per pairing.
+- **STEP 3a. 1:N (add a column).** Finger on the ..1 number. The box it TOUCHES (callback: F3 finger step 1) = the "one" side. Copy ITS key into the OTHER box's table as a foreign key. Min of that same number: **1..1 → NOT NULL · 0..1 → NULL allowed.** Never combine the two tables.
+  - Plug in: "[TABLE](__key__, ..., *[one side's key]*). [diamond] is 1:N, so the key of [ONE side] goes into [OTHER side] as a foreign key. [key] refers to [ONE side], [NOT NULL / NULL allowed]."
+  - Example: organizes (1..1 touching COURSE, 0..N touching SESSION) → SESSION(__location__, __date__, *cnb*). organizes is 1:N, so the key of COURSE goes into SESSION as a foreign key. cnb refers to COURSE, NOT NULL.
+- **STEP 3b. M:N (new table).** Leave the two box tables ALONE. New table named after the diamond = both boxes' keys (a 2-column key brings both columns). Every key column is underlined (together = primary key) AND italic (each = foreign key). Order doesn't matter. Oval on the diamond tags along at the end, NOT underlined, NOT italic (it's not a key).
+  - Plug in: "[DIAMOND](__*[key A]*__, __*[key B]*__, [diamond oval]). [diamond] is M:N, so it becomes a new table. [key A] refers to [BOX A], [key B] refers to [BOX B], all NOT NULL."
+  - Example: ENROLLMENT(__*location*__, __*date*__, __*snb*__, result). enrollment is M:N, so it becomes a new table. (location, date) refers to SESSION, snb refers to STUDENT, all NOT NULL. result is an attribute of the relationship, so it goes in this table.
+- **"Refers to" rule:** LEFT of "refers to" = a COLUMN (lowercase). RIGHT = the TABLE it came from (its home). RIGHT: "tnb refers to TEACHER". WRONG: "SESSION refers to TEACHER".
+- **STEP 3c. Box linked to ITSELF.** M:N → new table with the same key twice; rename the 2nd for its role: PREREQUISITE(__*cnb*__, __*prereq_cnb*__), both refer to COURSE. (Row DB201 | DB101 = "DB201 has prerequisite DB101".) 1:N to itself → add a renamed column to the SAME table: EMPLOYEE(__ssn__, ..., *supervisor_ssn*), supervisor_ssn refers to EMPLOYEE, NULL allowed (the boss has none).
+- **Other boxes:** weak (double rectangle) → key = partial key + *owner's key*, owner key NOT NULL. Double oval (multi-valued) → its own table (__*owner key*__, __value__). Specialization → pick an option from C4 and say why (keeps the most rules, fewest NULLs).
+- **STEP 4. MIN-1 SWEEP = the "can't enforce" list (ALWAYS write it).**
+  - (1) Finger on every number whose MIN is 1 (1..1 or 1..N). Skip anything starting with 0.
+  - (2) For each: did it become a NOT NULL column inside a row (step 3a)? YES → enforced. NO, it lives in a link table (step 3b) → CAN'T enforce, list it.
+  - (3) Look for a rule that connects TWO diamonds (teach only courses you're qualified for). Always can't enforce.
+  - (4) Also lost: max 1 unless UNIQUE; total / disjoint specialization; exact counts, time order, value ranges.
+<!-- widths: 2.0,4.27 -->
+| Kind of lost rule | "...because" to copy |
+|---|---|
+| a min 1 that went into a link table | "...because it is stored in a separate table, and nothing forces a row to exist there." |
+| a rule linking two diamonds | "...because it connects two relationships, and a foreign key can only check one." |
+  - Plug in, enforced: "**Enforced:** each [box] has [rule], because [key] is a NOT NULL foreign key in [TABLE]."
+  - Plug in, lost: "**Not enforced:** the tables cannot enforce that [rule in words], because [copy from table]. It must be enforced by application code."
+- **FULL MODEL ANSWER (course admin):** COURSE(__cnb__, cname) · TEACHER(__tnb__, tname) · STUDENT(__snb__, sname) · SESSION(__location__, __date__, *cnb*), cnb refers to COURSE, NOT NULL · PREREQUISITE(__*cnb*__, __*prereq_cnb*__), both refer to COURSE · QUALIFIED(__*cnb*__, __*tnb*__), cnb refers to COURSE, tnb refers to TEACHER · TEACHES(__*tnb*__, __*location*__, __*date*__), tnb refers to TEACHER, (location, date) refers to SESSION · ENROLLMENT(__*location*__, __*date*__, __*snb*__, result), (location, date) refers to SESSION, snb refers to STUDENT. **Enforced:** each session has exactly one course (cnb NOT NULL in SESSION). **Not enforced:** each session has one or more teachers (stored in TEACHES, nothing forces a row); a teacher only teaches sessions of courses they're qualified for (connects teaches + qualified). Application code.
 
 ## A. ER/EER DETAIL (backup for F3)
 

@@ -176,6 +176,11 @@ def build():
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.add_run().add_picture(m.group(1), width=Cm(float(m.group(2))))
             continue
+        if s.startswith("  - "):
+            p = doc.add_paragraph(); fmt(p, cur[0])
+            p.paragraph_format.left_indent = Cm(0.42); p.paragraph_format.first_line_indent = Cm(-0.16)
+            runs(p, "◦ " + s[4:], cur[0])
+            continue
         if s.startswith("- "):
             p = doc.add_paragraph(); fmt(p, cur[0])
             p.paragraph_format.left_indent = Cm(0.18); p.paragraph_format.first_line_indent = Cm(-0.18)
