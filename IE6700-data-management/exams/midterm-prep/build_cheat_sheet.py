@@ -103,6 +103,11 @@ def add_table(doc, rows, fixed=None, size=None):
             runs(p, txt.strip(), size, bold=(ri == 0))
             if ri == 0:
                 shade(cell._tc, "D9E1F2")
+            # keep the whole table together: every row but the last sticks to the next one
+            if ri < len(rows) - 1:
+                p.paragraph_format.keep_with_next = True
+        trPr = t.rows[ri]._tr.get_or_add_trPr()
+        cs = OxmlElement("w:cantSplit"); trPr.append(cs)
     # grid widths
     grid = t._tbl.tblGrid
     for gc, w in zip(grid.findall(qn("w:gridCol")), widths):
@@ -129,6 +134,9 @@ def build():
 
     def flush_table():
         if table:
+            # the line introducing the table stays with it
+            if doc.paragraphs:
+                doc.paragraphs[-1].paragraph_format.keep_with_next = True
             add_table(doc, [[c for c in row] for row in table], pending.pop() if pending else None, cur[0] - 0.3)
             table.clear()
             sp = doc.add_paragraph(); fmt(sp, 1, 1.5)

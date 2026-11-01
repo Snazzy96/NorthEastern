@@ -219,7 +219,7 @@ Primary key = __underline__ (Ctrl+U). Foreign key = *italic* (Ctrl+I). Also writ
   - HR: WORKS ON → add WORKS_ON(__*SSN*__, __*pnr*__, hours): "SSN refers to EMPLOYEE, pnr refers to PROJECT, all NOT NULL. hours is an attribute of the relationship."
   - Box linked to itself + M:N → same key twice, rename one: PREREQUISITE(__*cnb*__, __*prereq_cnb*__), both refer to COURSE.
 - Rare boxes: weak (double rectangle) → key = partial key + *owner's key*, owner key NOT NULL. Double oval → its own table (__*owner key*__, __value__). Specialization → pick an option from C4 and say why (keeps the most rules, fewest NULLs).
-**STEP 4. MIN-1 SWEEP (the "can't enforce" list, always write it).** Back to the picture. Finger on every number whose MIN is 1. Skip anything starting with 0.
+**STEP 4. MIN-1 SWEEP (the "can't enforce" list, always write it).** Back to the picture. Finger on every number whose MIN is 1. Skip anything starting with 0. **Go NUMBER by number, NOT box by box:** write one row per number, "[number] touching [box] ([diamond]) → yes / no". Going by box hides the 1..N's, and those are the answers.
 <!-- widths: 1.2,1.6,3.47 -->
 | Number | Enforced? | Why |
 |---|---|---|
@@ -238,6 +238,7 @@ Primary key = __underline__ (Ctrl+U). Foreign key = *italic* (Ctrl+I). Also writ
 **STEP 5. ASSEMBLE THE FINAL ANSWER (copy, in this order):** (a) your table list from step 1 WITH the step 3 columns added, plus the step 3 new tables, each with its "refers to" line · (b) the Enforced lines from step 4 · (c) the Not enforced lines from step 4. Done.
 - **HR FINAL ANSWER:** EMPLOYEE(__SSN__, ename, address, *dnr*, *SupSSN*): dnr refers to DEPARTMENT, NOT NULL; SupSSN refers to EMPLOYEE, NULL allowed · DEPARTMENT(__dnr__, dname, dlocation, *MgrSSN*): MgrSSN refers to EMPLOYEE, NOT NULL, UNIQUE · PROJECT(__pnr__, pname, pduration, *dnr*): dnr refers to DEPARTMENT, NOT NULL · WORKS_ON(__*SSN*__, __*pnr*__, hours): SSN refers to EMPLOYEE, pnr refers to PROJECT, all NOT NULL. **Enforced:** each employee works in exactly one department, each project has exactly one department, each department has exactly one manager (NOT NULL foreign keys). **Not enforced:** each department has one or more employees; each department is in charge of one or more projects (nothing forces at least one row to point at it); a manager works in the department they manage (connects two relationships). Application code.
 **NOTES (the why, if you blank):**
+- 1:N = one-to-many, M:N = many-to-many (M and N are just two letters for "many"; the two manys can be different amounts). Read them from the MAXES only.
 - ..1 = "only one" = fits in one cell → column. ..N = "many" = T1, T2, T3 in one cell breaks 1NF → new table, one row per pairing.
 - **A foreign key is a COPY of another table's primary key** (same values, nothing combined, not a superkey). Only the NAME may change, for its role (MgrSSN, SupSSN both hold SSNs from EMPLOYEE). PQ: the ID column in your main table you merge on. **One diamond = one foreign key column**, never shared (Alice's boss is not always who runs her department).
 - **"Refers to":** LEFT = a column (lowercase). RIGHT = the TABLE it came from. RIGHT: "SupSSN refers to EMPLOYEE". WRONG: "SupSSN refers to SSN", "SESSION refers to TEACHER".
