@@ -196,7 +196,7 @@ Primary key = __underline__ (Ctrl+U). Foreign key = *italic* (Ctrl+I). Also writ
 <!-- widths: 2.0,4.27 -->
 | Kind of lost rule | "because..." |
 |---|---|
-| a 1..N | "...nothing forces at least one [row] to point at it." |
+| a 1..N | "...nothing forces at least one [row] to point at it." Both blanks = the box the 1..N TOUCHES ("one or more projects ... at least one project"). |
 | a min 1 inside a new table | "...it is stored in a separate table, and nothing forces a row to exist there." |
 | a rule linking two diamonds | "...it connects two relationships, and a foreign key can only check one." |
 - HR: 1..1 WORKS IN, 1..1 IN CHARGE OF, 1..1 MANAGES → enforced. 1..N touching EMPLOYEE (WORKS IN), 1..N touching PROJECT (IN CHARGE OF) → lost. Two diamonds: a manager should work in the department they manage (MANAGES + WORKS IN) → lost.

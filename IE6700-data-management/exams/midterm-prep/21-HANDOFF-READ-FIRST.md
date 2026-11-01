@@ -66,7 +66,12 @@ Alex restarted on purpose. **Nothing below is optional context. This file IS the
 6. BCNF: tested an arrow that had already moved to another table.
 7. **Look-across flipped** on organizes: read the 1..1 next to COURSE as counting sessions. The number counts the box it TOUCHES.
 
-## 4. NEXT STEP: Mapping block (my last message was "say go for mapping"; he restarted instead. Start here.)
+## 3b. LIVE STATE (updated Sun Nov 1 evening)
+- Mapping taught on rq6.11 (all rules) + HR fig3.21 done SOLO through step 4 (he got all 5 min-1 numbers right once laid out as a table). Last open item: the two-diamond "not enforced" sentence (answer: "department"). Then STEP 5 assemble = the HR FINAL ANSWER on the cheat sheet. He hit "brain melting" here and took a break.
+- Cheat sheet v2 F4 is now a strict 5-step recipe (table list → diamond list → per-label recipe → min-1 sweep → assemble) with HR worked through every step + notes block. Rebuilt, committed. **Page count NOT checked yet** (F4 roughly tripled, may exceed 4 pages; trim old section C1-C3 mapping backup first if so). cheatprobe pops Word, warn Alex.
+- Remaining tonight (shrink if he's tired): short break → mini mock (1 of each type, maybe just 2) → page check + print. Theory is optional. Mon 9:30 warm-up from miss log, which now includes the mapping misses.
+
+## 4. NEXT STEP (original, now done): Mapping block (my last message was "say go for mapping"; he restarted instead. Start here.)
 **Open the figure first:** `Start-Process "C:\Users\alexa\code\NorthEastern\IE6700-data-management\exams\midterm-prep\drill\figs\rq6.11-course-admin-ER.jpeg"`
 
 **Re-show the diagram facts in text** (he already read these sentences himself):
