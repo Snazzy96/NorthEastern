@@ -1,6 +1,16 @@
 # Cheat sheet change ledger (apply all in one final draft Sun night, then print)
 
+## DESIGN RULES for the final draft (Alex, Oct 31). These override everything else
+- **Not cryptic.** Plain words, no unexplained shorthand (no FD/CK/NN; write "functional dependency", "candidate key", "not null"). If he'd forget what a line means under stress, rewrite it.
+- **Callbacks between steps.** Every step names what to look at from an earlier step: e.g. 2NF = "look at your NON-PRIME list from step 0: does each one need the WHOLE key?" Never assume he remembers which list a test uses.
+- **Formula + injected example.** Each recipe step is followed by its mini worked example (Car, TimeSheet, BankAccount, School/Enrollment, Supplies, CourseMaterial) so he can pattern-match.
+- **Small lookup tables over prose** wherever there's a choice between options (Alex asked for "like this" on the recursive two-verb table): arrow patterns, number → words, maxes → ratio, p/t d/o, recursive verbs, 2NF vs 3NF. The build script must render md tables (check `build_cheat_sheet.py` handles them; add support if not).
+- **Exam sentences to copy.** Fill-in-the-blank sentence for every verdict (pass and fail) and for the final list.
+- **Font can shrink** (now Arial 6.5 pt; 6 pt is OK, test-print a page) and the UML/chapter-theory sections can be cut harder to make room. The four recipes (keys, normalize, read ER, map) get priority space, ideally the whole front of page 1 + page 2.
+
 Source: `14-cheat-sheet.md` → rebuild with `build_cheat_sheet.py` → check it's still 4 pages (`cheatprobe.ps1`) → print double-sided at actual size.
+
+> Status note (Nov 1): rows 1-22 are already applied in `14-cheat-sheet-v2.md` (section 0). Mapping rows go in next, into v2's F4 section.
 
 | # | Added | Section | Change | Status |
 |---|---|---|---|---|
@@ -17,17 +27,54 @@ Source: `14-cheat-sheet.md` → rebuild with `build_cheat_sheet.py` → check it
 | 11 | Sat Oct 31, N4 miss | F2 2NF/3NF | "Half the key → 2NF. Non-key → non-key → 3NF. 2NF trick: scan arrows whose LEFT side is only part of the key. (Not the same as the keys trick 'never on the right'.)" | pending |
 | 12 | Sat Oct 31, N4 miss | F2 BCNF | "After a split, only test arrows whose columns ALL live in that table." | pending |
 | 13 | Sat Oct 31, N4 | F2 Final | "Self-check: tick every original column once. Link table key = 2 FKs (normal)." | pending |
+| 14 | Sun Nov 1, N8 | F2 2NF (Alex's own method, keep his wording) | "2NF method: (1) write out the HALVES of EVERY candidate key (dog: DogID, ClassID, TrainerID). (2) Go down your NON-PRIME list from step 0, NOT the right side of the arrows. (3) For each non-prime ask: does one half ALONE decide it? Yes → it moves out with that half." Check against BOTH/ALL candidate keys (TrainerName only fails against {DogID, TrainerID}). | pending |
+| 15 | Sun Nov 1, N8 | F2 split | "In the breakout table the ID = PRIMARY key (its home). In the main table the same ID = FOREIGN key (points home). Like PQ: unique in lookup, repeats in main. Name never = key." | pending |
+| 16 | Sun Nov 1, N8 | F2 3NF | "Check EVERY table after a split, one line each (breakouts can carry the problem: School's Student table failed 3NF). Shortcut: 0-1 non-prime → passes." | pending |
+| 17 | Sun Nov 1, N8 | F2 1NF | "1NF reason is about CELLS, not arrows: 'no composite and no multi-valued attribute'." | pending |
+| 18 | Sun Nov 1, N8 | F1 | "Prime BECAUSE it's in a candidate key (not because of an arrow)." | pending |
+| 19 | Sun Nov 1, ER read | F3 top (Alex: "I need the sentence formula each time"; the abstract version confused him, USE THIS ONE) | **3 finger steps:** (1) finger on a number, which box is it TOUCHING? that's what you count. (2) "One [OTHER box] has ___ [box you're counting]." (3) 1..1 = exactly one · 0..1 = zero or one · 1..N = one or more · 0..N = zero or more. (Old abstract version, don't use: "Each [OTHER box] [verb] [min] to [max] [THIS box]" where THIS box = the one the numbers sit next to.) Then: "Ratio = the two maxes (1:1 / 1:N / M:N). Participation: min 1 = mandatory (total), min 0 = optional (partial)." Worked example HR WORKS IN: 1..N next to EMPLOYEE → "Each department has 1 to many employees"; 1..1 next to DEPARTMENT → "Each employee works in exactly 1 department"; 1:N. | pending |
+| 20 | Sun Nov 1, ER read | F3 attributes | "Oval on a DIAMOND = a 'per X per Y' fact (hours per employee per project) → it goes in the link table when mapping." Callback to the 'per' arrow rule. | pending |
+| 21 | Sun Nov 1, ER read | F3 shapes | 4-shape table: rectangle = thing (table) · oval = fact (column) · underlined oval = ID (key) · diamond = connection (link). | pending |
+| 22 | Sun Nov 1, ER read | F3 (Alex: "I'll explain it like a 5-year-old without plug-in formulas") | **ER PHRASEBOOK**: fill-in professional sentences for every ER question type: cardinality pair + ratio/participation, attribute on relationship, recursive, composite key, specialization p/t d/o, aggregation, weak entity, multi-valued/derived/composite attribute, yes/no. Text = "ER phrasebook" section at the bottom of this file (copy into F3 verbatim). | pending |
 
 ## Miss log (what Alex got wrong, to re-drill Sun + Mon warm-up)
 - one vs unique (×2: Description, OwnerName) → re-test Sun
 - "per" arrow direction (K4 rule 3)
 - picked a non-minimal key {EmployeeNo, EmpName} (N1) → fixed with the "never on the right" trick
 - 1NF flatten: put the list FK in the outer table (N4)
+- ER look-across flipped on organizes (Sun): read 1..1 next to COURSE as counting sessions. Re-drill.
 - labeled a partial dependency as 3NF (N4); used MajorCode → ClassCode instead of StudentID
 - BCNF: tested an arrow that had moved to another table (N4)
+- Arrow DIRECTION ×2 more (N8, Sun): wrote DogName, Owner -> DogID (should be DogID -> DogName, OwnerName) and reversed the "per" rule (DogID, TrainerID -> ClassID instead of DogID, ClassID -> TrainerID). → cheat sheet: "The thing that HAS goes LEFT. The thing it has goes RIGHT. 'Each dog has one name' → DogID -> DogName." Re-drill Mon warm-up.
 
 ## Text for #1 (paste into F1)
 Car(RegNo, EngineNo, Model, Color); unique reg no + unique engine no.
 FDs: RegNo → EngineNo, Model, Color (unique reg no) | EngineNo → RegNo, Model, Color (unique engine no)
 CKs: {RegNo}, {EngineNo}: each alone determines all, can't be smaller | PK: {RegNo} | Alt key: {EngineNo}
 Prime: RegNo, EngineNo | Non-prime: Model, Color | Superkeys: any set containing RegNo or EngineNo, e.g. {RegNo, Color}
+
+## ER phrasebook (ledger #22, paste into F3 verbatim)
+1. **Each end of a line (one sentence per number):** "Each [OTHER entity] [verb] [exactly one / zero or one / one or more / zero or more] [entity the number touches] ([min..max])."
+2. **Ratio + participation (one sentence per diamond):** "[REL] is a [one-to-one (1:1) / one-to-many (1:N) / many-to-many (M:N)] relationship. Participation is [mandatory / optional] for [entity]." **Participation rule: look at the SUBJECT of each sentence from #1.** "Each SESSION is organized by exactly one course" → SESSION mandatory. "Each COURSE organizes zero or more sessions" → COURSE optional. (Min 1 in the sentence → its subject is mandatory; min 0 → optional. The min printed next to X tells you about the OTHER box's participation.)
+3. **Attribute on a diamond:** "[attr] is an attribute of the relationship [REL], because it depends on the combination of [A] and [B] (e.g. one result per student per session), not on either entity alone."
+4. **Recursive (a box linked to ITSELF). 2 ends = 2 sentences: one fact seen from both sides.** (This example clicked for Alex; print it as is.)
+   - The fact: "DB101 must be taken before DB201."
+     - DB201's view: "I **have** a prerequisite: DB101."
+     - DB101's view: "I **am a prerequisite for** DB201."
+   - Each recursive diamond has **two verbs**, one per direction. Write one sentence with each:
+
+     | Diamond | Verb 1 | Verb 2 |
+     |---|---|---|
+     | prerequisites | has as prerequisite | is a prerequisite for |
+     | supervises | supervises | is supervised by |
+     | married to | is married to | is married to |
+     | contains (parts) | contains | is contained in |
+
+   - Template: "[DIAMOND] is a recursive relationship on [BOX]: each [BOX] [verb 1] [zero or more / ...] [BOX]s, and each [BOX] [verb 2] [zero or one / ...] [BOX]. It is [1:1 / 1:N / M:N]."
+5. **Two+ underlined ovals:** "The key of [ENTITY] is the composite key ([attr1], [attr2]): neither alone identifies a [entity], but together they do."
+6. **Specialization:** "[SUB] is a [partial/total], [disjoint/overlapping] specialization of [SUPER]: every [SUB] is a [SUPER], [not every / every] [SUPER] must belong to a subclass, and a [SUPER] [cannot / can] belong to more than one subclass."
+7. **Aggregation:** "[BOX] is an aggregation: the relationship [REL] between [A] and [B] is treated as one higher-level entity type, so [C] can relate to the combination."
+8. **Weak entity:** "[WEAK] is a weak entity type: it has no key of its own and is identified by its partial key [attr] (solid underline) together with the key of its owner [OWNER] (dashed), through the identifying relationship [REL] (double diamond, 1..1 next to the owner)."
+   - Not weak: "[E] is not weak: although it must be related to [OWNER] (1..1, existence dependency), it has its own key [attr]."
+9. **Attribute types:** double oval = "multi-valued (a [entity] can have several [attr])"; dashed oval = "derived (calculated from [source], not stored)"; oval with child ovals = "composite (made of [parts])".
+10. **Yes/no question:** "[Yes/No]: [the exact symbol or cardinality, e.g. the 0..1 next to X / the p on the specialization] shows that ..."

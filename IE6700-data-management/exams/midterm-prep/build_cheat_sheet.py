@@ -1,5 +1,8 @@
 """Build 14-cheat-sheet.docx from 14-cheat-sheet.md.
 A4, narrow margins, 3 newspaper columns, Arial 6.5 pt body. Markup: **bold**, __underline__, *italic*, \\* literal.
+Markdown tables (| a | b |) render full column width; <!-- widths: 1,2 --> before a table fixes column ratios.
+<!-- small --> ... <!-- /small --> renders the enclosed block at BODY - 0.7 pt.
+Usage: python build_cheat_sheet.py [body_pt] [src.md] [out.docx]
 Run with the system python (python-docx) from this folder."""
 import re
 import sys
@@ -10,9 +13,10 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-SRC = "14-cheat-sheet.md"
-OUT = "14-cheat-sheet.docx"
 BODY = float(sys.argv[1]) if len(sys.argv) > 1 else 6.5
+SRC = sys.argv[2] if len(sys.argv) > 2 else "14-cheat-sheet.md"
+OUT = sys.argv[3] if len(sys.argv) > 3 else "14-cheat-sheet.docx"
+SMALL = BODY - 0.7  # size inside <!-- small --> ... <!-- /small --> blocks
 TAB = BODY - 0.3
 MARGIN = 0.85
 GAP = 0.25
@@ -75,7 +79,8 @@ def runs(p, text, size, bold=False, color=None):
     flush()
 
 
-def add_table(doc, rows, fixed=None):
+def add_table(doc, rows, fixed=None, size=None):
+    size = size or TAB
     ncol = len(rows[0])
     t = doc.add_table(rows=len(rows), cols=ncol)
     t.style = "Table Grid"; t.alignment = WD_TABLE_ALIGNMENT.LEFT; t.autofit = False
@@ -94,8 +99,8 @@ def add_table(doc, rows, fixed=None):
     for ri, r in enumerate(rows):
         for ci, txt in enumerate(r):
             cell = t.cell(ri, ci); cell.width = Cm(widths[ci])
-            p = cell.paragraphs[0]; fmt(p, TAB)
-            runs(p, txt.strip(), TAB, bold=(ri == 0))
+            p = cell.paragraphs[0]; fmt(p, size)
+            runs(p, txt.strip(), size, bold=(ri == 0))
             if ri == 0:
                 shade(cell._tc, "D9E1F2")
     # grid widths
@@ -120,10 +125,11 @@ def build():
     started = False
     table = []
     pending = []
+    cur = [BODY]
 
     def flush_table():
         if table:
-            add_table(doc, [[c for c in row] for row in table], pending.pop() if pending else None)
+            add_table(doc, [[c for c in row] for row in table], pending.pop() if pending else None, cur[0] - 0.3)
             table.clear()
             sp = doc.add_paragraph(); fmt(sp, 1, 1.5)
 
@@ -135,6 +141,10 @@ def build():
             table.append([c for c in s.strip("|").split("|")])
             continue
         flush_table()
+        if s == "<!-- small -->":
+            cur[0] = SMALL; continue
+        if s == "<!-- /small -->":
+            cur[0] = BODY; continue
         mw = re.match(r"^<!-- widths: ([\d.,]+) -->$", s)
         if mw:
             pending.append([float(x) for x in mw.group(1).split(',')]); continue
@@ -167,12 +177,12 @@ def build():
             p.add_run().add_picture(m.group(1), width=Cm(float(m.group(2))))
             continue
         if s.startswith("- "):
-            p = doc.add_paragraph(); fmt(p, BODY)
+            p = doc.add_paragraph(); fmt(p, cur[0])
             p.paragraph_format.left_indent = Cm(0.18); p.paragraph_format.first_line_indent = Cm(-0.18)
-            runs(p, "• " + s[2:], BODY)
+            runs(p, "• " + s[2:], cur[0])
             continue
-        p = doc.add_paragraph(); fmt(p, BODY)
-        runs(p, s, BODY)
+        p = doc.add_paragraph(); fmt(p, cur[0])
+        runs(p, s, cur[0])
     flush_table()
     doc.save(OUT)
     print("saved", OUT, "body", BODY, "colw %.2f cm" % COLW)

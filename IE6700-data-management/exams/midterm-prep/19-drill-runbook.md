@@ -1,5 +1,7 @@
 # Drill runbook for Sat Oct 31 (the one file to load at session start)
 
+> **Nov 1 restart: read `21-HANDOFF-READ-FIRST.md` BEFORE this file.** It holds the live session state (what's done, miss log, next step = mapping). This runbook is now the drill bank.
+
 **Countdown:** the midterm locks Mon Nov 2, 1:59 pm KST. Alex is cramming all day Sat + Sun and taking it Mon 10-11 am KST (going in to work late). 120 min in one sitting; starting by 11:00 still leaves about a 1 h buffer.
 
 ## What the professor said on Oct 28 (overrides older guesses)

@@ -5,7 +5,8 @@
 - Summer 2026 DADS6400 ✅ DONE (both Coursera certs issued; grade block below kept for reference).
 
 ## 🔴 STANDING COUNTDOWN — surface at the START of every session
-- **2026-10-30: Sat Oct 31 = drill day. Start with `IE6700-data-management/exams/midterm-prep/19-drill-runbook.md`.** Per the prof Oct 28: no MCQ, typed answers, no drawing, UML low. The Summer 2 2021 final is keyed in `16` S1-S3.
+- **2026-11-01 (restart mid-cram): read `IE6700-data-management/exams/midterm-prep/21-HANDOFF-READ-FIRST.md` FIRST.** Midterm Mon Nov 2, Alex starts 10-11 KST (hard latest 11:30), locks 1:59 pm. Done: keys, normalization 1NF-4NF, ER reading. Left: mapping → mini mock → theory → finalize + print cheat sheet v2 → Mon 9:30 warm-up. Also Mon 13:59: upload 6600 Lab 8 + EDA Parts 3-4.
+- (old) 2026-10-30: Sat Oct 31 = drill day, `19-drill-runbook.md`. Per the prof Oct 28: no MCQ, typed answers, no drawing, UML low. The Summer 2 2021 final is keyed in `16` S1-S3.
 - **6700 MIDTERM — Mon Nov 2, 1:59 pm KST (Sun Nov 1 11:59 pm ET; US DST ends Nov 1, so it's 1:59 not 12:59, per Canvas 2026-10-25).** 15%. Proctored: Respondus LockDown Browser + webcam. **Verified on Canvas 2026-10-21 (announcement Oct 20 + exam page, assignment 3261675): Modules 1–7 ONLY, NO SQL. 8 written questions, 120 min, one attempt, can't exit and re-enter. Closed book BUT a 2-page cheat sheet (two A4 sheets, both sides) is allowed.** Open now (unlocked Sep 28), locks Nov 5.
   - [x] **Commute podcast ✅ ALL 8 BUILT on ElevenLabs 2026-10-22** (Roger + Hope, eleven_v3, chunked pacing, 24–27 min each, ~21 min at 1.2×; Alex upgraded to Creator). Listening plan: 2 drives/day → all 8 by Mon Oct 26, then second pass on 3, 6, 7, 2. Next offered: written mock midterm in the professor's format (8 Q / 120 min, M1–7). Free-voice backups + samples in `extras/`.
   - [x] **Commute podcast (2026-10-21):** 8 × ~20 min episodes, scripts in `IE6700-data-management/exams/podcast/scripts/`, MP3s to `OneDrive\Desktop\Northeastern\6700 Midterm Podcast\`. Sources include the professor's own Faculty Connect slides + session summaries wk2–6, now in `lectures/faculty-connect/` (pdf + extracted txt). Alex's ElevenLabs = Starter plan (40k credits, 21.9k left on 10-21); key in Landlord-Relay `.env` (Alex OK'd use for this). Free fallback: `build_episode_free.py` (edge-tts).
@@ -15,7 +16,7 @@
   - [x] **Prep kit built 2026-10-11 → `IE6700-data-management/exams/midterm-prep/`** (README, ER/EER cheatsheet + 9 concept diagrams, HomeRelay reference model, Practice Set 1 tutor key + 9 diagrams, M1-5 review + 130 flashcards, M6-8 teach-ahead with HomeRelay mapping/normalization/SQL, mock exam A (Hangang Coffee) + key + 4 figures, 60-Q MC exam B, day-by-day study plan Oct 12 to Nov 2, external resources incl. pdbmbook.com quiz engine + author videos). ~32k words.
   - **⚠️ Cardinality convention is LOOK-ACROSS** (verified vs Ch 3 slides 19/21; see memory). HW1 drew/footnoted the opposite and was not dinged. Before Milestone 2: fix `assignments/hw1/diagram_lib.py` `link()` docstring + card placement so new diagrams are right.
   - [ ] Start study plan (`midterm-prep/09-study-plan.md`). Was due to start Mon Oct 12, slipped with Week 5. Start Oct 13.
-- **6700 FINAL — Fri Dec 18.** 18%. Same proctoring. Milestone 5 presentation same day.
+- **6700 FINAL — Fri Dec 18.** 18%. Same proctoring. Milestone 5 presentation same day. **Start cramming ~6 weeks out (≈Nov 6), reuse the midterm method + miss log: handoff file section 8 + memory project_6700_final_cram.** Fall 2021 final = mapping 25 + normalization 25 + SQL/NoSQL.
 - **6600 has ZERO exams, no Respondus** (verified 2026-10-11). 6700 Quizzes 2-5 are closed-book honor system, 14 min, NOT proctored. Coursera AYLs say "monitored for AI-usage" but are not proctored. That is the complete list of proctored items.
 - **Days to midterm as of 2026-10-11: 22.** Alex's reaction when he learned: gut punch. He has "not absorbed" the course so far; the kit + plan assume a 3-week cram at ~1 hr/day. Open each session with the countdown and the day's plan item.
 
@@ -142,6 +143,7 @@ Done: Disc 4 initial post (on time), HW #1 fully built, 6600 Labs 4 + 5 built, M
 - [x] Coursera AYL 6700 M4 EER 100%, UML 100%; 6600 M4 90% ✅ 2026-10-05. Still open: Week 5: 6700 Quiz #2 (Canvas, 14 min closed book) + 4 AYL, 6600 M5 AYL.
 
 ### Topics to Revisit (Fall)
+- **6700 midterm cram miss log (Oct 31-Nov 1):** one vs unique (one-way arrow unless "unique"); arrow direction (the thing that HAS goes left, ×3); non-minimal key; 1NF list FK goes in the NEW inner table; partial (2NF) vs transitive (3NF); BCNF only tests arrows still in that table; look-across (the number counts the box it TOUCHES). Full log: `20-cheat-sheet-ledger.md`.
 - **6700 normal forms on a whole model (Quiz #3 Q6 miss, 2026-10-25):** BOOK(ISBN,...,publishername) with "a book can have multiple publishers" assumption. Practice judging 1NF/2NF/3NF when the stated assumptions clash with the keys. Midterm-relevant.
 
 ---
@@ -359,6 +361,8 @@ Done: Disc 4 initial post (on time), HW #1 fully built, 6600 Labs 4 + 5 built, M
 - **Project rubric = completeness, not correctness, for the last 2 pts/task** (from Project 1, graded 2026-06-28; memory: feedback_project_grading_completeness). Three deductions, all the same shape: (1) **Task 1 −1** — justified scaling for both algorithms *lumped together*; should address each method separately (K-Means centroids via Euclidean distance vs hierarchical linkage dominated by widest-range feature). (2) **Task 2 −2** — critiqued the elbow (natural grouping k=3 < the 4 labels) but didn't **affirm the elbow is still useful as a verification tool** even when K is known. When you critique a method, acknowledge its valid use. (3) **Task 4 −3, the biggest single lever** — reported cluster **sizes/counts** but not **membership**; "show the clustering solution" means list *which* countries are in each. RULE for Project 2+: read each task verb literally, go one level more granular than feels necessary.
 
 ## Last Session
+**2026-10-31 to 11-01 — 6700 midterm cram (buddy mode).** Keys K1-K4, normalization N1/N3/N4/N8/N13 + BCNF, ER reading (HR ER/EER, course-admin rq6.11) done; misses + cheat-sheet asks logged in `20-cheat-sheet-ledger.md`; cheat sheet v2 drafted (not Word-verified). Alex restarted mid-session → full state in `21-HANDOFF-READ-FIRST.md`. Next: mapping.
+
 **2026-07-26 — M11 graded perfect + A1 hand-written (3 revisions) + A3 P4 fixed.**
 - M11 Lab 100/100 + Quiz 100/100 = third straight perfect week.
 - Deadline windows from Canvas: A1 open until **Jul 29**, A2 until Aug 5, **A3 Aug 9 hard stop (no grace)**. All three assignments 20/20/20/40 — P4 double-weighted.
