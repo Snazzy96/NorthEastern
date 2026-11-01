@@ -12,6 +12,7 @@ DRAFT v2 (Nov 1, built from 20-cheat-sheet-ledger.md). Build: python build_cheat
 | an ER/EER PICTURE + "what does X mean / is it possible that / which cardinality" | **F3** | phrasebook sentence + "because [symbol]" |
 | an ER/EER PICTURE + "map / convert to relational / tables" | **F4** | table list + enforced / not enforced |
 **About 15 min per question. Every claim gets "because [the rule / the symbol]". The written rules decide, NEVER the sample rows.**
+**GAME PLAN (120 min, 8 questions, one sitting):** (1) Skim all 8 first (2 min), label each F1 / F2 / F3 / F4 with the table above. (2) Do the ones that feel easiest first. (3) Type your step lists right in the answer box (arrow list, diamond list...), then the final answer under them: shown steps earn partial credit. (4) Stuck 5 min → write what you have + a plug-in sentence, move on, come back. (5) Never leave a box blank. (6) Last 10 min: fill blanks, check every "refers to" points at a TABLE. You cannot exit and re-enter.
 
 ### F1 KEYS (do the steps IN ORDER; each writes a list the next step uses)
 **STEP 1. Write your ARROW LIST.** Go down the written rules one at a time, one arrow per rule, reason in brackets. Type arrows as -> in the exam box. (Step 2 uses this list. F2 step 0 reuses it.)
