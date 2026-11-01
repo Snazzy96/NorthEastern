@@ -53,6 +53,9 @@ Source: `14-cheat-sheet.md` → rebuild with `build_cheat_sheet.py` → check it
 - BCNF: tested an arrow that had moved to another table (N4)
 - **M:N mapped as two foreign keys** (Sun, qualified): put tnb in COURSE and cnb in TEACHER instead of a new link table. Why it breaks: a course with 3 teachers would need 3 values in one cell = breaks 1NF (callback). Cheat sheet: "M:N = NEVER touch the two box tables. Build a THIRD table." Re-drill Mon.
 - **Foreign key sentence used table names on both sides** (Sun, teaches): wrote "SESSION refers to TEACHER". Fix: "[COLUMN] refers to [TABLE] it came from" → "tnb refers to TEACHER". Cheat sheet: "left of 'refers to' = a column; right = the table that column came from."
+- **1:N foreign key in the WRONG table** (Sun, HR IN CHARGE OF): put pnr into DEPARTMENT; the 1..1 touches DEPARTMENT so dnr goes into PROJECT. Self-check to add to F4 step 3a: "Read your row out loud: can this one cell hold the answer? A department is in charge of 1..N projects → many → won't fit → wrong table." Also forgot NOT NULL + the sentence on both (×2). Re-drill Mon.
+- "Refers to" right side = a COLUMN (SupSSN refers to SSN) → must be a TABLE (EMPLOYEE). 2nd refers-to miss, re-drill Mon.
+- Asked if a foreign key is a "new column from thin air or a superkey" → added "What a foreign key IS" line to F4 (copy of another table's key, renamed for role). Also added 1:1 recipe line (UNIQUE explained).
 - Didn't know where "M:N" comes from. Cheat sheet line: "M and N = two different letters for 'many' (the two manys can be different amounts). N:N would mean the same amount both ways."
 - Arrow DIRECTION ×2 more (N8, Sun): wrote DogName, Owner -> DogID (should be DogID -> DogName, OwnerName) and reversed the "per" rule (DogID, TrainerID -> ClassID instead of DogID, ClassID -> TrainerID). → cheat sheet: "The thing that HAS goes LEFT. The thing it has goes RIGHT. 'Each dog has one name' → DogID -> DogName." Re-drill Mon warm-up.
 

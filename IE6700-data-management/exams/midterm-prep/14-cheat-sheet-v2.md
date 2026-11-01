@@ -158,40 +158,56 @@ Shorthand used later on this sheet: PK = primary key, FK = foreign key, FD = fun
 - **10. Yes/no:** "[Yes / No]: [the exact symbol or number, e.g. the 0..1 next to X / the p on the specialization] shows that ..."
 - **Story vs diagram mismatch:** for each story rule, check min, max, missing or extra box, attribute in the wrong place. A rule with no symbol (exact counts like "exactly 2", time order, value ranges) → "cannot be drawn; document it as a business rule."
 
-### F4 MAP TO TABLES + "CAN'T ENFORCE" LIST
-**Your answer = a LIST OF TABLES, then the enforced / not enforced lines.** Primary key = __underline__ (Ctrl+U). Foreign key = *italic* (Ctrl+I). Also write a plain line "Primary key: ... Foreign key: ... refers to ..." in case the formatting is lost.
-- **STEP 1. Every box → a table.** Ovals → columns. Underlined oval(s) → primary key (2 underlined = BOTH underlined, composite key).
-  - Plug in: "[BOX](__[underlined oval]__, [other ovals])" → COURSE(__cnb__, cname) · SESSION(__location__, __date__)
-- **STEP 2. Every diamond: read the two MAXES** (the number AFTER the dots; the min before the dots doesn't count here). Callback: same maxes as the F3 ratio table.
-<!-- widths: 1.5,1.6,3.17 -->
-| Is there a ..1 on the diamond? | Ratio | Do this |
+### F4 MAP TO TABLES + "CAN'T ENFORCE" LIST (do the steps IN ORDER, each one uses the list from the step before)
+Primary key = __underline__ (Ctrl+U). Foreign key = *italic* (Ctrl+I). Also write "X refers to Y" lines so it survives if formatting is lost.
+**STEP 1. Write your TABLE LIST (the boxes).** Every rectangle → one line. Ovals → columns. Underlined oval(s) → primary key (2 underlined = both underlined).
+- Write: [BOX](__key__, other ovals). Keep this list, step 3 adds to it.
+- HR: EMPLOYEE(__SSN__, ename, address) · DEPARTMENT(__dnr__, dname, dlocation) · PROJECT(__pnr__, pname, pduration)
+**STEP 2. Write your DIAMOND LIST (sort each diamond).** For EACH diamond: finger on its 2 numbers, read only the MAX (the part after the dots). Write one line per diamond: "[DIAMOND]: column / column + UNIQUE / new table".
+<!-- widths: 1.9,1.0,3.37 -->
+| Is there a ..1? | Ratio | Label it |
 |---|---|---|
-| YES, one side ..1 | 1:N | **ADD A COLUMN.** No new table. Still the same number of tables. |
-| NO, both ..N | M:N | **ADD A WHOLE NEW TABLE** (link table). One more table. |
-| YES, both sides ..1 | 1:1 | add a column on the mandatory side, NOT NULL + UNIQUE |
-- **Why:** ..1 = "only one" = fits in one cell. ..N = "many" = can't fit in one cell (T1, T2, T3 in one cell breaks 1NF), so it needs its own table, one row per pairing.
-- **STEP 3a. 1:N (add a column).** Finger on the ..1 number. The box it TOUCHES (callback: F3 finger step 1) = the "one" side. Copy ITS key into the OTHER box's table as a foreign key. Min of that same number: **1..1 → NOT NULL · 0..1 → NULL allowed.** Never combine the two tables.
-  - Plug in: "[TABLE](__key__, ..., *[one side's key]*). [diamond] is 1:N, so the key of [ONE side] goes into [OTHER side] as a foreign key. [key] refers to [ONE side], [NOT NULL / NULL allowed]."
-  - Example: organizes (1..1 touching COURSE, 0..N touching SESSION) → SESSION(__location__, __date__, *cnb*). organizes is 1:N, so the key of COURSE goes into SESSION as a foreign key. cnb refers to COURSE, NOT NULL.
-- **STEP 3b. M:N (new table).** Leave the two box tables ALONE. New table named after the diamond = both boxes' keys (a 2-column key brings both columns). Every key column is underlined (together = primary key) AND italic (each = foreign key). Order doesn't matter. Oval on the diamond tags along at the end, NOT underlined, NOT italic (it's not a key).
-  - Plug in: "[DIAMOND](__*[key A]*__, __*[key B]*__, [diamond oval]). [diamond] is M:N, so it becomes a new table. [key A] refers to [BOX A], [key B] refers to [BOX B], all NOT NULL."
-  - Example: ENROLLMENT(__*location*__, __*date*__, __*snb*__, result). enrollment is M:N, so it becomes a new table. (location, date) refers to SESSION, snb refers to STUDENT, all NOT NULL. result is an attribute of the relationship, so it goes in this table.
-- **"Refers to" rule:** LEFT of "refers to" = a COLUMN (lowercase). RIGHT = the TABLE it came from (its home). RIGHT: "tnb refers to TEACHER". WRONG: "SESSION refers to TEACHER".
-- **STEP 3c. Box linked to ITSELF.** M:N → new table with the same key twice; rename the 2nd for its role: PREREQUISITE(__*cnb*__, __*prereq_cnb*__), both refer to COURSE. (Row DB201 | DB101 = "DB201 has prerequisite DB101".) 1:N to itself → add a renamed column to the SAME table: EMPLOYEE(__ssn__, ..., *supervisor_ssn*), supervisor_ssn refers to EMPLOYEE, NULL allowed (the boss has none).
-- **Other boxes:** weak (double rectangle) → key = partial key + *owner's key*, owner key NOT NULL. Double oval (multi-valued) → its own table (__*owner key*__, __value__). Specialization → pick an option from C4 and say why (keeps the most rules, fewest NULLs).
-- **STEP 4. MIN-1 SWEEP = the "can't enforce" list (ALWAYS write it).**
-  - (1) Finger on every number whose MIN is 1 (1..1 or 1..N). Skip anything starting with 0.
-  - (2) For each: did it become a NOT NULL column inside a row (step 3a)? YES → enforced. NO, it lives in a link table (step 3b) → CAN'T enforce, list it.
-  - (3) Look for a rule that connects TWO diamonds (teach only courses you're qualified for). Always can't enforce.
-  - (4) Also lost: max 1 unless UNIQUE; total / disjoint specialization; exact counts, time order, value ranges.
+| yes, ONE end ..1 | 1:N | **column** |
+| yes, BOTH ends ..1 | 1:1 | **column + UNIQUE** |
+| no, both ..N (or ..M) | M:N | **new table** |
+- HR: WORKS IN: column · IN CHARGE OF: column · SUPERVISES: column (box linked to itself) · MANAGES: column + UNIQUE · WORKS ON: new table
+**STEP 3. Do each diamond on your step 2 list.** Go down the list. The label tells you which recipe to use. Write the sentence under it.
+- **"column" (1:N).** (1) Finger on the ..1 number. The box it TOUCHES = the "one" side (same as F3 finger step 1). (2) Copy that box's key into the OTHER box's line on your step 1 list, in italics. (3) Min of that same number: 1..1 → NOT NULL · 0..1 → NULL allowed. (4) Self-check: read the cell out loud, "each project's dnr = its ONE department." If a row would need several values, it's in the wrong table.
+  - Write: "[DIAMOND] is 1:N, so the key of [ONE side] goes into [OTHER side] as a foreign key. [key] refers to [ONE side], [NOT NULL / NULL allowed]."
+  - HR: WORKS IN (1..1 touching DEPARTMENT) → EMPLOYEE gets *dnr*: "dnr refers to DEPARTMENT, NOT NULL." IN CHARGE OF (1..1 touching DEPARTMENT) → PROJECT gets *dnr*: "dnr refers to DEPARTMENT, NOT NULL."
+- **"column" on a box linked to ITSELF.** Same recipe, but the column goes into that SAME box's line. Rename it for its role (it can't be called SSN twice).
+  - HR: SUPERVISES (0..1) → EMPLOYEE gets *SupSSN*: "SUPERVISES is a recursive 1:N relationship, so EMPLOYEE gets a foreign key to itself. SupSSN refers to EMPLOYEE, NULL allowed (the top boss has no supervisor)."
+- **"column + UNIQUE" (1:1).** Pick the ..1 with MIN 1 (the 1..1). Copy the key of the box it touches into the OTHER box (the mandatory side). Add NOT NULL, UNIQUE (UNIQUE stops one employee managing 2 departments).
+  - HR: MANAGES (1..1 touching EMPLOYEE) → DEPARTMENT gets *MgrSSN*: "MANAGES is 1:1, so the foreign key goes on the mandatory side (DEPARTMENT). MgrSSN refers to EMPLOYEE, NOT NULL, UNIQUE."
+- **"new table" (M:N).** Leave the step 1 lines ALONE. ADD a new line to your table list, named after the diamond: both boxes' keys (a 2-column key brings both columns), all underlined AND italic. An oval on the diamond tags along at the end, plain (no underline, no italic). Order doesn't matter.
+  - Write: "[DIAMOND] is M:N, so it becomes a new table. [key A] refers to [BOX A], [key B] refers to [BOX B], all NOT NULL."
+  - HR: WORKS ON → add WORKS_ON(__*SSN*__, __*pnr*__, hours): "SSN refers to EMPLOYEE, pnr refers to PROJECT, all NOT NULL. hours is an attribute of the relationship."
+  - Box linked to itself + M:N → same key twice, rename one: PREREQUISITE(__*cnb*__, __*prereq_cnb*__), both refer to COURSE.
+- Rare boxes: weak (double rectangle) → key = partial key + *owner's key*, owner key NOT NULL. Double oval → its own table (__*owner key*__, __value__). Specialization → pick an option from C4 and say why (keeps the most rules, fewest NULLs).
+**STEP 4. MIN-1 SWEEP (the "can't enforce" list, always write it).** Back to the picture. Finger on every number whose MIN is 1. Skip anything starting with 0.
+<!-- widths: 1.2,1.6,3.47 -->
+| Number | Enforced? | Why |
+|---|---|---|
+| 1..1 | YES | it became a NOT NULL column in step 3 |
+| 1..N | NO, list it | nothing forces at least one row to point at / pair with it |
+- Then add any rule that connects TWO diamonds (always NO). Also lost: exact counts, time order, value ranges, total/disjoint specialization.
+- Write, enforced: "**Enforced:** each [box] has exactly one [other box], because [key] is a NOT NULL foreign key in [TABLE]."
+- Write, lost: "**Not enforced:** the tables cannot enforce that [rule in words], because [reason]. It must be enforced by application code."
 <!-- widths: 2.0,4.27 -->
-| Kind of lost rule | "...because" to copy |
+| Kind of lost rule | "because..." |
 |---|---|
-| a min 1 that went into a link table | "...because it is stored in a separate table, and nothing forces a row to exist there." |
-| a rule linking two diamonds | "...because it connects two relationships, and a foreign key can only check one." |
-  - Plug in, enforced: "**Enforced:** each [box] has [rule], because [key] is a NOT NULL foreign key in [TABLE]."
-  - Plug in, lost: "**Not enforced:** the tables cannot enforce that [rule in words], because [copy from table]. It must be enforced by application code."
-- **FULL MODEL ANSWER (course admin):** COURSE(__cnb__, cname) · TEACHER(__tnb__, tname) · STUDENT(__snb__, sname) · SESSION(__location__, __date__, *cnb*), cnb refers to COURSE, NOT NULL · PREREQUISITE(__*cnb*__, __*prereq_cnb*__), both refer to COURSE · QUALIFIED(__*cnb*__, __*tnb*__), cnb refers to COURSE, tnb refers to TEACHER · TEACHES(__*tnb*__, __*location*__, __*date*__), tnb refers to TEACHER, (location, date) refers to SESSION · ENROLLMENT(__*location*__, __*date*__, __*snb*__, result), (location, date) refers to SESSION, snb refers to STUDENT. **Enforced:** each session has exactly one course (cnb NOT NULL in SESSION). **Not enforced:** each session has one or more teachers (stored in TEACHES, nothing forces a row); a teacher only teaches sessions of courses they're qualified for (connects teaches + qualified). Application code.
+| a 1..N | "...nothing forces at least one [row] to point at it." |
+| a min 1 inside a new table | "...it is stored in a separate table, and nothing forces a row to exist there." |
+| a rule linking two diamonds | "...it connects two relationships, and a foreign key can only check one." |
+- HR: 1..1 WORKS IN, 1..1 IN CHARGE OF, 1..1 MANAGES → enforced. 1..N touching EMPLOYEE (WORKS IN), 1..N touching PROJECT (IN CHARGE OF) → lost. Two diamonds: a manager should work in the department they manage (MANAGES + WORKS IN) → lost.
+**STEP 5. ASSEMBLE THE FINAL ANSWER (copy, in this order):** (a) your table list from step 1 WITH the step 3 columns added, plus the step 3 new tables, each with its "refers to" line · (b) the Enforced lines from step 4 · (c) the Not enforced lines from step 4. Done.
+- **HR FINAL ANSWER:** EMPLOYEE(__SSN__, ename, address, *dnr*, *SupSSN*): dnr refers to DEPARTMENT, NOT NULL; SupSSN refers to EMPLOYEE, NULL allowed · DEPARTMENT(__dnr__, dname, dlocation, *MgrSSN*): MgrSSN refers to EMPLOYEE, NOT NULL, UNIQUE · PROJECT(__pnr__, pname, pduration, *dnr*): dnr refers to DEPARTMENT, NOT NULL · WORKS_ON(__*SSN*__, __*pnr*__, hours): SSN refers to EMPLOYEE, pnr refers to PROJECT, all NOT NULL. **Enforced:** each employee works in exactly one department, each project has exactly one department, each department has exactly one manager (NOT NULL foreign keys). **Not enforced:** each department has one or more employees; each department is in charge of one or more projects (nothing forces at least one row to point at it); a manager works in the department they manage (connects two relationships). Application code.
+**NOTES (the why, if you blank):**
+- ..1 = "only one" = fits in one cell → column. ..N = "many" = T1, T2, T3 in one cell breaks 1NF → new table, one row per pairing.
+- **A foreign key is a COPY of another table's primary key** (same values, nothing combined, not a superkey). Only the NAME may change, for its role (MgrSSN, SupSSN both hold SSNs from EMPLOYEE). PQ: the ID column in your main table you merge on. **One diamond = one foreign key column**, never shared (Alice's boss is not always who runs her department).
+- **"Refers to":** LEFT = a column (lowercase). RIGHT = the TABLE it came from. RIGHT: "SupSSN refers to EMPLOYEE". WRONG: "SupSSN refers to SSN", "SESSION refers to TEACHER".
+- Never combine two box tables. 1:N adds a column, M:N adds a table, the box tables stay.
+- Course admin version: SESSION(__location__, __date__, *cnb*) · QUALIFIED(__*cnb*__, __*tnb*__) · TEACHES(__*tnb*__, __*location*__, __*date*__) · ENROLLMENT(__*location*__, __*date*__, __*snb*__, result) · PREREQUISITE(__*cnb*__, __*prereq_cnb*__). Lost: each session has one or more teachers; teach only courses you're qualified for.
 
 ## A. ER/EER DETAIL (backup for F3)
 
@@ -324,7 +340,7 @@ Write: R(__PK__, attr, *FK*) then "FK *X* refers to Y in Z, NOT NULL / NULL ALLO
 - PARTICIPATION(__*CNR*, *PNR*__, *CONTNR*, date): PK = FKs to CONSULTANT + PROJECT; CONTNR FK to CONTRACT **NOT NULL** (1..1 contract); aggregate's own attribute (date) inside. Plus CONSULTANT, PROJECT, CONTRACT relations.
 
 ### C7 Worked example: book HR model → relations
-EER: each employee works in 1..1 dept, dept has 1..N employees; each dept managed by 1..1 employee, employee manages 0..1 dept; each project in charge of 1..1 dept, dept has 0..N projects; WORKS_ON M:N 0..N both with hours; employee supervised by 0..1, supervises 0..N.
+EER: each employee works in 1..1 dept, dept has 1..N employees; each dept managed by 1..1 employee, employee manages 0..1 dept; each project in charge of 1..1 dept, dept has 1..N projects (figure 3.21 says 1..N); WORKS_ON M:N 0..N both with hours; employee supervised by 0..1, supervises 0..N.
 - EMPLOYEE(__SSN__, ename, streetaddress, city, sex, dateofbirth, *MNR*, *DNR*): MNR → SSN in EMPLOYEE, NULL ALLOWED; DNR → DEPARTMENT, NOT NULL.
 - DEPARTMENT(__DNR__, dname, dlocation, *MGNR*): MGNR → SSN in EMPLOYEE, NOT NULL.
 - PROJECT(__PNR__, pname, pduration, *DNR*): DNR → DEPARTMENT, NOT NULL.
