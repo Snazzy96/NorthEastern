@@ -195,6 +195,9 @@ def build():
             runs(p, "• " + s[2:], cur[0])
             continue
         p = doc.add_paragraph(); fmt(p, cur[0])
+        if s.startswith("**"):
+            # bold lead-in lines (STEP headers, "NOTES:") stay with what follows
+            p.paragraph_format.keep_with_next = True
         runs(p, s, cur[0])
     flush_table()
     doc.save(OUT)

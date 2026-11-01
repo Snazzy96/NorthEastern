@@ -5,7 +5,7 @@
 - Summer 2026 DADS6400 ✅ DONE (both Coursera certs issued; grade block below kept for reference).
 
 ## 🔴 STANDING COUNTDOWN — surface at the START of every session
-- **✅ 6600 Lab 8 (20:10 KST, 219,196 B) + EDA Parts 3-4 (20:17 KST, 365,689 B) SUBMITTED 2026-11-01, on time, sizes match audited finals.** Cheat sheet to print = `14-cheat-sheet-PRINT.docx` (tables kept whole; page check pending).
+- **✅ 6600 Lab 8 (20:10 KST, 219,196 B) + EDA Parts 3-4 (20:17 KST, 365,689 B) SUBMITTED 2026-11-01, on time, sizes match audited finals.** Cheat sheet to print = `14-cheat-sheet-PRINT.docx` (tables + step headers kept whole, special-shapes table + HOTEL example added, Word-verified 4 pages A4).
 - **2026-11-01 (restart mid-cram): read `IE6700-data-management/exams/midterm-prep/21-HANDOFF-READ-FIRST.md` FIRST.** Midterm Mon Nov 2, Alex starts 10-11 KST (hard latest 11:30), locks 1:59 pm. Done: keys, normalization 1NF-4NF, ER reading. Left: mapping → mini mock → theory → finalize + print cheat sheet v2 → Mon 9:30 warm-up. Also Mon 13:59: upload 6600 Lab 8 + EDA Parts 3-4.
 - (old) 2026-10-30: Sat Oct 31 = drill day, `19-drill-runbook.md`. Per the prof Oct 28: no MCQ, typed answers, no drawing, UML low. The Summer 2 2021 final is keyed in `16` S1-S3.
 - **6700 MIDTERM — Mon Nov 2, 1:59 pm KST (Sun Nov 1 11:59 pm ET; US DST ends Nov 1, so it's 1:59 not 12:59, per Canvas 2026-10-25).** 15%. Proctored: Respondus LockDown Browser + webcam. **Verified on Canvas 2026-10-21 (announcement Oct 20 + exam page, assignment 3261675): Modules 1–7 ONLY, NO SQL. 8 written questions, 120 min, one attempt, can't exit and re-enter. Closed book BUT a 2-page cheat sheet (two A4 sheets, both sides) is allowed.** Open now (unlocked Sep 28), locks Nov 5.

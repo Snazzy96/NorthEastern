@@ -218,7 +218,19 @@ Primary key = __underline__ (Ctrl+U). Foreign key = *italic* (Ctrl+I). Also writ
   - Write: "[DIAMOND] is M:N, so it becomes a new table. [key A] refers to [BOX A], [key B] refers to [BOX B], all NOT NULL."
   - HR: WORKS ON → add WORKS_ON(__*SSN*__, __*pnr*__, hours): "SSN refers to EMPLOYEE, pnr refers to PROJECT, all NOT NULL. hours is an attribute of the relationship."
   - Box linked to itself + M:N → same key twice, rename one: PREREQUISITE(__*cnb*__, __*prereq_cnb*__), both refer to COURSE.
-- Rare boxes: weak (double rectangle) → key = partial key + *owner's key*, owner key NOT NULL. Double oval → its own table (__*owner key*__, __value__). Specialization → pick an option from C4 and say why (keeps the most rules, fewest NULLs).
+- **SPECIAL SHAPES (EER pictures). In STEP 1 and STEP 3, if you see one of these, do this instead:**
+<!-- widths: 1.35,2.6,2.32 -->
+| You see | Do this (plug in) | Example (HOTEL picture, section A) |
+|---|---|---|
+| oval with smaller ovals (composite) | STEP 1: write the small ovals as columns, drop the big one | Address(Street, City) → HOTEL(..., Street, City) |
+| double oval (multi-valued) | STEP 1: NEW table [BOX]_[OVAL](__*box key*__, __[oval]__), both underlined. "[oval] is multi-valued, so it gets its own table." | HOTEL_EMAIL(__*HNR*__, __Email__) |
+| dashed oval (derived) | leave it out: "[oval] is derived from [source], so it is calculated, not stored." | Age: not stored |
+| double rectangle (weak) + double diamond | STEP 3: key = owner's key + its own partial key, BOTH underlined; owner key italic, NOT NULL. "[WEAK] is weak, so its key combines [owner key] and [partial key]." | ROOM(__*HNR*__, __RNR__, Beds). HNR refers to HOTEL, NOT NULL. |
+| diamond with 3 lines (ternary) | STEP 3: new table with ALL 3 keys underlined + italic, diamond ovals plain | BOOKING(__*TNR*__, __*ANR*__, __*HNR*__, price) |
+| circle with d/o, p/t (specialization) | STEP 3: use Option 1 by default: superclass table + one table per subclass, subclass key = superclass key (underlined + italic). Then STEP 4 adds: t → total lost, d → disjoint lost. | ARTIST(__ANR__, aname) · SINGER(__*ANR*__, music style) · ACTOR(__*ANR*__). ANR refers to ARTIST. |
+| big box around a diamond (aggregation) | STEP 3: the inner diamond's table gets the outer link as a column | PARTICIPATION(__*CNR*__, __*PNR*__, *CONTNR*, date), see C6 |
+- Specialization sentence: "[SUPER] / [SUB] are mapped with option 1 (one table per class, each subclass key is a foreign key to [SUPER]), because it keeps every attribute in one place with no NULLs. The tables cannot enforce that [the specialization is total: every SUPER is in a subclass] / [it is disjoint: no SUPER is in two subclasses]." Other options + trade-offs: C4.
+- **HOTEL FINAL ANSWER:** HOTEL(__HNR__, Hname, Street, City) · HOTEL_EMAIL(__*HNR*__, __Email__): HNR refers to HOTEL, NOT NULL · ROOM(__*HNR*__, __RNR__, Beds): HNR refers to HOTEL, NOT NULL. Age is derived, not stored. **Enforced:** each room belongs to exactly one hotel (HNR NOT NULL in ROOM). Nothing else has a min 1.
 **STEP 4. MIN-1 SWEEP (the "can't enforce" list, always write it).** Back to the picture. Finger on every number whose MIN is 1. Skip anything starting with 0. **Go NUMBER by number, NOT box by box:** write one row per number, "[number] touching [box] ([diamond]) → yes / no". Going by box hides the 1..N's, and those are the answers.
 <!-- widths: 1.2,1.6,3.47 -->
 | Number | Enforced? | Why |
