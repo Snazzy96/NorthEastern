@@ -60,6 +60,13 @@ Source: `14-cheat-sheet.md` → rebuild with `build_cheat_sheet.py` → check it
 - Asked why a 1..N min 1 isn't enforced (good question; answer: NOT NULL only forces the row holding the column, the column lives on the N side). Then filled #5's blanks with "employee/department" instead of "projects/project". Tip added to F4: both blanks = the box the 1..N touches. Brain melt at this point (~19:30 KST Sun), break.
 - Didn't know where "M:N" comes from. Cheat sheet line: "M and N = two different letters for 'many' (the two manys can be different amounts). N:N would mean the same amount both ways."
 - Arrow DIRECTION ×2 more (N8, Sun): wrote DogName, Owner -> DogID (should be DogID -> DogName, OwnerName) and reversed the "per" rule (DogID, TrainerID -> ClassID instead of DogID, ClassID -> TrainerID). → cheat sheet: "The thing that HAS goes LEFT. The thing it has goes RIGHT. 'Each dog has one name' → DogID -> DogName." Re-drill Mon warm-up.
+- **Mon Nov 2 sheet-lookup drill (EMPLOYEE / DEPARTMENT):**
+  - Keys: put a non-minimal {EmpID, DeptNo} as candidate key (added DeptNo "because it has its own arrow"). Fix = step 2(c) drop test. Empty start set when there's a two-way arrow → try single columns.
+  - Superkeys: gave {EmpID, Email} and {Email, EmpID} = same set. Superkey = candidate key + ANY other column.
+  - 2NF: confused "more than one candidate key" with "a key made of 2+ columns". Only multi-column keys can fail 2NF.
+  - Missing fail sentence + "refers to" line on the 3NF split; BCNF reason only mentioned the primary key (must cover Email -> EmpID: Email is a candidate key).
+  - ER (c) "manage a dept you don't work in": didn't know how to answer → "yes, two separate diamonds, can't be drawn, business rule".
+  - **MANAGES 1:1 key moved the WRONG WAY again** (DeptNo into EMPLOYEE instead of EmpID into DEPARTMENT) + merged both diamonds into one column. 2nd direction miss after IN CHARGE OF. Hook: "the 1..1 TOUCHES = copy FROM; one diamond = one column".
 
 ## Text for #1 (paste into F1)
 Car(RegNo, EngineNo, Model, Color); unique reg no + unique engine no.
