@@ -26,4 +26,5 @@ Alex's read straight after: "bombed, maybe 10/100". Grade not posted yet. Treat 
   1. The runbook rewrote the assumptions into tidy shorthand ("Flights and passengers M:N", "Students and classes are M:N"), so Alex never had to decode the raw sentences. Only N8 DogTraining kept the real compound wording.
   2. N9 Flight and N10 Order_Information (the two closest matches) were in the runbook but never drilled. The final weekend went to keys, N3/N4/N8 and mapping M1-M5.
   3. Practice Set 1 Part B (specialization / categorization) was never drilled live in the final week.
+- **CONFIRMED by Alex (Nov 2): Order_Information was ON the midterm.** We had flagged it "near certain" in `16-past-exam-practice.md` (P2c, key written) and `18-what-will-be-asked.md`, listed it as N10 in the runbook, and never drilled it. The single biggest miss of the prep.
 - **Rule for the final:** drills use the source's raw assumption sentences, never pre-digested "X and Y are M:N". Drill every nested-table past-exam item cold.
