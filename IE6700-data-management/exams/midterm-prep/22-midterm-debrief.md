@@ -28,3 +28,7 @@ Alex's read straight after: "bombed, maybe 10/100". Grade not posted yet. Treat 
   3. Practice Set 1 Part B (specialization / categorization) was never drilled live in the final week.
 - **CONFIRMED by Alex (Nov 2): Order_Information was ON the midterm.** We had flagged it "near certain" in `16-past-exam-practice.md` (P2c, key written) and `18-what-will-be-asked.md`, listed it as N10 in the runbook, and never drilled it. The single biggest miss of the prep.
 - **Rule for the final:** drills use the source's raw assumption sentences, never pre-digested "X and Y are M:N". Drill every nested-table past-exam item cold.
+
+## Blank answers (Alex, Nov 2)
+- Some questions were left completely blank: "I just didn't know what to even write." Freeze, not lack of content.
+- **Fix for the final:** a "when stuck, write this" box on cheat sheet page 1 so no question is ever blank (restate the rules as one-line arrows, flatten any inner table, name a key and say why, state assumptions). Plus timed cold drills on raw past-exam wording so the freeze happens in practice, not in the exam.
