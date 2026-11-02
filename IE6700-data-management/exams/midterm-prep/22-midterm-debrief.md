@@ -18,3 +18,12 @@ Alex's read straight after: "bombed, maybe 10/100". Grade not posted yet. Treat 
 - [ ] When Alex is ready: walk all 8 questions while still fresh, add them here.
 - [ ] When graded: record score + grader comments here and in progress.md.
 - [ ] Cheat sheet v3 for the final: add a "messy rules" parsing box to F1 step 1.
+
+## Root cause check (Alex asked: "did our research find this?") — YES, it did
+- **Nested table + compound rules was in the research.** Fall 2021 final P2c `Order_Information(... Customer(...), Product(...) ...)` (on BOTH 2021 finals) and Lemahieu 6.2 `Flight(... passenger(...), pilot(...) ...)` (the professor's own Example 1). Their assumptions are written as compound sentences ("a flight can have multiple passengers and a passenger can do multiple flights"). The professor's Oct 28 session also named "super / candidate / primary keys and prime attributes" as a top type.
+- **Specialization from a scenario + categorization + aggregation were in Practice Set 1** (B6 Riley Chen disjoint/overlapping + total/partial, B7 OWNER categorization, C1 SHOOT aggregation).
+- **What went wrong (Claude's drill design, not Alex):**
+  1. The runbook rewrote the assumptions into tidy shorthand ("Flights and passengers M:N", "Students and classes are M:N"), so Alex never had to decode the raw sentences. Only N8 DogTraining kept the real compound wording.
+  2. N9 Flight and N10 Order_Information (the two closest matches) were in the runbook but never drilled. The final weekend went to keys, N3/N4/N8 and mapping M1-M5.
+  3. Practice Set 1 Part B (specialization / categorization) was never drilled live in the final week.
+- **Rule for the final:** drills use the source's raw assumption sentences, never pre-digested "X and Y are M:N". Drill every nested-table past-exam item cold.
