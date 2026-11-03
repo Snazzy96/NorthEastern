@@ -5,6 +5,7 @@
 - Summer 2026 DADS6400 ✅ DONE (both Coursera certs issued; grade block below kept for reference).
 
 ## 🔴 STANDING COUNTDOWN — surface at the START of every session
+- **Canvas check 2026-11-03: nothing missing in either class.** 6600 Lab 8 + EDA 3-4 submitted, not graded yet; 6600 M6 EDA 100, M6 lab 100, Lab 7 100. 6700 midterm submitted, status "pending review" (hand-graded, no score yet). Next due: 6600 Lab 9, Mon Nov 9.
 - **✅ 6700 MIDTERM TAKEN Mon Nov 2 (library).** Alex's gut read: "bombed, ~10/100". Main killer: compound functional-dependency rules (several rules per sentence), plus a nested-table prime-attributes question and specialization-from-a-table. Debrief + fixes: `IE6700-data-management/exams/midterm-prep/22-midterm-debrief.md`. Grade pending. Final Fri Dec 18 (18%), cram from ~Nov 6 with exam-realistic messy wording.
 - **✅ 6600 Lab 8 (20:10 KST, 219,196 B) + EDA Parts 3-4 (20:17 KST, 365,689 B) SUBMITTED 2026-11-01, on time, sizes match audited finals.** Cheat sheet to print = `14-cheat-sheet-PRINT.docx` (tables + step headers kept whole, special-shapes table + HOTEL example added, Word-verified 4 pages A4).
 - **2026-11-01 (restart mid-cram): read `IE6700-data-management/exams/midterm-prep/21-HANDOFF-READ-FIRST.md` FIRST.** Midterm Mon Nov 2, Alex starts 10-11 KST (hard latest 11:30), locks 1:59 pm. Done: keys, normalization 1NF-4NF, ER reading. Left: mapping → mini mock → theory → finalize + print cheat sheet v2 → Mon 9:30 warm-up. Also Mon 13:59: upload 6600 Lab 8 + EDA Parts 3-4.
