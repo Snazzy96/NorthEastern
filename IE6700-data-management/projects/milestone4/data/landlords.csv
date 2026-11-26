@@ -1,0 +1,21 @@
+LandlordID,Name,SubscriptionStatus,SpendingLimit,ApprovalRequired
+1,Maria Santos,Active,1500.00,true
+2,James O'Connor,Active,1500.00,true
+3,Priya Raman,Active,300.00,false
+4,David Kim,Active,500.00,true
+5,Linda Pham,Active,,false
+6,Robert Silva,Active,1000.00,false
+7,Angela Brooks,Active,1500.00,false
+8,Kevin Murphy,Active,1500.00,true
+9,Nadia Haddad,Trial,500.00,false
+10,Thomas Nguyen,Active,1000.00,true
+11,Grace Liu,Active,1500.00,true
+12,Brian Walsh,Active,,false
+13,Fatima Diallo,PastDue,1000.00,true
+14,Steven Rossi,PastDue,750.00,false
+15,Helen Costa,Trial,500.00,true
+16,Marcus Johnson,Active,750.00,false
+17,Erin McCarthy,Active,750.00,true
+18,Samuel Okafor,Active,,false
+19,Julia Fernandes,Active,300.00,true
+20,Paul Gagnon,Trial,1000.00,false

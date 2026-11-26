@@ -1,0 +1,23 @@
+PropertyID,LandlordID,PropertyName,address.street,address.city,address.state,address.zip
+1,1,Elm Triple-decker,378 Elm St,Malden,MA,02148
+2,2,Pleasant Duplex,432 Pleasant St,Dorchester,MA,02124
+3,3,,312 Highland Ave,Somerville,MA,02145
+4,4,Chestnut Duplex,20 Chestnut St,Waltham,MA,02453
+5,5,Washington Triple-decker,431 Washington St,Lowell,MA,01852
+6,6,,90 Maple Ave,Brockton,MA,02301
+7,7,Union Duplex,398 Union St,Lynn,MA,01902
+8,8,,376 Park St,Medford,MA,02155
+9,9,,453 Summer St,Revere,MA,02151
+10,10,Central Duplex,383 Central St,Quincy,MA,02169
+11,11,Prospect Triple-decker,467 Prospect St,Framingham,MA,01702
+12,12,,69 Water St,Worcester,MA,01604
+13,13,,38 Oak St,Malden,MA,02148
+14,14,School Duplex,207 School St,Dorchester,MA,02124
+15,15,,183 Winter St,Somerville,MA,02145
+16,16,,395 Spring St,Waltham,MA,02453
+17,17,Main Duplex,259 Main St,Lowell,MA,01852
+18,18,,400 Grove St,Brockton,MA,02301
+19,19,,195 Pearl St,Lynn,MA,01902
+20,20,Hancock Duplex,125 Hancock St,Medford,MA,02155
+21,1,Adams Triple-decker,167 Adams St,Revere,MA,02151
+22,2,,158 Cedar St,Quincy,MA,02169

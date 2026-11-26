@@ -1,0 +1,6 @@
+Plain $sort + $limit 1 version returned only:
+[ { _id: 'Mexican', averageRating: 5.5 } ]
+Check run (group with counts, top 12 by average):
+[ { _id: 'Bangladeshi', avg: 5.5, n: 1, rated: 1 }, { _id: 'Breakfast', avg: 5.5, n: 2, rated: 1 }, { _id: 'Mexican', avg: 5.5, n: 1, rated: 1 }, { _id: 'Burgers', avg: 5.5, n: 2, rated: 2 }, { _id: 'Curry', avg: 5.065217391304348, n: 93, rated: 92 }, { _id: 'Kebab', avg: 5.03125, n: 16, rated: 16 }, { _id: 'South Curry', avg: 5, n: 1, rated: 1 }, { _id: 'Greek', avg: 5, n: 2, rated: 1 }, { _id: 'Afghan', avg: 5, n: 1, rated: 1 }, { _id: 'Azerbaijan', avg: 5, n: 1, rated: 1 }, { _id: 'Fish & Chips', avg: 5, n: 10, rated: 10 }, { _id: 'Pizza', avg: 4.944444444444445, n: 45, rated: 45 } ]
+Data facts: MongoDB 8.2.12 (mongosh). people 125 docs, fields name/restaurant_id/rating (all int 3-6), 98 distinct restaurant_id, names Bart Estefania Jan Jochen Monique Seppe Wilfried.
+restaurants 259 docs, fields _id,address,location,name,outcode,postcode,rating,type_of_food. rating: 143 int, 112 double, 4 'Not yet rated' strings (_id 55,70,101,...). 147 distinct locations.

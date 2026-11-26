@@ -1,0 +1,148 @@
+_id | value
+Aberdeen | 1
+Addlestone | 1
+Archway | 1
+Ashton Under Lyne | 2
+Aston | 1
+Avon | 1
+Ayr | 1
+Ayrshire | 1
+Baildon | 1
+Ballymena | 1
+Banbury | 1
+Barking | 1
+Barnsley | 1
+Batley | 1
+Bayswater | 1
+Billange | 1
+Birmingham | 9
+Blackpool | 4
+Blyth | 2
+Boldon | 1
+Bradford | 4
+Brighton | 1
+Bristol | 3
+Broadstairs | 1
+Broughton | 1
+Burton on Trent | 1
+Bury | 2
+Cambuslang | 2
+Cardiff | 3
+Cheam-Surrey | 1
+Chippenham | 1
+Crawley | 1
+Crewe | 1
+Crook | 1
+Croydon | 4
+Derby | 1
+Derbyshire | 1
+Devon | 1
+Dorset | 1
+Dudley | 2
+Durham | 2
+Earlshilton | 1
+Edinburgh | 2
+Edmonton | 1
+Elmers End | 1
+Essex | 5
+Exeter | 2
+Fallowfield | 2
+Featherstone | 1
+Ferryhill | 1
+Gateshead | 1
+Glasgow | 5
+Gloucestershire | 1
+Halesowen | 1
+Handsworth | 1
+Harrogate | 1
+Hayes | 1
+Hindley | 2
+Hornchurch | 1
+Horwich | 1
+Houghton Le Spring | 1
+Huddersfield | 1
+Hull | 2
+Ilford | 1
+Keighley | 1
+Kentish Town | 2
+Kilbirnie | 1
+Kings Lynn | 1
+Kingston Upon Thames | 1
+Knaresborough | 1
+Knotty Ash | 1
+Lancashire | 4
+Leeds | 3
+Leicester | 4
+Leicestershire | 1
+Leigh | 1
+Lennoxtown | 1
+Lincoln | 1
+Liverpool | 5
+Llanelli | 1
+London | 37
+Manchester | 4
+Merseyside | 1
+Middlesbrough | 2
+Middlesex | 2
+Newcastle | 3
+North Shields | 1
+Northamptonshire | 1
+Nottingham | 1
+Paisley | 1
+Perivale | 1
+Peterborough | 1
+Plymouth | 1
+Pontefract | 1
+Preston | 1
+Pudsey | 1
+Ramsgate | 1
+Reading | 2
+Regents Park | 1
+Risca | 1
+Sheffield | 5
+Shipley | 1
+Smethwick | 2
+Sompting | 1
+South Shields | 2
+Southend On Sea | 1
+Southsea | 1
+Speke | 1
+St Neots | 1
+Staffordshire | 2
+Stanford Le Hope | 1
+Stirling | 2
+Stockport | 1
+Stockton On Tees | 1
+Suffolk | 1
+Sunnyside | 1
+Sutton | 1
+Swansea | 1
+Teddington | 1
+Thames Ditton | 1
+Tipton | 2
+Torquay | 1
+Trafford | 1
+Trowbridge | 1
+Tyne and Wear | 1
+Tyne And Wear | 1
+Wakefield | 1
+Wallington | 1
+Waltham Cross | 1
+Warrington | 1
+Washington | 1
+Watford | 1
+Wednesbury | 2
+West Bromich | 2
+West Bromwich | 1
+West Hampstead | 2
+West Midlands | 2
+West Sussex | 1
+West Wickham | 1
+West Yorkshire | 1
+Whitefield | 1
+Whitley Bay | 1
+Wimbledon | 3
+Woodgate Vally | 1
+Worksop | 1
+Worthing | 1
+Yorkshire | 1

@@ -1,0 +1,9 @@
+Test collection db.books (inserted then dropped in playground restaurants session), values from the book's Section 11.3.3 map-reduce example:
+education 120, thriller 100, fantasy 20, education 200, drama 500, education 20, fantasy 10
+aggregate $group/$sum + $sort output:
+[
+  { _id: 'drama', totalPages: 500 },
+  { _id: 'education', totalPages: 340 },
+  { _id: 'fantasy', totalPages: 30 },
+  { _id: 'thriller', totalPages: 100 }
+]

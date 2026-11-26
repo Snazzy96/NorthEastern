@@ -1,0 +1,5 @@
+Bookclub schema: (Reader)-[:FRIEND_OF]->(Reader) 18, (Reader)-[:LIKES]->(Book) 40, (Book)-[:IS_GENRE]->(Genre) 30. Reader 10 (name, age), Genre 6 (name), Book 18 (title). Relationship type in the data is FRIEND_OF (assignment text says FRIENDS_OF).
+5a: name=Bart Baesens, NumberOfFriends=4  (friends: Mike Smith, Jenny Jennifers, Seppe vanden Broucke, Wilfried Lemahieu)
+5b: Bart Baesens | Wilfried Lemahieu | 3 ; Bart Baesens | Seppe vanden Broucke | 2
+5b check: Bart+Wilfried [My First Book, Where are my Keys?, A Kiss too Far]; Bart+Seppe [My First Book, Database Management]; 10 more pairs with exactly 1 book in common
+5c: humor 10, education 9, romance 6, thriller 5, detective 5, fantasy 2  (Seppe's friends: Bart, Elvis, Marc, Robert, Wilfried; 37 rows)

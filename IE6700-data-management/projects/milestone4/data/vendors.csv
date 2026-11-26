@@ -1,0 +1,21 @@
+VendorID,Name,Trade,AfterHours,Phone
+20,Paul Gagnon,General,false,617-555-0120
+21,Dan Moreau,Plumbing,true,617-555-0121
+22,Luis Ortega,Plumbing,true,617-555-0122
+23,Chris Pelletier,Plumbing,true,617-555-0123
+24,Tony Amato,Plumbing,true,617-555-0124
+25,Ray Dubois,Plumbing,true,617-555-0125
+26,Mike Sullivan,Electrical,false,617-555-0126
+27,Hector Ruiz,Electrical,false,617-555-0127
+28,Joe Kowalski,Electrical,false,617-555-0128
+29,Andre Baptiste,Electrical,false,617-555-0129
+30,Victor Lam,HVAC,true,617-555-0130
+31,Sean Fitzgerald,HVAC,true,617-555-0131
+32,Omar Farouk,HVAC,false,617-555-0132
+33,Nick Papadakis,HVAC,false,617-555-0133
+34,Eddie Cho,Appliance,true,617-555-0134
+35,Frank Medeiros,Appliance,false,617-555-0135
+36,Greg Tran,Appliance,false,617-555-0136
+37,Ivan Petrov,General,false,617-555-0137
+38,Carlos Mendes,General,false,617-555-0138
+39,Will Barrett,General,false,617-555-0139

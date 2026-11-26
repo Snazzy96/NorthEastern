@@ -1,0 +1,61 @@
+TicketID,PropertyID,UnitNumber,TenantID,AssignedVendorID,Description,Trade,Urgency,Status,EstLow,EstHigh,ReportedAt,ResolvedAt,Rating
+1,22,1,60,22,Water coming through the ceiling,Plumbing,Emergency,Resolved,400.00,1500.00,2026-01-04T20:58:00Z,2026-01-05T00:01:53Z,5
+2,20,2,54,33,Radiator is banging and leaking,HVAC,Medium,Resolved,200.00,600.00,2026-01-08T16:59:00Z,2026-01-11T10:34:29Z,5
+3,1,3,44,39,Dishwasher leaks onto the floor,Appliance,Medium,Resolved,150.00,450.00,2026-01-17T08:24:00Z,2026-01-19T08:21:05Z,4
+4,19,1,51,20,Breaker keeps tripping,Electrical,Low,Resolved,150.00,450.00,2026-01-20T16:48:00Z,2026-01-28T17:09:00Z,5
+5,3,1,56,31,No heat in the apartment,HVAC,High,Resolved,300.00,1200.00,2026-01-22T08:10:00Z,2026-01-23T05:12:11Z,5
+6,20,1,,25,Pipe burst in the basement,Plumbing,Emergency,Resolved,600.00,2000.00,2026-01-24T18:29:00Z,2026-01-24T23:03:20Z,
+7,4,2,55,38,Light fixture sparks when switched on,Electrical,High,Resolved,200.00,500.00,2026-02-11T06:16:00Z,2026-02-12T13:55:34Z,4
+8,9,1,59,21,Kitchen sink is leaking under the cabinet,Plumbing,Medium,Resolved,150.00,350.00,2026-02-16T10:59:00Z,2026-02-18T23:14:05Z,
+9,19,1,51,,No heat in the apartment,HVAC,High,Cancelled,300.00,1200.00,2026-02-22T16:49:00Z,,
+10,6,1,50,31,No heat in the apartment,HVAC,High,Resolved,300.00,1200.00,2026-02-23T06:22:00Z,2026-02-24T14:14:12Z,4
+11,9,1,41,34,Fridge is not keeping food cold,Appliance,Medium,Resolved,200.00,700.00,2026-02-27T08:27:00Z,2026-02-28T21:51:35Z,3
+12,3,1,56,31,Thermostat screen is blank,HVAC,Low,Resolved,120.00,300.00,2026-03-06T20:16:00Z,2026-03-13T09:22:30Z,4
+13,17,2,,37,No hot water in the bathroom,Plumbing,High,Resolved,250.00,900.00,2026-03-09T19:42:00Z,2026-03-10T16:20:36Z,
+14,10,2,46,39,Radiator is banging and leaking,HVAC,Low,Resolved,200.00,600.00,2026-03-10T06:53:00Z,2026-03-18T05:39:27Z,1
+15,19,1,51,26,Doorbell not working,Electrical,Medium,Resolved,80.00,200.00,2026-03-10T14:26:00Z,2026-03-12T03:11:06Z,4
+16,22,1,42,38,Radiator is banging and leaking,HVAC,High,Resolved,,,2026-03-15T06:42:00Z,2026-03-16T08:02:44Z,5
+17,11,2,48,39,No hot water in the bathroom,Plumbing,High,Resolved,250.00,900.00,2026-03-19T07:01:00Z,2026-03-19T18:00:31Z,4
+18,22,1,60,38,Stair railing is loose,General,High,Resolved,120.00,350.00,2026-03-19T22:01:00Z,2026-03-20T09:07:04Z,5
+19,9,1,59,20,Breaker keeps tripping,Electrical,High,Resolved,150.00,450.00,2026-03-22T17:13:00Z,2026-03-24T01:04:16Z,4
+20,11,2,,36,Dryer runs but doesn't heat,Appliance,Medium,Resolved,150.00,400.00,2026-03-22T18:36:00Z,2026-03-24T08:12:31Z,
+21,4,2,55,26,Doorbell not working,Electrical,Medium,Resolved,80.00,200.00,2026-03-26T10:27:00Z,2026-03-28T04:01:21Z,4
+22,14,2,53,30,Radiator is banging and leaking,HVAC,Medium,Resolved,200.00,600.00,2026-03-26T13:04:00Z,2026-03-30T03:40:25Z,3
+23,10,2,46,,No heat in the apartment,HVAC,High,Cancelled,300.00,1200.00,2026-03-28T21:07:00Z,,
+24,9,1,59,20,Bathtub drain is clogged,Plumbing,Medium,Resolved,120.00,280.00,2026-04-03T13:30:00Z,2026-04-06T01:02:28Z,
+25,21,3,,39,Smoke detector chirping,General,High,Resolved,60.00,150.00,2026-04-08T10:39:00Z,2026-04-09T18:22:48Z,
+26,17,2,47,37,Thermostat screen is blank,HVAC,High,Resolved,120.00,300.00,2026-04-15T18:20:00Z,2026-04-16T19:26:56Z,3
+27,21,3,45,39,Radiator is banging and leaking,HVAC,Low,Resolved,200.00,600.00,2026-04-20T14:27:00Z,2026-04-24T22:40:01Z,
+28,21,1,52,25,Kitchen sink is leaking under the cabinet,Plumbing,Low,Resolved,150.00,350.00,2026-04-23T19:52:00Z,2026-05-01T03:29:25Z,5
+29,17,2,47,37,Kitchen sink is leaking under the cabinet,Plumbing,Low,Resolved,150.00,350.00,2026-04-25T16:46:00Z,2026-04-30T21:51:43Z,5
+30,20,1,,25,Kitchen sink is leaking under the cabinet,Plumbing,Medium,Resolved,150.00,350.00,2026-05-09T06:00:00Z,2026-05-11T14:45:37Z,
+31,20,2,54,25,Bathtub drain is clogged,Plumbing,High,Resolved,120.00,280.00,2026-05-21T10:36:00Z,2026-05-22T01:18:57Z,3
+32,3,1,56,20,AC unit not cooling,HVAC,High,Resolved,250.00,900.00,2026-05-22T10:00:00Z,2026-05-22T22:32:39Z,3
+33,20,2,54,33,AC unit not cooling,HVAC,Medium,Resolved,250.00,900.00,2026-05-23T09:31:00Z,2026-05-27T00:40:53Z,4
+34,6,1,,38,Window won't close all the way,General,High,Resolved,100.00,300.00,2026-05-25T11:16:00Z,2026-05-26T19:30:31Z,
+35,19,1,,25,Toilet keeps running,Plumbing,High,Resolved,120.00,250.00,2026-06-07T19:23:00Z,2026-06-09T10:15:17Z,
+36,11,2,48,39,Breaker keeps tripping,Electrical,Medium,Resolved,150.00,450.00,2026-06-14T18:58:00Z,2026-06-16T08:53:20Z,5
+37,11,2,48,39,Pipe burst in the basement,Plumbing,Emergency,Resolved,600.00,2000.00,2026-06-15T08:37:00Z,2026-06-15T19:25:14Z,4
+38,6,1,50,31,AC unit not cooling,HVAC,Medium,Resolved,,,2026-06-16T17:01:00Z,2026-06-19T10:06:55Z,4
+39,6,1,50,27,Outlets in the bedroom stopped working,Electrical,Medium,Resolved,150.00,400.00,2026-06-21T16:58:00Z,2026-06-25T06:48:15Z,
+40,1,3,44,33,AC unit not cooling,HVAC,Medium,Resolved,250.00,900.00,2026-06-25T13:30:00Z,2026-06-29T01:58:22Z,4
+41,9,1,59,,Pipe burst in the basement,Plumbing,Emergency,Cancelled,600.00,2000.00,2026-06-28T21:36:00Z,,
+42,10,2,46,39,Light fixture sparks when switched on,Electrical,High,Resolved,200.00,500.00,2026-07-06T11:00:00Z,2026-07-07T16:19:06Z,3
+43,19,1,51,20,AC unit not cooling,HVAC,Low,Resolved,250.00,900.00,2026-07-08T07:37:00Z,2026-07-13T10:40:24Z,5
+44,10,2,46,23,Bathtub drain is clogged,Plumbing,Low,Resolved,120.00,280.00,2026-07-09T21:17:00Z,2026-07-13T19:22:53Z,1
+45,12,1,49,37,Window won't close all the way,General,Medium,Resolved,100.00,300.00,2026-07-10T17:44:00Z,2026-07-11T19:36:04Z,4
+46,9,1,59,32,AC unit not cooling,HVAC,High,Resolved,250.00,900.00,2026-07-16T16:34:00Z,2026-07-17T10:23:15Z,5
+47,9,1,41,20,Water coming through the ceiling,Plumbing,Emergency,Resolved,400.00,1500.00,2026-07-18T14:23:00Z,2026-07-18T20:39:23Z,5
+48,18,1,58,37,Doorbell not working,Electrical,High,Resolved,80.00,200.00,2026-08-05T09:08:00Z,2026-08-06T15:37:41Z,4
+49,17,2,,29,Light fixture sparks when switched on,Electrical,High,Resolved,200.00,500.00,2026-08-07T08:05:00Z,2026-08-07T19:20:53Z,
+50,20,2,54,33,AC unit not cooling,HVAC,Medium,Resolved,250.00,900.00,2026-08-18T17:37:00Z,2026-08-21T21:31:58Z,5
+51,4,2,55,38,Breaker keeps tripping,Electrical,Medium,Resolved,150.00,450.00,2026-08-20T13:15:00Z,2026-08-24T07:52:26Z,5
+52,19,1,51,20,No hot water in the bathroom,Plumbing,High,Resolved,250.00,900.00,2026-09-09T19:25:00Z,2026-09-10T18:55:22Z,1
+53,17,2,47,29,Doorbell not working,Electrical,Medium,Resolved,80.00,200.00,2026-09-18T22:21:00Z,2026-09-22T22:01:53Z,5
+54,22,1,60,38,Window won't close all the way,General,Medium,Assigned,100.00,300.00,2026-09-20T08:44:00Z,,
+55,3,1,56,20,Breaker keeps tripping,Electrical,Low,Assigned,150.00,450.00,2026-10-03T09:20:00Z,,
+56,20,1,,38,Bathtub drain is clogged,Plumbing,Medium,Assigned,120.00,280.00,2026-10-06T07:07:00Z,,
+57,6,1,50,38,Cabinet door fell off,General,Medium,Assigned,80.00,200.00,2026-10-06T19:38:00Z,,
+58,21,1,,,Light fixture sparks when switched on,Electrical,High,Open,200.00,500.00,2026-10-15T16:54:00Z,,
+59,19,1,51,,Doorbell not working,Electrical,Low,Open,80.00,200.00,2026-10-18T15:24:00Z,,
+60,21,3,45,,Bathtub drain is clogged,Plumbing,Medium,Dispatching,120.00,280.00,2026-10-26T08:13:00Z,,

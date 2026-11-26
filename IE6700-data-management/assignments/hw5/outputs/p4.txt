@@ -1,0 +1,7 @@
+Beer schema: (Person)-[:LIKES]->(Beer)-[:ISTYPE]->(BeerType); (Brewery)-[:BREWS]->(Beer). Counts: ISTYPE 247, BREWS 213, LIKES 117. Person 7 (name), Beer 213 (name, alcohol, year), BeerType 14 (name), Brewery 34 (name).
+4a: beerType = abdij, amber, blond, bruin, geuze, tripel, wit
+Bart's types (check): abdij, blond, fruitbier, lambiek, sterk, trappist, tripel, wit
+4b: beerType = abdij, blond, tripel, wit
+4b same-beer check: only De Koninck Triple d'Anvers (blond) liked by both
+4c: name=Wolf 6, year=2015, type=blond   (playground table column order: year, name, type)
+4c check: Lupus brews Wolf Carte Blanche 2014 blond [], Wolf 9 2008 amber [], Wolf 6 2015 blond [Seppe, Wilfried], Odlo Hivernum 2011 stout [], Wolf 8 2008 bruin []
