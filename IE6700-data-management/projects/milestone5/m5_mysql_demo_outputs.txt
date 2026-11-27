@@ -1,0 +1,133 @@
+HomeRelay Milestone 5 MySQL demo, outputs from the local homerelay database (MySQL 8.4)
+
+-- Q1 Simple query: which tickets still need attention right now?
++----------+---------------------------------------+---------+-------------+---------------------+
+| TicketID | Description                           | Urgency | Status      | ReportedAt          |
++----------+---------------------------------------+---------+-------------+---------------------+
+|       58 | Light fixture sparks when switched on | High    | Open        | 2026-10-15 16:54:00 |
+|       54 | Window won't close all the way        | Medium  | Assigned    | 2026-09-20 08:44:00 |
+|       56 | Bathtub drain is clogged              | Medium  | Assigned    | 2026-10-06 07:07:00 |
+|       57 | Cabinet door fell off                 | Medium  | Assigned    | 2026-10-06 19:38:00 |
+|       60 | Bathtub drain is clogged              | Medium  | Dispatching | 2026-10-26 08:13:00 |
+|       55 | Breaker keeps tripping                | Low     | Assigned    | 2026-10-03 09:20:00 |
+|       59 | Doorbell not working                  | Low     | Open        | 2026-10-18 15:24:00 |
++----------+---------------------------------------+---------+-------------+---------------------+
+(7 rows)
+
+-- Q2 Aggregate query: how many tickets come in for each trade, and how many were emergencies?
++------------+---------+-------------+
+| Trade      | Tickets | Emergencies |
++------------+---------+-------------+
+| Plumbing   |      18 |           5 |
+| HVAC       |      18 |           0 |
+| Electrical |      15 |           0 |
+| General    |       6 |           0 |
+| Appliance  |       3 |           0 |
++------------+---------+-------------+
+(5 rows)
+
+-- Q3 Inner join + outer join: every ticket that isn't resolved, with the address and who reported it
+--    (the LEFT JOIN keeps tickets a landlord opened, where there's no tenant to join to)
++----------+------------------+------------+------------+---------------+---------------------------------------+-------------+
+| TicketID | Street           | City       | UnitNumber | ReportedBy    | Description                           | Status      |
++----------+------------------+------------+------------+---------------+---------------------------------------+-------------+
+|        9 | 195 Pearl St     | Lynn       | 1          | Chloe Martin  | No heat in the apartment              | Cancelled   |
+|       23 | 383 Central St   | Quincy     | 2          | Liam Foster   | No heat in the apartment              | Cancelled   |
+|       41 | 453 Summer St    | Revere     | 1          | Hannah Kaur   | Pipe burst in the basement            | Cancelled   |
+|       54 | 158 Cedar St     | Quincy     | 1          | Caleb Price   | Window won't close all the way        | Assigned    |
+|       55 | 312 Highland Ave | Somerville | 1          | Isaac Cohen   | Breaker keeps tripping                | Assigned    |
+|       56 | 125 Hancock St   | Medford    | 1          | (landlord)    | Bathtub drain is clogged              | Assigned    |
+|       57 | 90 Maple Ave     | Brockton   | 1          | Lucas Moreira | Cabinet door fell off                 | Assigned    |
+|       58 | 167 Adams St     | Revere     | 1          | (landlord)    | Light fixture sparks when switched on | Open        |
+|       59 | 195 Pearl St     | Lynn       | 1          | Chloe Martin  | Doorbell not working                  | Open        |
+|       60 | 167 Adams St     | Revere     | 3          | Emma Douglas  | Bathtub drain is clogged              | Dispatching |
++----------+------------------+------------+------------+---------------+---------------------------------------+-------------+
+(10 rows)
+
+-- Q4 Nested query (IN / NOT IN): which vendors have been offered jobs but never accepted a single one?
++----------------+------------+
+| Vendor         | Trade      |
++----------------+------------+
+| Frank Medeiros | Appliance  |
+| Joe Kowalski   | Electrical |
+| Tony Amato     | Plumbing   |
++----------------+------------+
+(3 rows)
+
+-- Q5 Correlated query: which invoices came in at more than 1.5 times the average invoice for that same trade?
+--    (the inner query reruns for each row, using that row's trade)
++-----------+----------+------------+---------------+
+| InvoiceID | TicketID | Trade      | InvoiceAmount |
++-----------+----------+------------+---------------+
+|        10 |       11 | Appliance  |        521.49 |
+|         7 |        7 | Electrical |        629.86 |
+|        34 |       36 | Electrical |        501.60 |
+|         5 |        5 | HVAC       |       1193.69 |
+|        47 |       50 | HVAC       |       1186.46 |
+|        38 |       40 | HVAC       |        932.97 |
+|        35 |       37 | Plumbing   |       1512.78 |
+|         1 |        1 | Plumbing   |       1076.98 |
+|        49 |       52 | Plumbing   |        744.14 |
+|        12 |       13 | Plumbing   |        724.68 |
++-----------+----------+------------+---------------+
+(10 rows)
+
+-- Q6 >= ALL: which property has had the most repair tickets? (>= ALL keeps ties, LIMIT 1 would hide them)
++------------+----------------+---------+---------+
+| PropertyID | Street         | City    | Tickets |
++------------+----------------+---------+---------+
+|          9 | 453 Summer St  | Revere  |       7 |
+|         19 | 195 Pearl St   | Lynn    |       7 |
+|         20 | 125 Hancock St | Medford |       7 |
++------------+----------------+---------+---------+
+(3 rows)
+
+-- Q7 NOT EXISTS: vendors on a landlord's list who have never been offered one of that landlord's tickets
+--    (limited to three landlords to keep it on one screen)
++----------------+-----------------+------------+-----------+
+| Landlord       | Vendor          | Trade      | CallOrder |
++----------------+-----------------+------------+-----------+
+| James O'Connor | Chris Pelletier | Plumbing   |         2 |
+| James O'Connor | Andre Baptiste  | Electrical |         3 |
+| Maria Santos   | Mike Sullivan   | Electrical |         3 |
+| Priya Raman    | Dan Moreau      | Plumbing   |         1 |
++----------------+-----------------+------------+-----------+
+(4 rows)
+
+-- Q8 Set operation (UNION): one to-do list of money items still waiting on the landlord,
+--    quotes not yet approved plus invoices that are pending or disputed
++----------+--------+----------+-----------------+---------+------------+
+| ItemType | ItemID | TicketID | Vendor          | Amount  | ItemStatus |
++----------+--------+----------+-----------------+---------+------------+
+| Quote    |     56 |       55 | Paul Gagnon     |  430.00 | Pending    |
+| Quote    |     55 |       54 | Carlos Mendes   |  240.00 | Pending    |
+| Quote    |     57 |       56 | Carlos Mendes   |  160.00 | Pending    |
+| Invoice  |     35 |       37 | Will Barrett    | 1512.78 | Pending    |
+| Invoice  |     40 |       43 | Paul Gagnon     |  761.64 | Pending    |
+| Invoice  |     34 |       36 | Will Barrett    |  501.60 | Pending    |
+| Invoice  |     41 |       44 | Chris Pelletier |  325.64 | Pending    |
+| Invoice  |     43 |       46 | Omar Farouk     |  255.55 | Pending    |
+| Invoice  |     13 |       14 | Will Barrett    |  254.19 | Pending    |
+| Invoice  |     31 |       33 | Nick Papadakis  |  209.08 | Pending    |
+| Invoice  |     23 |       25 | Will Barrett    |  177.80 | Disputed   |
+| Invoice  |     14 |       15 | Mike Sullivan   |  133.75 | Pending    |
++----------+--------+----------+-----------------+---------+------------+
+(12 rows)
+
+-- Q9 Subqueries in SELECT and FROM: landlord summary, top 10 by 2026 repair spend
+--    (the FROM subquery adds up spend per landlord, the SELECT subqueries count properties and open tickets per row)
++-----------------+------------+-------------+------+------------+---------------+
+| Landlord        | Properties | OpenTickets | Jobs | TotalSpend | SpendingLimit |
++-----------------+------------+-------------+------+------------+---------------+
+| Paul Gagnon     |          1 |           1 |    6 |    2815.89 |       1000.00 |
+| Grace Liu       |          1 |           0 |    4 |    2693.09 |       1500.00 |
+| Julia Fernandes |          1 |           1 |    5 |    2341.74 |        300.00 |
+| Nadia Haddad    |          1 |           0 |    6 |    2327.30 |        500.00 |
+| Priya Raman     |          1 |           1 |    3 |    2129.02 |        300.00 |
+| Robert Silva    |          1 |           1 |    4 |    2077.40 |       1000.00 |
+| James O'Connor  |          2 |           1 |    3 |    1905.40 |       1500.00 |
+| Erin McCarthy   |          1 |           0 |    5 |    1753.29 |        750.00 |
+| Maria Santos    |          2 |           2 |    5 |    1689.00 |       1500.00 |
+| David Kim       |          1 |           0 |    3 |    1247.21 |        500.00 |
++-----------------+------------+-------------+------+------------+---------------+
+(10 rows)

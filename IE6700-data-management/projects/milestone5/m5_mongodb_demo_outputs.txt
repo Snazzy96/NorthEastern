@@ -1,0 +1,106 @@
+HomeRelay Milestone 5 MongoDB demo, outputs from the local homerelay database (MongoDB 9.0.8, mongosh --quiet)
+Compass shows the same documents. In the Documents tab, Table view fits Q1 and Q2 on one screen.
+
+-- S1 Collections and document counts
+dispatch_attempts  89
+invoices           53
+landlords          20
+properties         22
+tickets            60
+vendors            20
+-- S2 One property document (embedded address)
+{
+  PropertyID: 1,
+  LandlordID: 1,
+  PropertyName: 'Elm Triple-decker',
+  address: {
+    street: '378 Elm St',
+    city: 'Malden',
+    state: 'MA',
+    zip: '02148'
+  }
+}
+-- Q1 Simple query: properties in Quincy
+[
+  {
+    PropertyID: 10,
+    PropertyName: 'Central Duplex',
+    address: {
+      street: '383 Central St',
+      city: 'Quincy',
+      state: 'MA',
+      zip: '02169'
+    }
+  },
+  {
+    PropertyID: 22,
+    address: {
+      street: '158 Cedar St',
+      city: 'Quincy',
+      state: 'MA',
+      zip: '02169'
+    }
+  }
+]
+-- Q2 Multiple conditions: urgent plumbing/HVAC jobs rated 3 or lower
+[
+  {
+    TicketID: 52,
+    AssignedVendorID: 20,
+    Description: 'No hot water in the bathroom',
+    Trade: 'Plumbing',
+    Urgency: 'High',
+    Rating: 1
+  },
+  {
+    TicketID: 26,
+    AssignedVendorID: 37,
+    Description: 'Thermostat screen is blank',
+    Trade: 'HVAC',
+    Urgency: 'High',
+    Rating: 3
+  },
+  {
+    TicketID: 31,
+    AssignedVendorID: 25,
+    Description: 'Bathtub drain is clogged',
+    Trade: 'Plumbing',
+    Urgency: 'High',
+    Rating: 3
+  },
+  {
+    TicketID: 32,
+    AssignedVendorID: 20,
+    Description: 'AC unit not cooling',
+    Trade: 'HVAC',
+    Urgency: 'High',
+    Rating: 3
+  }
+]
+-- Q3 Aggregate: resolved tickets by urgency, hours to fix and rating
+[
+  {
+    tickets: 4,
+    urgency: 'Emergency',
+    avgHoursToFix: 6.5,
+    avgRating: 4.7
+  },
+  {
+    tickets: 19,
+    urgency: 'High',
+    avgHoursToFix: 23.7,
+    avgRating: 3.8
+  },
+  {
+    tickets: 19,
+    urgency: 'Medium',
+    avgHoursToFix: 62.1,
+    avgRating: 4.2
+  },
+  {
+    tickets: 8,
+    urgency: 'Low',
+    avgHoursToFix: 145.4,
+    avgRating: 3.7
+  }
+]
